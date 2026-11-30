@@ -720,7 +720,40 @@
         trace('snapshot', { step: task.steps.length + 1, plan: task.plan, elements: snap.elements.map(e => `${e.id} ${e.kind} "${e.label}" ${e.match || ''}`) });
         const lastStep = task.steps[task.steps.length - 1];
         const skippedNow = new Set(task.skipped || []);
+        // Route fields the site pre-filled (geo guess: "Zaragoza") with something other than the goal's city:
+        // clear them so the normal fill step puts the goal value in.
+        {
+          const g = String(task.goal || '');
+          const word = '([A-ZА-ЯЁ][\\p{L}.\'-]+(?:\\s+[A-ZА-ЯЁ][\\p{L}.\'-]+)?)';
+          const want = { from: g.match(new RegExp(`(?:^|\\s)(?:from|из|desde|de)\\s+${word}`, 'u'))?.[1], to: g.match(new RegExp(`(?:^|\\s)(?:to|во?|a|hasta)\\s+${word}`, 'u'))?.[1] };
+          for (const e of snap.elements) {
+            if (!/FILLED/.test(e.state)) continue;
+            const el = S.resolve(e.id); if (!el || el.tagName !== 'INPUT') continue;
+            const lab = `${e.label} ${el.placeholder || ''} ${el.name || ''}`.toLowerCase();
+            const side = /\b(from|origin|depart\w*)\b|откуда|origen/.test(lab) ? 'from' : /\b(to|destination|arriv\w*)\b|куда|destino/.test(lab) ? 'to' : null;
+            const w = side && want[side];
+            if (w && !String(el.value).toLowerCase().includes(w.toLowerCase().slice(0, 4)) && !task.steps.some(s => s.reason === `route: clear "${e.label}"`)) {
+              const old = S.clean(String(el.value || ''), 30);
+              setNativeValue(el, ''); fire(el, 'input'); fire(el, 'change');
+              await send({ type: 'addStep', step: { n: task.steps.length + 1, t0: Date.now(), action: 'type', label: e.label, value: '', reason: `route: clear "${e.label}"`, outcome: `cleared "${old}" (goal says ${w})`, ms: 0, url: location.href, mode: 'fill' } });
+              await sleep(400);
+              snap = S.take(task.plan);
+            }
+          }
+        }
         if (snap.fieldText && !snap.elements.some(e => /EMPTY/.test(e.state) && !skippedNow.has(e.label)) && lastStep?.mode === 'fill') {
+          // A filled search form (route, dates: no personal data) is not the end: press its search button and go on.
+          const fEl = S.resolve(snap.elements.find(e => /FILLED/.test(e.state))?.id);
+          const sform = fEl?.form || fEl?.closest?.('form');
+          const sbtn = sform && S.isNavForm(sform) && [...sform.querySelectorAll('button,input[type=submit]')].find(b => S.isVisible(b) && !S.isSubmitLike(b) &&
+            /\b(search|find|show|go|explore)\b|найти|искать|показать|buscar/i.test(`${S.labelOf(b)} ${b.value || ''} ${b.getAttribute('aria-label') || ''}`));
+          if (sbtn && !task.steps.some(s => s.reason === 'search with the values from your goal' && s.url === location.href)) {
+            const before = S.signature();
+            sbtn.click();
+            const changed = await waitForChange(before);
+            await send({ type: 'addStep', step: { n: task.steps.length + 1, t0: Date.now(), action: 'click', label: S.labelOf(sbtn), reason: 'search with the values from your goal', outcome: changed ? 'clicked' : 'clicked; no visible change', ms: 0, url: location.href } });
+            continue;
+          }
           await send({ type: 'addStep', step: { n: task.steps.length + 1, t0: Date.now(), action: 'finish', reason: 'all form fields are filled', outcome: 'finish', ms: 0, url: location.href } });
           await prepareConfirm(task, '');
           return;
@@ -834,6 +867,20 @@
                 [/address|street|адрес|улиц/, ['address', 'street', 'address1']]].find(([re]) => re.test(lab));
               if (own && r.key !== 'none' && !own[1].includes(r.key)) r.key = own[1].find(k => all[k]) || 'none';
             }
+            // Route fields (From / To / Origin / Destination): the value comes from the goal ("from Madrid to
+            // Barcelona"), never from the profile city (seen on aviasales: both got the profile's "Berlin").
+            {
+              const lab = target.label.toLowerCase() + ' ' + (elT?.placeholder || '').toLowerCase() + ' ' + (elT?.name || '').toLowerCase();
+              const isFrom = /\b(from|origin|depart\w*|leaving)\b|откуда|origen|desde/.test(lab);
+              const isTo = !isFrom && /\b(to|destination|arriv\w*|going)\b|куда|destino/.test(lab);
+              if (isFrom || isTo) {
+                const g = String(task.goal || '');
+                const word = '([A-ZА-ЯЁ][\\p{L}.\'-]+(?:\\s+[A-ZА-ЯЁ][\\p{L}.\'-]+)?)';
+                const m = isFrom ? g.match(new RegExp(`(?:^|\\s)(?:from|из|desde|de)\\s+${word}`, 'u')) : g.match(new RegExp(`(?:^|\\s)(?:to|во?|a|hasta)\\s+${word}`, 'u'));
+                if (m) { all.__route = m[1]; r.key = '__route'; }
+                else r.key = 'none';
+              }
+            }
             // Value/field sanity, independent of the model mapping (all seen on live sites):
             //  - password fields only take a value the user typed as an answer, never a profile value;
             //  - an email goes only into an email-like field, a non-email profile value never into an email field;
@@ -936,6 +983,10 @@
               const best = group.sort((a, b) => a.p - b.p)[0];
               return { action: 'click', elementId: best.e.id, value: '', reason: `cheapest option (${best.p}) of ${group.length}`, modelMs: 0 };
             })();
+            // A visible purchase button (Buy / Purchase / Pay / Checkout, often to a third-party seller): the agent
+            // never presses it and does not ask the model (the page is usually large). The person takes over here.
+            const buyBtn = !goalSel && !navGo && !cheapest && [...document.querySelectorAll('button,a,[role=button],input[type=submit]')]
+              .find(b => S.isVisible(b) && !b.closest('#__safari_agent_panel') && /^\s*(buy|buy now|purchase|pay|checkout|check out|book now|купить|оплатить|comprar)\b/i.test(S.labelOf(b) || b.value || ''));
             // Shortcut: exactly one not-yet-clicked element matches the goal: click it without a model call.
             const clickedLabels = new Set(task.steps.filter(s => s.action === 'click').map(s => s.context || s.label));
             const goalHits = snap.elements.filter(e => e.match === 'MATCHES-GOAL');
@@ -943,6 +994,12 @@
             if (goalSel) act = goalSel;
             else if (navGo) act = navGo;
             else if (cheapest) act = cheapest;
+            else if (buyBtn) {
+              const ctx = S.clean(S.contextOf(buyBtn), 120);
+              await send({ type: 'addStep', step: { n: task.steps.length + 1, t0, action: 'read', label: S.labelOf(buyBtn), reason: 'a purchase button is on screen', outcome: 'handed over before buying', ms: 0, url: location.href } });
+              await handoff(`Found it: ${ctx}. Buying is yours: check the details and press "${S.labelOf(buyBtn)}" yourself.`);
+              return;
+            }
             else if (goalHits.length === 1 && fresh.length === 1 && !task.noShortcut) {
               act = { action: 'click', elementId: fresh[0].id, value: '', reason: 'only element matching the goal (no model call)', modelMs: 0 };
             } else {

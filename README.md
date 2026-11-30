@@ -493,3 +493,7 @@ Test: blazedemo.com (a public flight-booking practice site), goal "Book me a fli
 - Handoff is also used instead of failing when the agent is stuck (an action did not change the page), at the step limit, or when the model is not responding. The page stays as it is; Continue resumes from the current page with a fresh step budget.
 - Notifications: on handoff or a question the extension posts a local notification ("Hopla needs you"); the app asks for permission on first launch. The banner itself is not verified yet: the permission prompt on the test iPhone still needs a tap.
 - Local suite: 10/10 (site6-card now expects a handoff with no card data typed).
+
+### Live check: aviasales.com (Mac Safari, 2026-11-30)
+Goal "Find the cheapest flight from Madrid to Barcelona on 15 December. Show me before buying." **Reached the seller's Buy button and handed over; nothing bought.** Steps: cleared the site's geo-guessed origin ("Zaragoza"), typed Madrid and Barcelona from the goal (route fields never take the profile city), pressed "Search flights", opened the cheapest ticket ($38), saw "Buy" and stopped with "Your turn". Fixes this needed: route values from the goal, search forms count as non-personal, any visible Buy/Pay button ends the run with a handoff.
+Not done: **the date (15 December) was not set**; the date picker is a custom widget. iPhone run pending (phone was locked).

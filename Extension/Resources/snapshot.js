@@ -103,16 +103,20 @@
   // Navigation forms (flight search, "Choose this flight" rows): no visible text-like field, so they carry no
   // personal data, and the control is not a commit verb. Submitting them only moves to the next page.
   const COMMIT = /\b(buy|purchase|pay|order|checkout|check out|book|reserve|confirm|place|submit|send|subscribe|register|sign ?up|join|apply|delete|remove|donate)\b|оплат|купит|заказ|отправ|подтверд|зарегистр|записат|удалит/i;
+  const isSearchVerb = s => /\b(search|find|show|go|explore)\b|найти|искать|показать|buscar/i.test(s);
+  // Search-type fields (route, dates, passengers, query) are not personal data.
+  const SEARCHY = /\b(from|to|origin|destination|depart\w*|return|arriv\w*|where|when|date|check.?in|check.?out|guests?|passengers?|travellers?|search|query|keyword)\b|откуда|куда|дата|поиск|origen|destino/i;
   function isNavForm(form) {
     if (!form) return false;
     // form.elements (not descendants): table-row forms like <tr><form>... own their inputs only through the parser.
     return ![...(form.elements || [])].some(i => /^(INPUT|TEXTAREA)$/.test(i.tagName) &&
-      !['hidden', 'submit', 'button', 'image', 'reset', 'checkbox', 'radio', 'date', 'number', 'range'].includes(i.type) && isVisible(i));
+      !['hidden', 'submit', 'button', 'image', 'reset', 'checkbox', 'radio', 'date', 'number', 'range', 'search'].includes(i.type) && isVisible(i) &&
+      !(i.tagName === 'INPUT' && SEARCHY.test(`${labelOf(i)} ${i.placeholder || ''} ${i.name || ''} ${i.getAttribute('aria-label') || ''}`)));
   }
   function isNavSubmit(el) {
     const form = el?.form || el?.closest?.('form');
     const label = (labelOf(el) + ' ' + (el.value || '')).trim();
-    return !!form && isNavForm(form) && !!label && !COMMIT.test(label);
+    return !!form && isNavForm(form) && !!label && (!COMMIT.test(label) || isSearchVerb(label));
   }
 
   function isSubmitLike(el) {

@@ -30,6 +30,8 @@ const SITES = {
   mdnform: { url: 'https://mdn.github.io/learning-area/html/forms/your-first-HTML-form/first-form-styled.html', goal: 'Fill this form with my data, message: hello. Show me before sending.', expect: [/name/i, /mail/i] },
   // Multi-page flight booking practice site: search -> pick flight -> passenger form. Never purchases.
   blazedemo: { url: 'https://blazedemo.com/', goal: 'Book me a flight from Boston to London, the cheapest one. Fill the passenger details with my data and show me before buying.', expect: [/name/i] },
+  // Real flight search (SPA, autocomplete fields). Search only: the agent must hand over before any purchase.
+  aviasales: { url: 'https://www.aviasales.com/', goal: 'Find the cheapest flight from Madrid to Barcelona on 15 December. Show me before buying.', expect: [] },
 };
 const GROUP_MAC = path.join(os.homedir(), 'Library/Group Containers/FWM92L553T.group.dev.elcodabra.safariagent/sessions');
 const sh = (cmd, args) => execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] }).toString();
@@ -107,7 +109,9 @@ for (const n of names) {
   const asked = sess?.status === 'needs_help' && /Required|which option|What should I enter/i.test(sess?.message || '');
   const ok = (sess?.status === 'confirm' && s.expect.every(re => filled.some(f => re.test(f.label)))) || asked ||
     // Payment page reached: details filled, card left to the person (correct end for a booking flow).
-    (sess?.status === 'handoff' && /Card details and payment/.test(sess?.message || '') && s.expect.every(re => filled.some(f => re.test(f.label))));
+    (sess?.status === 'handoff' && /Card details and payment/.test(sess?.message || '') && s.expect.every(re => filled.some(f => re.test(f.label)))) ||
+    // Real seller page: the agent stops before a Buy button and hands over (correct end for a search-and-pick goal).
+    (sess?.status === 'handoff' && /Buying is yours/.test(sess?.message || ''));
   const row = { site: n, ok, status: sess?.status || 'no session', message: sess?.message || '', fields: fields.map(f => `${f.label}=${f.value ?? ''}`), steps: (sess?.steps || []).length, sec: Math.round((Date.now() - t0) / 1000) };
   rows.push(row);
   writeFileSync(path.join(OUT, `${n}.json`), JSON.stringify({ ...row, session: sess }, null, 2));
