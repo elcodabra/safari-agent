@@ -829,6 +829,21 @@
               await sleep(900); snap = S.take(task.plan);
             }
           }
+          // Route field visible but empty (aviasales mobile: "To" empty, origin geo-filled): type the goal's
+          // city in code and pick the matching suggestion, before the model wanders off to promo tiles.
+          if (from && to && hasRouteField && !task.steps.some(s => s.reason === 'route to from your goal')) {
+            const toEl = [...document.querySelectorAll('input')].find(i => S.isVisible(i) && !i.value &&
+              /^\s*(to|where to\??|destination|куда|destino)\s*$/i.test(`${S.labelOf(i) || i.placeholder || i.getAttribute('aria-label') || ''}`));
+            if (toEl) {
+              toEl.focus(); setNativeValue(toEl, to); fire(toEl, 'input'); fire(toEl, 'change');
+              await sleep(1200);
+              const opt = [...document.querySelectorAll('[role=option],li')].find(o => S.isVisible(o) && (o.innerText || '').toLowerCase().includes(to.toLowerCase()));
+              if (opt) { opt.click(); await sleep(500); }
+              await send({ type: 'addStep', step: { n: task.steps.length + 1, t0: Date.now(), action: 'type', label: S.labelOf(toEl) || 'To', value: to, reason: 'route to from your goal',
+                outcome: opt ? `typed ${to}, picked "${S.clean(opt.innerText, 30)}"` : `typed ${to}, no suggestion`, ms: 0, url: location.href, mode: 'fill' } });
+              snap = S.take(task.plan);
+            }
+          }
         }
         // Date from the goal into a date button/field of the search form (custom calendars: aviasales "Departure").
         {
