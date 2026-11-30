@@ -4,6 +4,8 @@
       "fields": [ { "fieldPath": "host", "order": "ASCENDING" }, { "fieldPath": "at", "order": "DESCENDING" } ] }
   ],
   "fieldOverrides": [
-    { "collectionGroup": "ratelimits", "fieldPath": "expireAt", "ttl": true, "indexes": [] }
+    { "collectionGroup": "ratelimits", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "waitlist_ratelimits", "fieldPath": "expireAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "waitlist", "fieldPath": "deleteAt", "ttl": true, "indexes": [] }
   ]
 }

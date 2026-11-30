@@ -101,7 +101,7 @@ const RECIPES_BASE = 'https://europe-west1-safari-agent-recipes.cloudfunctions.n
 // Messages that read-modify-write the task run one at a time per tab. Without this, two concurrent patchTask/answer/
 // addStep calls each read the old task and the later write drops the earlier change (seen: a late recipe-sync patch
 // rolled back a test answer and the run hung on needs_help).
-const TASK_WRITES = new Set(['patchTask', 'answer', 'addStep', 'updateStep', 'start', 'clear', 'stop']);
+const TASK_WRITES = new Set(['patchTask', 'answer', 'addStep', 'updateStep', 'start', 'clear', 'stop', 'resume']);
 const taskQueue = new Map();
 function serialized(tabId, fn) {
   const prev = taskQueue.get(tabId) || Promise.resolve();
@@ -202,6 +202,19 @@ function handle(msg, sender, tabId) {
         browser.tabs.sendMessage(tabId, { type: 'kick' }).catch(() => {});
         return task;
       }
+      case 'resume': {
+        // The person took over (handoff) and gives control back: continue from the page as it is now.
+        // The step budget restarts so a long flow can go on; history stays for the model.
+        const t = await getTask(tabId); if (!t) return null;
+        t.status = 'running'; t.message = ''; t.cardLeft = false; t.skipped = []; t.stepBase = t.steps.length;
+        t.steps.push({ n: t.steps.length + 1, t0: Date.now(), action: 'read', label: '', reason: 'you gave control back', outcome: 'resumed', ms: 0 });
+        await putTask(tabId, t); await broadcast(tabId);
+        browser.tabs.sendMessage(tabId, { type: 'kick' }).catch(() => {});
+        return t;
+      }
+      case 'notify':
+        // Local notification (posted by the native handler) when the agent waits for the person.
+        return nativeOpt({ type: 'notify', title: msg.title || 'Hopla', body: msg.body || '' });
       case 'stop': {
         const t = await getTask(tabId); if (!t) return null;
         t.status = 'stopped'; t.message = 'Stopped by user.';
@@ -215,6 +228,7 @@ function handle(msg, sender, tabId) {
       case 'suggestGet': return nativeOpt({ type: 'suggest.get', host: msg.host || '' });
       case 'suggestFeedback': return nativeOpt({ type: 'suggest.feedback', key: msg.key || '', action: msg.action || '' });
       case 'calendarParse': return nativeOpt({ type: 'calendar.parse', text: msg.text || '' });
+      case 'calendarCheck': return nativeOpt({ type: 'calendar.check', text: msg.text || '', minutes: msg.minutes || 60 });
 
       case 'patchTask': {
         const t = await getTask(tabId); if (!t) return null;

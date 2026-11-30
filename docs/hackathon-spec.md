@@ -64,11 +64,11 @@ One `LanguageModelSession` API, two models, chosen at runtime:
 - [ ] App Check debug provider set up; token registered.
 - [ ] Public GitHub repo, Apache-2.0 LICENSE, README with setup + value proposition.
 - [ ] "Built during the submission period" summary (the project started in November 2026).
-- [ ] YouTube video, public, English.
+- [x] YouTube video, public, English: https://youtu.be/APtO1MD6cfE (music + burned-in subtitles, no voice yet; `scripts/make-video.py`).
 - [ ] Devpost text: how Firebase AI Logic is used, features, value proposition.
 - [ ] TestFlight link, if review allows; otherwise build instructions.
 
 ## 9. Honest limits
 - Never submits forms. Login, captcha and payment pages are out of scope.
-- Cloud mode sends the goal, page text and profile to Gemini.
+- Cloud mode sends the goal and page text to Gemini. Profile values and the user's answers are replaced by placeholders (`{email}`) before the call and filled back in on the device (`CloudRedactor` in `Extension/Hybrid.swift`).
 - Mac version: tested in Safari, distributed as a local build only.

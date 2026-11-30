@@ -8,5 +8,23 @@
   "firestore": {
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "../landing",
+    "cleanUrls": true,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/waitlist",
+        "function": {
+          "functionId": "waitlist",
+          "region": "europe-west1"
+        }
+      }
+    ]
   }
 }

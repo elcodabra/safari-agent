@@ -100,8 +100,24 @@
   }
 
   /** True if activating this element would submit a form (structural check, plus generic wording). */
+  // Navigation forms (flight search, "Choose this flight" rows): no visible text-like field, so they carry no
+  // personal data, and the control is not a commit verb. Submitting them only moves to the next page.
+  const COMMIT = /\b(buy|purchase|pay|order|checkout|check out|book|reserve|confirm|place|submit|send|subscribe|register|sign ?up|join|apply|delete|remove|donate)\b|оплат|купит|заказ|отправ|подтверд|зарегистр|записат|удалит/i;
+  function isNavForm(form) {
+    if (!form) return false;
+    // form.elements (not descendants): table-row forms like <tr><form>... own their inputs only through the parser.
+    return ![...(form.elements || [])].some(i => /^(INPUT|TEXTAREA)$/.test(i.tagName) &&
+      !['hidden', 'submit', 'button', 'image', 'reset', 'checkbox', 'radio', 'date', 'number', 'range'].includes(i.type) && isVisible(i));
+  }
+  function isNavSubmit(el) {
+    const form = el?.form || el?.closest?.('form');
+    const label = (labelOf(el) + ' ' + (el.value || '')).trim();
+    return !!form && isNavForm(form) && !!label && !COMMIT.test(label);
+  }
+
   function isSubmitLike(el) {
     if (!el) return false;
+    if (isNavSubmit(el)) return false;
     const tag = el.tagName;
     if (tag === 'INPUT' && ['submit', 'image'].includes(el.type)) return true;
     if (tag === 'BUTTON') {
@@ -276,5 +292,5 @@
 
   function resolve(id) { return currentMap.get(id) || null; }
 
-  globalThis.__agentSnap = { take, goalMatch, resolve, isSubmitLike, isCustomField, stateOf, labelOf, contextOf, isVisible, signature, clean, hash };
+  globalThis.__agentSnap = { take, goalMatch, resolve, isSubmitLike, isNavForm, isCustomField, stateOf, labelOf, contextOf, isVisible, signature, clean, hash };
 })();

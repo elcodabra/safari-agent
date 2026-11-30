@@ -29,6 +29,7 @@ Today Hopla handles the most common kind of web task end to end: finding the rig
   - **On device:** `SystemLanguageModel.default` when Apple Intelligence is available. Private, free, works offline.
   - **Cloud:** `FirebaseAI.firebaseAI(backend: .vertexAI(location: "global")).geminiLanguageModel(name: "gemini-3.5-flash-lite")`, used when the on-device model is unavailable or when it fails on a step (context window, guardrail, unsupported language).
 - Settings: Automatic / On device only / Cloud (Gemini).
+- **Profile values never reach the cloud:** before a Gemini call, every profile value and every answer the user gave is replaced by a placeholder (`{email}`, `{fullName}`) in the profile block, the page snapshot (filled fields), the history and the goal. Gemini answers with placeholders, and the device puts the real values back (`CloudRedactor` in `Extension/Hybrid.swift`).
 - Each step in the live panel carries an engine badge ("On device" or "Gemini").
 - App Check is enforced for AI Logic (debug provider for this build).
 - Other Firebase products:
@@ -65,7 +66,6 @@ Today Hopla handles the most common kind of web task end to end: finding the rig
 
 ## What's next
 - Broader tasks beyond forms: multi-page flows, comparisons ("find the cheapest slot this week"), and follow-ups from Chat.
-- Send only field labels and profile keys to the cloud, never the values.
 - Bring your own MCP servers (Todoist, a company HR portal): read tools in Chat, write tools behind a confirm card, form fields filled from a server (designed in Figma, `docs/ROADMAP.md` §7).
 - Event cards in Chat from pages you already used ("find an AI event that fits my Friday").
 - Remote Config for the model choice.

@@ -84,3 +84,4 @@ exports.recipes = onRequest({ region: 'europe-west1', cors: true, maxInstances: 
     return res.status(500).json({ error: 'internal' });
   }
 });
+exports.waitlist = require('./waitlist.js').waitlist;

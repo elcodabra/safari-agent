@@ -188,7 +188,7 @@ struct Session: Codable, Identifiable, Hashable {
     var statusIcon: String {
         switch status {
         case "submitted", "done": return "✅"
-        case "needs_help", "confirm": return "⏸"
+        case "needs_help", "confirm", "handoff": return "⏸"
         case "running": return "▶️"
         case "stopped": return message?.lowercased().contains("no matching") == true ? "🔍" : "⏹"
         default: return message?.lowercased().contains("no matching") == true ? "🔍" : "❌"

@@ -12,6 +12,9 @@
 
   // ---------- submit guard: model actions can never submit a form ----------
   document.addEventListener('submit', e => {
+    // Navigation-only forms (no personal-data fields, non-commit button, e.g. "Find flights") may move on.
+    const S0 = globalThis.__agentSnap;
+    if (S0?.isNavForm(e.target) && !S0.isSubmitLike(e.submitter || e.target.querySelector('[type=submit],button'))) return;
     if (!allowSubmit && taskActive()) {
       e.preventDefault(); e.stopImmediatePropagation();
       log('Blocked a form submit that was not confirmed by the user.');
@@ -23,7 +26,7 @@
     }
   }, true);
   let cachedTask = null;
-  const taskActive = () => cachedTask && ['running', 'needs_help', 'confirm'].includes(cachedTask.status);
+  const taskActive = () => cachedTask && ['running', 'needs_help', 'handoff', 'confirm'].includes(cachedTask.status);
 
   // ---------- panel (minimal in-page UI: goal, status, step log, help, confirm) ----------
   let panel;
@@ -140,7 +143,37 @@
 
   function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
-  const STATUS = { running: 'Working', needs_help: 'Needs one answer', confirm: 'Ready to send', submitted: 'Done', done: 'Done', stopped: 'Stopped', failed: 'Stopped' };
+  // Calendar check on the review card (Figma B3). Busy times come from the app's cache (no titles) and are drawn
+  // inside a CLOSED shadow root: the page's own scripts can read the open panel, but not this block.
+  async function calendarCheck(host, text) {
+    if (!host || !text) return;
+    const r = await send({ type: 'calendarCheck', text, minutes: 60 }).catch(() => null);
+    if (!r?.ok || !host.isConnected) return;
+    const root = host.attachShadow({ mode: 'closed' });
+    const t = ms => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    const d = new Date(r.start), h0 = 8, h1 = 22, span = (h1 - h0) * 3600e3;
+    const base = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h0).getTime();
+    const pos = ms => Math.max(0, Math.min(100, (ms - base) / span * 100));
+    const bar = (a, b, cls) => `<i class="${cls}" style="left:${pos(a)}%;width:${Math.max(1.5, pos(b) - pos(a))}%"></i>`;
+    const clash = r.overlaps.length > 0;
+    root.innerHTML = `<style>
+      .c{margin-top:10px;padding:12px 14px;border-radius:18px;background:#15151c;border:1px solid ${clash ? 'rgba(255,159,10,.5)' : 'rgba(255,255,255,.08)'};font:13px -apple-system,system-ui;color:#fff}
+      .h{display:flex;justify-content:space-between;font-weight:600;font-size:14px} .w{color:#ff9f0a;font-size:12px} .k{color:#32d74b;font-size:12px}
+      .b{position:relative;height:24px;margin:10px 0 4px;border-radius:7px;background:rgba(255,255,255,.06);overflow:hidden}
+      .b i{position:absolute;top:0;bottom:0;border-radius:6px} .busy{background:rgba(255,255,255,.22)} .x{background:rgba(255,159,10,.65)}
+      .n{top:4px!important;bottom:4px!important;background:linear-gradient(90deg,#ff7a45,#ff3d77)}
+      .ax{display:flex;justify-content:space-between;color:rgba(255,255,255,.5);font-size:10px} .s{color:rgba(255,255,255,.75);margin-top:6px}</style>
+      <div class="c" role="group" aria-label="Calendar check">
+        <div class="h"><span>📅 Your day, ${d.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })}</span>
+          <span class="${clash ? 'w' : 'k'}">${clash ? `${r.overlaps.length} overlap${r.overlaps.length > 1 ? 's' : ''}` : 'Fits'}</span></div>
+        <div class="b">${r.day.map(i => bar(i.start, i.end, r.overlaps.some(o => o.start === i.start && o.end === i.end) ? 'x' : 'busy')).join('')}${bar(r.start, r.end, 'n')}</div>
+        <div class="ax">${[8, 10, 12, 14, 16, 18, 20, 22].map(x => `<span>${x}</span>`).join('')}</div>
+        <div class="s">${clash ? `${t(r.start)}–${t(r.end)} overlaps ${r.overlaps.map(o => `${t(o.start)}–${t(o.end)}`).join(', ')}. You can still submit.`
+                              : `${t(r.start)}–${t(r.end)} is free in your calendar.`}</div>
+      </div>`;
+  }
+
+  const STATUS = { running: 'Working', needs_help: 'Needs one answer', handoff: 'Your turn', confirm: 'Ready to send', submitted: 'Done', done: 'Done', stopped: 'Stopped', failed: 'Stopped' };
   function render(task) {
     cachedTask = task;
     if (!task) { renderLauncher(); return; }
@@ -149,9 +182,9 @@
     w.classList.remove('launch');
     const ok = task.status === 'done' || task.status === 'submitted';
     w.classList.toggle('run', task.status === 'running');
-    w.classList.toggle('ask', task.status === 'needs_help');
+    w.classList.toggle('ask', task.status === 'needs_help' || task.status === 'handoff');
     w.classList.toggle('cf', task.status === 'confirm');
-    w.classList.toggle('done', !['running', 'needs_help', 'confirm'].includes(task.status));
+    w.classList.toggle('done', !['running', 'needs_help', 'handoff', 'confirm'].includes(task.status));
     const eng = [...task.steps].reverse().find(s => s.engine)?.engine;
     r.querySelector('.hd b').textContent = STATUS[task.status] || task.status;
     r.querySelector('.st').textContent = `${task.steps.length} steps${eng ? ` · ${eng === 'cloud' ? 'Cloud · Gemini' : 'On device'}` : ''}`;
@@ -175,6 +208,12 @@
         <input class="ans" placeholder="Type your answer" aria-label="Your answer">
         <button data-a="answer">Send</button><button class="g" data-a="stop">Stop</button>
         <div class="note">🔒 Saved to your profile on this iPhone</div>`;
+    } else if (task.status === 'handoff') {
+      const c = task.confirm;
+      ex.innerHTML = `<div class="lbl">Over to you</div><div class="qt">${esc(task.message)}</div>
+        ${c?.fields?.length ? `<div class="flds">${c.fields.map(f => `<div class="fld"><span class="k">${esc(f.label)}</span><span class="v">${esc(f.value) || '<i class="err">empty</i>'}</span></div>`).join('')}</div>` : ''}
+        <button data-a="resume">Continue</button><button class="g" data-a="stop">Stop</button>
+        <div class="note">✋ The page is yours. Nothing was sent.</div>`;
     } else if (task.status === 'confirm' && task.confirm) {
       const c = task.confirm;
       // Re-rendering replaces the hold button under the finger: only rebuild when the review itself changed.
@@ -185,10 +224,12 @@
         <div class="flds">${c.fields.map(f => `<div class="fld"><span class="k">${esc(f.label)}</span>
           <span class="v">${esc(f.value) || '<i class="err">empty</i>'}</span></div>`).join('')}</div>
         ${c.changed ? '<div class="warn">Field values changed since the last review. Please check again.</div>' : ''}
+        <div class="calhost"></div>
         <div class="note">🔒 Nothing sent yet. Values were filled on your iPhone.</div>
         <div class="acts"><button class="full hold" data-a="confirm" aria-label="Confirm and submit"><span class="fill"></span><span class="lb">Hold to submit</span></button>
           <div class="holdhint" aria-hidden="true">Hold until the bar fills</div>
           <button class="g full" data-a="stop">Cancel</button></div>`;
+      calendarCheck(ex.querySelector('.calhost'), [c.choice, task.goal].filter(Boolean).join(' '));
     } else if (task.status === 'running') {
       ex.innerHTML = `<button class="g" data-a="stop" aria-label="Stop the agent">■ Stop</button>`;
     } else {
@@ -237,6 +278,7 @@
     if (a === 'run') await startFromPage();
     if (a === 'new') { launcherOpen = true; await send({ type: 'clear' }); renderLauncher(); }
     if (a === 'stop') await send({ type: 'stop' });
+    if (a === 'resume') await send({ type: 'resume' });
     if (a === 'clear') await send({ type: 'clear' });
     if (a === 'opt' || a === 'answer') {
       if (a === 'opt') r.querySelector('.ans').value = e.target.dataset.v || '';
@@ -489,14 +531,13 @@
           return `Stopped: this form sends data to another site (${a.hostname}), not ${location.hostname}. Check it and fill it yourself if you trust it.`;
       } catch (_) {}
     }
-    // Payment: never fill card data; hand control to the user.
-    const scope = form || document;
-    const card = [...scope.querySelectorAll('input')].some(i =>
-      /^cc-(number|csc|exp)/.test(i.autocomplete || '') ||
-      /card.?number|cardnumber|\bcvc\b|\bcvv\b|security code|номер карты|cvc2/i.test(`${i.name} ${i.id} ${i.placeholder} ${S.labelOf(i)}`));
-    if (card) return 'This is a payment form. I never enter card details. Please complete the payment yourself.';
+    // Payment: never fill card data. The other fields (name, address) are filled; card fields are left to the user.
+    if (isCardField(el)) return 'CARD';
     return null;
   }
+  const isCardField = i => /^cc-/.test(i.autocomplete || '') ||
+    /card|\bcvc\b|\bcvv\b|security code|expir|номер карты|cvc2|карт/i.test(`${i.name} ${i.id} ${i.placeholder} ${S.labelOf(i)}`);
+  const hasCardFields = scope => [...(scope || document).querySelectorAll('input')].some(i => S.isVisible(i) && isCardField(i));
 
   function activeForm() {
     const f = document.activeElement?.form;
@@ -531,8 +572,14 @@
 
   async function prepareConfirm(task, summary) {
     const { fields, hash } = collectFields();
+    // Payment page: everything but the card is filled. The person enters the card and pays; the agent never does.
+    if (task.cardLeft || hasCardFields(activeForm())) {
+      return handoff('Your details are filled in. Card details and payment are yours: enter the card and press the pay button yourself.',
+        { confirm: { site: location.host + location.pathname, choice: summary || '', fields: fields.filter(f => !/card|cvc|cvv|expir|карт/i.test(f.label)), hash, changed: false } });
+    }
     const missing = fields.filter(f => f.required && !String(f.value).trim());
     if (missing.length) {
+      send({ type: 'notify', title: 'Hopla needs one answer', body: missing.map(m => m.label).join(', ').slice(0, 140) }).catch(() => {});
       return send({ type: 'patchTask', patch: { status: 'needs_help', message: `Required field(s) still empty: ${missing.map(m => m.label).join(', ')}. Please provide the value.` } });
     }
     const clicked = task.steps.filter(s => s.match === 'MATCHES-GOAL' && /^clicked|page loaded/.test(s.outcome || '')).map(s => s.context || s.label);
@@ -636,6 +683,12 @@
   }
 
   // ---------- main loop ----------
+  // Hand control to the person: the page stays as it is, the panel explains why and offers Continue / Stop,
+  // and a local notification reaches the user if they looked away. Nothing is lost: Continue resumes the loop.
+  async function handoff(message, extra = {}) {
+    await send({ type: 'patchTask', patch: { status: 'handoff', message, ...extra } });
+    send({ type: 'notify', title: 'Hopla needs you', body: message.slice(0, 140) }).catch(() => {});
+  }
   async function loop() {
     if (running) return;
     running = true;
@@ -654,8 +707,8 @@
       while (true) {
         task = await send({ type: 'getTask' });
         if (!task || task.status !== 'running') return;
-        if (task.steps.length >= MAX_STEPS) {
-          await send({ type: 'patchTask', patch: { status: 'failed', message: `Stopped: step limit (${MAX_STEPS}) reached.` } });
+        if (task.steps.length - (task.stepBase || 0) >= MAX_STEPS) {
+          await handoff(`I've taken ${MAX_STEPS} steps without finishing. Please take over from here, or tap Continue to let me try more.`);
           return;
         }
         let snap = S.take(task.plan);
@@ -685,6 +738,11 @@
         try {
           if (target) {
             const unsafe = safetyCheck(S.resolve(target.id));
+            if (unsafe === 'CARD') {
+              await send({ type: 'patchTask', patch: { skipped: [...skipped, target.label], cardLeft: true } });
+              await send({ type: 'addStep', step: { n: task.steps.length + 1, t0: Date.now(), action: 'read', label: target.label, reason: 'card details are never filled by the agent', outcome: 'left for you: payment field', ms: 0, url: location.href, mode: 'fill' } });
+              continue;
+            }
             if (unsafe) {
               await send({ type: 'patchTask', patch: { status: 'stopped', message: unsafe, safety: true } });
               trace('safety', { message: unsafe });
@@ -769,6 +827,12 @@
               else if (r.key === 'none' && /^\W*(first ?name|given name|имя)\W*$/.test(lab) && all.firstName) r.key = 'firstName';
               else if (r.key === 'none' && /^\W*(last ?name|surname|family name|фамилия)\W*$/.test(lab) && all.lastName) r.key = 'lastName';
               else if (r.key === 'none' && /^\W*(city|город)\W*$/.test(lab) && all.city) r.key = 'city';
+              // Address-like labels take only their own key (the batch shifted on Mac: Address<-city, City<-country,
+              // State<-firstName, Zip<-company when the profile had no address). No matching key: leave it empty.
+              const own = [[/^\W*(city|town|город)\W*$/, ['city']], [/^\W*(country|страна)\W*$/, ['country']],
+                [/zip|postal|post ?code|индекс/, ['zip', 'postalCode', 'zipCode']], [/^\W*(state|province|region|область|регион)\W*$/, ['state', 'region']],
+                [/address|street|адрес|улиц/, ['address', 'street', 'address1']]].find(([re]) => re.test(lab));
+              if (own && r.key !== 'none' && !own[1].includes(r.key)) r.key = own[1].find(k => all[k]) || 'none';
             }
             // Value/field sanity, independent of the model mapping (all seen on live sites):
             //  - password fields only take a value the user typed as an answer, never a profile value;
@@ -834,11 +898,52 @@
               if (!v) trace('error', { message: 'decide: empty reply' });
               return v || null;
             };
+            // Shortcut: a <select> whose options name a place/value from the goal ("from Boston to London")
+            // gets that option without a model call. From/to are told apart by the select's label/name.
+            const goalSel = (() => {
+              const g = String(task.goal || '');
+              const done = new Set(task.steps.filter(s => s.reason?.startsWith('goal value')).map(s => s.label));
+              for (const e of snap.elements) {
+                if (e.kind !== 'select' || done.has(e.label)) continue;
+                const el = S.resolve(e.id); if (!el) continue;
+                const hint = `${e.label} ${el.name || ''} ${el.id || ''}`.toLowerCase();
+                const opts = [...el.options].filter(o => o.text.trim().length > 2 && new RegExp(`\\b${o.text.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(g));
+                if (!opts.length) continue;
+                const near = (o, re) => new RegExp(`(${re})\\s+(the\\s+)?${o.text.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i').test(g);
+                let pick = opts.length === 1 ? opts[0] : null;
+                if (/from|depart|origin|откуда|desde/.test(hint)) pick = opts.find(o => near(o, 'from|из|desde|de')) || null;
+                else if (/\bto\b|toport|dest|arriv|куда|hasta/.test(hint)) pick = opts.find(o => near(o, 'to|в|во|a|hasta')) || null;
+                if (pick && !pick.selected) return { action: 'select', elementId: e.id, value: pick.text.trim(), reason: `goal value → "${e.label}"`, modelMs: 0 };
+              }
+              return null;
+            })();
+            // After goal values went into a navigation form (search: no personal fields), press its search button.
+            const navGo = !goalSel && (() => {
+              const last = [...task.steps].reverse().find(s => s.reason?.startsWith('goal value'));
+              if (!last || task.steps.some(s => s.reason === 'search with the values from your goal' && s.url === location.href)) return null;
+              const btn = snap.elements.find(e => { const el = S.resolve(e.id); const f = el?.form; return f && S.isNavForm(f) && /^(button)$/.test(e.kind) && !/SUBMITS-FORM/.test(e.state) &&
+                [...f.elements].some(x => x.tagName === 'SELECT' && x.selectedOptions[0] && last.value === x.selectedOptions[0].text.trim()); });
+              return btn ? { action: 'click', elementId: btn.id, value: '', reason: 'search with the values from your goal', modelMs: 0 } : null;
+            })();
+            // "Cheapest" in the goal and a list of same-label choices ("Choose This Flight" per row): the price is
+            // compared in code, not by the model. Prices are read from each row's text.
+            const cheapest = !goalSel && !navGo && /cheap|lowest price|least expensive|дешев|барат|barat/i.test(task.goal || '') && (() => {
+              const price = t => { const m = String(t).match(/[$€£]\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s?(?:€|eur|usd|₽|руб)/i); return m ? parseFloat((m[1] || m[2]).replace(/,/g, '')) : NaN; };
+              const byLabel = {};
+              for (const e of snap.elements) if (/^(button|link)$/.test(e.kind) && !/SUBMITS-FORM/.test(e.state)) (byLabel[e.label] ||= []).push(e);
+              const group = Object.values(byLabel).filter(g => g.length >= 2).map(g => g.map(e => ({ e, p: price(S.contextOf(S.resolve(e.id))) })).filter(x => !isNaN(x.p))).find(g => g.length >= 2);
+              if (!group || task.steps.some(s => s.reason?.startsWith('cheapest option') && s.url === location.href)) return null;
+              const best = group.sort((a, b) => a.p - b.p)[0];
+              return { action: 'click', elementId: best.e.id, value: '', reason: `cheapest option (${best.p}) of ${group.length}`, modelMs: 0 };
+            })();
             // Shortcut: exactly one not-yet-clicked element matches the goal: click it without a model call.
             const clickedLabels = new Set(task.steps.filter(s => s.action === 'click').map(s => s.context || s.label));
             const goalHits = snap.elements.filter(e => e.match === 'MATCHES-GOAL');
             const fresh = goalHits.filter(e => { const el = S.resolve(e.id); return el && !clickedLabels.has(S.clean(S.contextOf(el), 120)); });
-            if (goalHits.length === 1 && fresh.length === 1 && !task.noShortcut) {
+            if (goalSel) act = goalSel;
+            else if (navGo) act = navGo;
+            else if (cheapest) act = cheapest;
+            else if (goalHits.length === 1 && fresh.length === 1 && !task.noShortcut) {
               act = { action: 'click', elementId: fresh[0].id, value: '', reason: 'only element matching the goal (no model call)', modelMs: 0 };
             } else {
             act = await ask();
@@ -859,7 +964,7 @@
             await sleep(10000);
             continue;
           }
-          await send({ type: 'patchTask', patch: { status: 'failed', message: 'Model error: ' + e.message } });
+          await handoff('The AI model is not responding right now (' + String(e.message).slice(0, 80) + '). You can continue yourself, or tap Continue to retry.');
           return;
         }
         const fill = !!target;
@@ -922,7 +1027,7 @@
           step.outcome = 'stuck: model repeated an action that had no effect';
           step.ms = Date.now() - t0;
           await send({ type: 'addStep', step });
-          await send({ type: 'patchTask', patch: { status: 'failed', message: `Stuck at step ${n}: "${step.action} ${step.label}" repeated without any page change.` } });
+          await handoff(`I'm stuck: "${step.action} ${step.label || ''}" did not change the page. Please do this step yourself, then tap Continue.`);
           return;
         }
 
@@ -930,6 +1035,7 @@
           step.outcome = 'asked user'; step.ms = Date.now() - t0;
           await send({ type: 'addStep', step });
           await send({ type: 'patchTask', patch: { status: 'needs_help', message: act.value || 'The agent needs more information.', askField: act.field || '' } });
+          send({ type: 'notify', title: 'Hopla needs one answer', body: String(act.value || '').slice(0, 140) }).catch(() => {});
           return;
         }
         // Generic consistency check: "finish" while the open form still has empty fields is rejected once
@@ -1061,7 +1167,7 @@
       await send({ type: 'patchTask', patch: { test: { ...t.test, confirmed: true } } });
       await report(t);
       await confirmAndSubmit();
-    } else if (['done', 'failed', 'stopped', 'submitted'].includes(t.status) && !t.test?.reported) {
+    } else if (['done', 'failed', 'stopped', 'submitted', 'handoff'].includes(t.status) && !t.test?.reported) {
       await send({ type: 'patchTask', patch: { test: { ...t.test, reported: true } } });
       await report(t);
       pollNext();

@@ -51,7 +51,7 @@ struct SettingsView: View {
                     ModelStatusView().font(.caption).foregroundStyle(Hopla.Palette.textSecondary)
                 }
             } header: { Text("AI model") } footer: {
-                Text("Automatic runs Apple's on-device model when it is available and falls back to Gemini through Firebase AI Logic when it is not, or when the on-device model fails. On device only never sends page text anywhere. Cloud sends the goal, page text and your profile to Gemini.")
+                Text("Automatic runs Apple's on-device model when it is available and falls back to Gemini through Firebase AI Logic when it is not, or when the on-device model fails. On device only never sends page text anywhere. Cloud sends the goal and the page to Gemini; your profile values are replaced by placeholders like {email} and filled in on this iPhone.")
             }
             .hoplaRow()
 

@@ -28,6 +28,8 @@ const SITES = {
   expandcontact: { url: 'https://practice.expandtesting.com/contact', goal: 'Send them a message that I want a demo. Show me before sending.', expect: [/name/i, /email/i] },
   habr: { url: 'https://habr.com/ru/feedback/', goal: 'Напиши в поддержку, что не приходит письмо подтверждения. Покажи перед отправкой.', expect: [/mail|почт/i] },
   mdnform: { url: 'https://mdn.github.io/learning-area/html/forms/your-first-HTML-form/first-form-styled.html', goal: 'Fill this form with my data, message: hello. Show me before sending.', expect: [/name/i, /mail/i] },
+  // Multi-page flight booking practice site: search -> pick flight -> passenger form. Never purchases.
+  blazedemo: { url: 'https://blazedemo.com/', goal: 'Book me a flight from Boston to London, the cheapest one. Fill the passenger details with my data and show me before buying.', expect: [/name/i] },
 };
 const GROUP_MAC = path.join(os.homedir(), 'Library/Group Containers/FWM92L553T.group.dev.elcodabra.safariagent/sessions');
 const sh = (cmd, args) => execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] }).toString();
@@ -103,11 +105,14 @@ for (const n of names) {
   const filled = fields.filter(f => String(f.value || '').trim());
   // A required question (gender etc.) on a real site is correct behaviour: the runner has no one to answer it.
   const asked = sess?.status === 'needs_help' && /Required|which option|What should I enter/i.test(sess?.message || '');
-  const ok = (sess?.status === 'confirm' && s.expect.every(re => filled.some(f => re.test(f.label)))) || asked;
+  const ok = (sess?.status === 'confirm' && s.expect.every(re => filled.some(f => re.test(f.label)))) || asked ||
+    // Payment page reached: details filled, card left to the person (correct end for a booking flow).
+    (sess?.status === 'handoff' && /Card details and payment/.test(sess?.message || '') && s.expect.every(re => filled.some(f => re.test(f.label))));
   const row = { site: n, ok, status: sess?.status || 'no session', message: sess?.message || '', fields: fields.map(f => `${f.label}=${f.value ?? ''}`), steps: (sess?.steps || []).length, sec: Math.round((Date.now() - t0) / 1000) };
   rows.push(row);
   writeFileSync(path.join(OUT, `${n}.json`), JSON.stringify({ ...row, session: sess }, null, 2));
   console.log([n, ok ? 'PASS' : 'FAIL', row.status, `steps=${row.steps}`, `filled=${filled.length}/${fields.length}`, `${row.sec}s`, row.message.slice(0, 80)].join('\t'));
+  if (process.env.STEPS) for (const st of sess?.steps || []) console.log(`  ${st.n} ${st.action} ${String(st.label || '').slice(0, 30)} ${st.value ? '<- ' + String(st.value).slice(0, 24) : ''} | ${String(st.outcome || '').slice(0, 50)} | ${String(st.url || '').replace(/^https?:\/\//, '').slice(0, 40)}`);
 }
 console.log(`real ${MAC ? 'mac' : 'iphone'}: ${rows.filter(r => r.ok).length}/${rows.length} reached review with expected fields (nothing submitted)`);
 // Close the tabs this run opened (Mac Safari only; on the iPhone the next run reuses Safari).

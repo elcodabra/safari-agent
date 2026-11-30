@@ -193,7 +193,7 @@ enum TaskStatus {
     init(sessionStatus s: String) {
         switch s {
         case "submitted", "done": self = .submitted
-        case "needs_help", "confirm", "running", "ask", "review": self = .needsYou
+        case "needs_help", "handoff", "confirm", "running", "ask", "review": self = .needsYou
         case "stopped", "cancelled": self = .stopped
         default: self = .failed
         }

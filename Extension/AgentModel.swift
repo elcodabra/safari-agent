@@ -134,21 +134,34 @@ enum AgentModel {
         let profile = req["profile"] as? String ?? ""
         let history = req["history"] as? String ?? ""
         let snapshot = req["snapshot"] as? String ?? ""
-        let prompt = """
-        GOAL (user's own words, may be in any language): "\(goal)"
-        \((req["phase"] as? String).map { "CURRENT STAGE: " + $0 } ?? "")
+        let redactor = CloudRedactor(profile: profile)
+        // Cloud prompts carry placeholders instead of profile values (goal, profile, history and snapshot).
+        func buildPrompt(for engine: Hybrid.Engine) -> String {
+            let cloud = engine == .cloud
+            let r: (String) -> String = { cloud ? redactor.redact($0) : $0 }
+            return """
+            GOAL (user's own words, may be in any language): "\(r(goal))"
+            \((req["phase"] as? String).map { "CURRENT STAGE: " + r($0) } ?? "")
 
-        USER PROFILE:
-        \(profile)
+            USER PROFILE:
+            \(cloud ? redactor.profileForCloud : profile)
+            \(cloud ? "\n" + CloudRedactor.note : "")
 
-        HISTORY:
-        \(history.isEmpty ? "(none yet)" : history)
+            HISTORY:
+            \(history.isEmpty ? "(none yet)" : r(history))
 
-        SNAPSHOT:
-        \(snapshot)
+            SNAPSHOT:
+            \(r(snapshot))
 
-        Choose the single next action.
-        """
+            Choose the single next action.
+            """
+        }
+        let prompt = buildPrompt(for: .device)
+        // Values from a cloud answer: placeholders back to the real profile values, on the device.
+        func action(_ a: AgentAction, _ engine: Hybrid.Engine) -> [String: Any] {
+            let f: (String) -> String = { engine == .cloud ? redactor.restore($0) : $0 }
+            return ["observation": f(a.observation), "action": a.action, "elementId": a.elementId, "value": f(a.value), "reason": f(a.reason)]
+        }
         // New session per step: context is rebuilt from goal + history, so it survives navigation
         // and stays within the on-device context window.
         let started = Date()
@@ -158,9 +171,10 @@ enum AgentModel {
             let keys = (req["keys"] as? [String]) ?? []
             let fields = (req["fields"] as? [String]) ?? []
             let list = fields.enumerated().map { "\($0.offset + 1). \($0.element)" }.joined(separator: "\n")
-            let p = "PROFILE:\n\(req["profile"] as? String ?? "")\n\nFIELDS:\n\(list)\n\nAllowed keys: \(keys.joined(separator: ", ")), none\nFor each field in order, which key fills it?"
-            let (r, engine) = try await Hybrid.run(instructions: fillInstructions) { s in
-                try await s.respond(to: p, generating: FieldMatchList.self, options: GenerationOptions(temperature: 0.0))
+            // The cloud only needs keys to map fields; it never gets the values.
+            let p = { (e: Hybrid.Engine) in "PROFILE:\n\(e == .cloud ? redactor.profileForCloud : profile)\n\nFIELDS:\n\(e == .cloud ? redactor.redact(list) : list)\n\nAllowed keys: \(keys.joined(separator: ", ")), none\nFor each field in order, which key fills it?" }
+            let (r, engine) = try await Hybrid.run(instructions: fillInstructions) { s, e in
+                try await s.respond(to: p(e), generating: FieldMatchList.self, options: GenerationOptions(temperature: 0.0))
             }
             var out: [String] = []
             for i in 0..<fields.count {
@@ -173,9 +187,9 @@ enum AgentModel {
             // One field at a time: the model picks which profile entry fits this field (or none).
             let keys = (req["keys"] as? [String]) ?? []
             let field = req["field"] as? String ?? ""
-            let p = "PROFILE:\n\(req["profile"] as? String ?? "")\n\nFIELD: \(field)\n\nAllowed keys: \(keys.joined(separator: ", ")), none\nWhich key fills this field?"
-            let (r, engine) = try await Hybrid.run(instructions: fillInstructions) { s in
-                try await s.respond(to: p, generating: FieldMatch.self, options: GenerationOptions(temperature: 0.0))
+            let p = { (e: Hybrid.Engine) in "PROFILE:\n\(e == .cloud ? redactor.profileForCloud : profile)\n\nFIELD: \(e == .cloud ? redactor.redact(field) : field)\n\nAllowed keys: \(keys.joined(separator: ", ")), none\nWhich key fills this field?" }
+            let (r, engine) = try await Hybrid.run(instructions: fillInstructions) { s, e in
+                try await s.respond(to: p(e), generating: FieldMatch.self, options: GenerationOptions(temperature: 0.0))
             }
             let k = r.content.key.trimmingCharacters(in: .whitespaces)
             return ["key": keys.contains(k) ? k : "none", "reason": r.content.reason, "engine": engine.rawValue,
@@ -183,19 +197,16 @@ enum AgentModel {
         }
         let first = Hybrid.primary()
         do {
-            let resp = try await Hybrid.session(first, instructions: instructions).respond(to: prompt, generating: AgentAction.self,
+            let resp = try await Hybrid.session(first, instructions: instructions).respond(to: buildPrompt(for: first), generating: AgentAction.self,
                                                  options: GenerationOptions(temperature: 0.0))
-            let a = resp.content
-            return ["observation": a.observation, "action": a.action, "elementId": a.elementId, "value": a.value, "reason": a.reason,
-                    "modelMs": Int(Date().timeIntervalSince(started) * 1000), "engine": first.rawValue]
+            return action(resp.content, first).merging(["modelMs": Int(Date().timeIntervalSince(started) * 1000), "engine": first.rawValue]) { $1 }
         } catch {
             // Auto mode: any on-device failure (context window, guardrail, language) goes to Gemini once.
             if Hybrid.canFallback(from: first) {
-                let resp = try await Hybrid.session(.cloud, instructions: instructions).respond(to: prompt, generating: AgentAction.self,
+                let resp = try await Hybrid.session(.cloud, instructions: instructions).respond(to: buildPrompt(for: .cloud), generating: AgentAction.self,
                                                      options: GenerationOptions(temperature: 0.0))
-                let a = resp.content
-                return ["observation": a.observation, "action": a.action, "elementId": a.elementId, "value": a.value, "reason": a.reason,
-                        "modelMs": Int(Date().timeIntervalSince(started) * 1000), "engine": "cloud", "fallback": String(describing: error)]
+                return action(resp.content, .cloud).merging(["modelMs": Int(Date().timeIntervalSince(started) * 1000), "engine": "cloud",
+                                                             "fallback": String(describing: error)]) { $1 }
             }
             guard let e = error as? LanguageModelSession.GenerationError, case .unsupportedLanguageOrLocale = e else { throw error }
             let framed = """

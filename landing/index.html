@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hopla — your agent in Safari (beta)</title>
+  <meta name="description" content="Hopla is an AI agent inside Safari on iPhone. Say what you need: it fills in sign-ups, bookings and applications with Apple's on-device model, and nothing is sent until you hold Submit. Join the beta.">
+  <meta name="theme-color" content="#0B0B10">
+  <meta name="color-scheme" content="dark">
+  <meta name="waitlist-endpoint" content="/api/waitlist">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/how.css">
+  <link rel="stylesheet" href="css/faq.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" role="banner">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#join" aria-label="Hopla, back to top">
+      <img class="nav__icon" src="assets/app-icon.png" alt="" width="36" height="36">
+      <span class="nav__wordmark">hopla<span class="nav__dot" aria-hidden="true"></span></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" href="#how">How it works</a>
+      <a class="nav__link" href="privacy.html">Privacy</a>
+      <a class="nav__link" href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm nav__cta" href="#join">Join the beta</a>
+  </div>
+</header>
+
+<main id="main">
+<section id="join" class="hero" aria-labelledby="hero-title">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="pill hero__pill"><span class="hero__pill-dot" aria-hidden="true"></span>Private beta · iPhone with iOS 26</p>
+      <h1 id="hero-title" class="hero__title">Say it.<br>Hopla gets it done.</h1>
+      <p class="hero__lead">Your agent in Safari: it signs you up, books, applies and fills in the boring parts, using Apple’s on-device model. Nothing is sent until you hold Submit.</p>
+
+      <form class="waitlist" novalidate data-waitlist>
+        <div class="waitlist__row">
+          <label class="visually-hidden" for="email-hero">Email</label>
+          <input class="waitlist__input" id="email-hero" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+          <button class="btn btn--primary waitlist__btn" type="submit">Join the beta</button>
+        </div>
+        <fieldset class="waitlist__iphone">
+          <legend>Which iPhone do you use? (optional, helps us test on-device and cloud modes)</legend>
+          <label><input type="radio" name="iphone" value="new"> iPhone 15 Pro or newer</label>
+          <label><input type="radio" name="iphone" value="older"> Older iPhone</label>
+          <label><input type="radio" name="iphone" value="unsure"> Not sure</label>
+        </fieldset>
+        <label class="waitlist__consent"><input type="checkbox" name="consent" required> <span>Email me about the Hopla beta. No spam; unsubscribe anytime. See the <a href="privacy.html">privacy notice</a>.</span></label>
+        <p class="waitlist__status" role="status" aria-live="polite"></p>
+        <noscript><p class="waitlist__status is-error">Please turn on JavaScript to join the waitlist.</p></noscript>
+      </form>
+
+      <ul class="hero__trust">
+        <li class="hero__trust-item">
+          <svg class="hero__trust-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 1.5 2.5 3.6v4.1c0 3.2 2.3 5.9 5.5 6.8 3.2-.9 5.5-3.6 5.5-6.8V3.6L8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m5.6 8 1.7 1.7 3.2-3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Profile stays on your iPhone
+        </li>
+        <li class="hero__trust-item">
+          <svg class="hero__trust-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2.5" fill="currentColor"/></svg>
+          You always press Submit
+        </li>
+        <li class="hero__trust-item">
+          <svg class="hero__trust-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><rect x="2" y="3" width="12" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Checks your calendar on device
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero__visual">
+      <p class="visually-hidden">Illustration: an iPhone showing an event registration page for “AI Week Madrid” in Safari, with the name and email fields filled in for Sam Rivera. A Hopla card at the bottom says “Ready to send”, notes it runs on device, shows one overlap on your Friday calendar, and offers a “Hold to submit” button.</p>
+      <div class="phone" aria-hidden="true">
+        <div class="phone__screen">
+          <div class="phone__status">
+            <span>9:41</span>
+            <span class="phone__island"></span>
+            <span class="phone__status-icons"><i></i><i></i><i></i></span>
+          </div>
+          <div class="phone__url"><span class="phone__lock"></span>events.example/ai-week-madrid</div>
+
+          <div class="event">
+            <div class="event__cover">
+              <span class="event__tag">WORKSHOP</span>
+              <span class="event__cover-title">AI Week Madrid</span>
+            </div>
+            <div class="event__body">
+              <p class="event__heading">Agentes con LLM: build your first AI agent</p>
+              <p class="event__row"><span class="event__ico event__ico--cal"></span>Friday, 4 December · 16:00 – 18:00</p>
+              <p class="event__row"><span class="event__ico event__ico--pin"></span>Madrid, Spain</p>
+              <p class="event__host">Hosted by AI Week team</p>
+              <div class="event__reg">
+                <p class="event__reg-title">Registration</p>
+                <div class="event__field"><span class="event__label">Name</span><span class="event__value">Sam Rivera</span></div>
+                <div class="event__field"><span class="event__label">Email</span><span class="event__value">sam@example.com</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review">
+            <div class="review__head">
+              <span class="orb review__orb"></span>
+              <span class="review__title">Ready to send</span>
+              <span class="review__chip">On device</span>
+            </div>
+            <div class="review__day">
+              <div class="review__day-top"><span>Your Friday</span><span class="review__overlap">1 overlap</span></div>
+              <div class="review__bar">
+                <span class="review__busy"></span>
+                <span class="review__event"></span>
+              </div>
+              <div class="review__ticks"><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
+            </div>
+            <div class="review__hold"><span class="review__hold-fill"></span><span class="review__hold-label">Hold to submit</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="how" aria-labelledby="how-title">
+  <div class="how__inner">
+    <header class="how__head">
+      <h2 id="how-title" class="how__title">How it works</h2>
+      <p class="how__sub">Three steps, and you stay in control of the last one.</p>
+    </header>
+
+    <ol class="how__steps">
+      <li class="how__card">
+        <span class="how__num" aria-hidden="true">1</span>
+        <h3 class="how__card-title">Say it</h3>
+        <p class="how__card-text">In your words and language. Or “Hey Siri, ask Hopla”.</p>
+        <div class="how__panel how__panel--say">
+          <p class="visually-hidden">Example: you ask Hopla for an AI workshop after 15:00.</p>
+          <div class="how__say" aria-hidden="true">
+            <div class="how__orb">
+              <svg class="how__mic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+            </div>
+            <div class="how__bubble">“AI workshop after 15:00”</div>
+          </div>
+        </div>
+      </li>
+
+      <li class="how__card">
+        <span class="how__num" aria-hidden="true">2</span>
+        <h3 class="how__card-title">Hopla does it</h3>
+        <p class="how__card-text">It picks 16:00 (13:30 is too early) and fills your details from the profile on your phone.</p>
+        <div class="how__panel how__panel--do">
+          <p class="visually-hidden">Example: Hopla picks the 16:00 session, fills name and email from your profile, and asks you about experience.</p>
+          <div aria-hidden="true">
+            <ul class="how__checklist">
+              <li class="how__check how__check--ok"><span class="how__tick">✓</span>Picked “Agentes con LLM · 16:00”</li>
+              <li class="how__check how__check--ok"><span class="how__tick">✓</span>Full name <span class="how__muted">← profile</span></li>
+              <li class="how__check how__check--ok"><span class="how__tick">✓</span>Email <span class="how__muted">← profile</span></li>
+              <li class="how__check how__check--ask"><span class="how__tick">?</span>Experience? <span class="how__muted">asks you</span></li>
+            </ul>
+            <span class="how__chip how__chip--ok">On device</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="how__card">
+        <span class="how__num" aria-hidden="true">3</span>
+        <h3 class="how__card-title">You hold to send</h3>
+        <p class="how__card-text">Review every field, see if it fits your calendar, then hold Submit. Nothing leaves before that.</p>
+        <div class="how__panel how__panel--hold">
+          <p class="visually-hidden">Example: the Friday 16:00 to 18:00 slot overlaps one event in your calendar from 16:00 to 17:00; the form is sent only once you hold Submit.</p>
+          <div aria-hidden="true">
+            <div class="how__cal">
+              <span>📅 Fri · 16:00–18:00</span>
+              <span class="how__chip how__chip--warn">1 overlap · 16:00–17:00</span>
+            </div>
+            <div class="how__hold">
+              <span class="how__hold-fill"></span>
+              <span class="how__hold-label">Hold to submit</span>
+            </div>
+            <p class="how__safe">🔒 Nothing sent yet</p>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="how__siri">
+      <p class="how__siri-label">Or just say it to Siri</p>
+      <ul class="how__phrases">
+        <li class="how__phrase">“Hey Siri, ask Hopla”</li>
+        <li class="how__phrase">“Hopla, fill this form”</li>
+        <li class="how__phrase">“Sign me up with Hopla”</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <div class="faq__inner">
+    <h2 id="faq-title" class="faq__title">Questions</h2>
+    <div class="faq__list">
+      <details class="faq__item">
+        <summary class="faq__q">Does Hopla send my data to a server?</summary>
+        <div class="faq__a"><p>Your profile stays on the iPhone. If the on-device model is unavailable, Gemini via Firebase sees the page and your request, with your personal values replaced by placeholders; the real values are filled in on the phone.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">Will it ever submit a form by itself?</summary>
+        <div class="faq__a"><p>No. It stops at a review card, and you hold Submit.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">Which sites work?</summary>
+        <div class="faq__a"><p>Most sites in Safari. Login, captcha and payment pages are out of scope.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">What do I need for the beta?</summary>
+        <div class="faq__a"><p>An iPhone with iOS 26 and Safari. Apple Intelligence makes it fully on-device; without it, Hopla uses the cloud fallback.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="cta" class="cta" aria-labelledby="cta-title">
+  <div class="cta__inner">
+    <div class="orb cta__orb" aria-hidden="true"></div>
+    <h2 id="cta-title" class="cta__title">Be first to try Hopla</h2>
+    <p class="cta__sub">We invite testers in small groups through TestFlight.</p>
+    <form class="waitlist" novalidate data-waitlist>
+      <div class="waitlist__row">
+        <label class="visually-hidden" for="email-cta">Email</label>
+        <input class="waitlist__input" id="email-cta" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+        <button class="btn btn--primary waitlist__btn" type="submit">Join the beta</button>
+      </div>
+      <label class="waitlist__consent"><input type="checkbox" name="consent" required> <span>Email me about the Hopla beta. No spam; unsubscribe anytime. See the <a href="privacy.html">privacy notice</a>.</span></label>
+      <p class="waitlist__status" role="status" aria-live="polite"></p>
+        <noscript><p class="waitlist__status is-error">Please turn on JavaScript to join the waitlist.</p></noscript>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__copy">&copy; 2026 Hopla &middot; Built for #BuildHybridAI</p>
+    <nav class="footer__nav" aria-label="Footer">
+      <ul class="footer__links">
+        <li><a class="footer__link" href="privacy.html">Privacy</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/waitlist.js" defer></script>
+</body>
+</html>

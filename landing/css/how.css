@@ -1,0 +1,249 @@
+/* How it works + Siri phrases. Uses base.css tokens with fallbacks. */
+.how {
+  padding: 120px 24px;
+  color: var(--text, #fff);
+}
+.how__inner {
+  max-width: var(--content-width, 1200px);
+  margin: 0 auto;
+}
+.how__head { text-align: center; margin-bottom: 56px; }
+.how__title {
+  margin: 0;
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.how__sub {
+  margin: 14px auto 0;
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text-secondary, rgba(255,255,255,.66));
+}
+
+.how__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.how__card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  background: var(--surface, #15151C);
+  border: 1px solid var(--stroke, rgba(255,255,255,.08));
+  border-radius: var(--radius-card, 24px);
+}
+.how__num {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--accent, linear-gradient(90deg,#FF7A45,#FF3D77));
+  color: #fff;
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+}
+.how__card-title {
+  margin: 18px 0 8px;
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.how__card-text {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary, rgba(255,255,255,.66));
+}
+
+/* Illustration panels */
+.how__panel {
+  margin-top: auto;
+  min-height: 200px;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--bg, #0B0B10);
+  border: 1px solid var(--stroke, rgba(255,255,255,.08));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* 1: orb + bubble */
+.how__say {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.how__orb {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), rgba(255,255,255,0) 45%),
+    conic-gradient(#FF7A45, #FF3D77, #8B5CF6, #FF7A45);
+  box-shadow: 0 0 40px rgba(255,61,119,.35);
+}
+.how__mic { filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.how__bubble {
+  position: relative;
+  padding: 10px 16px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--accent, linear-gradient(90deg,#FF7A45,#FF3D77));
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  text-shadow: 0 1px 1px rgba(0,0,0,.2);
+}
+
+/* 2: checklist */
+.how__checklist {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.how__check { display: flex; align-items: baseline; gap: 8px; color: var(--text, #fff); }
+.how__tick {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  transform: translateY(3px);
+}
+.how__check--ok .how__tick { background: rgba(50,215,75,.16); color: var(--success, #32D74B); }
+.how__check--ask { color: var(--warning, #FF9F0A); }
+.how__check--ask .how__tick { background: rgba(255,159,10,.16); color: var(--warning, #FF9F0A); }
+.how__muted { color: var(--text-tertiary, rgba(255,255,255,.5)); }
+.how__check--ask .how__muted { color: rgba(255,159,10,.8); }
+
+.how__chip {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.how__chip--ok {
+  background: rgba(50,215,75,.14);
+  color: var(--success, #32D74B);
+  border: 1px solid rgba(50,215,75,.3);
+}
+
+.how__chip--warn {
+  background: rgba(255,159,10,.14);
+  color: var(--warning, #FF9F0A);
+  border: 1px solid rgba(255,159,10,.3);
+}
+
+/* 3: calendar + hold bar */
+.how__cal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface, #15151C);
+  border: 1px solid var(--stroke, rgba(255,255,255,.08));
+  font-weight: 600;
+}
+.how__hold {
+  position: relative;
+  margin-top: 14px;
+  height: 48px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255,255,255,.08);
+  display: grid;
+  place-items: center;
+}
+.how__hold-fill {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: var(--accent, linear-gradient(90deg,#FF7A45,#FF3D77));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .how__hold-fill { animation: how-hold 3.2s ease-in-out infinite; }
+  @keyframes how-hold {
+    0%, 15% { right: 100%; }
+    60%, 100% { right: 50%; }
+  }
+}
+.how__hold-label { position: relative; font-weight: 700; font-size: 15px; color: #fff; }
+.how__safe {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--success, #32D74B);
+}
+
+/* Siri phrases */
+.how__siri { margin-top: 56px; text-align: center; }
+.how__siri-label {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: var(--accent, linear-gradient(90deg,#FF7A45,#FF3D77));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.how__phrases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.how__phrase {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg, #0B0B10), var(--bg, #0B0B10)) padding-box,
+    linear-gradient(90deg, #FF7A45, #FF3D77) border-box;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text, #fff);
+}
+
+@media (max-width: 760px) {
+  .how { padding: 72px 16px; }
+  .how__head { margin-bottom: 36px; }
+  .how__sub { font-size: 16px; }
+  .how__steps { grid-template-columns: 1fr; gap: 16px; }
+  .how__card { padding: 24px; }
+  .how__panel { min-height: 0; }
+  .how__siri { margin-top: 40px; }
+  .how__phrases { flex-direction: column; align-items: center; }
+}

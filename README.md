@@ -13,9 +13,10 @@ License: Apache-2.0. Built for #BuildHybridAI 2026 (`docs/hackathon-spec.md`, `d
   - `primary()` picks `device` or `cloud`;
   - `session(engine, instructions:)` returns `LanguageModelSession(instructions:)` (on device) or `LanguageModelSession(model: FirebaseAI.firebaseAI(backend: .vertexAI(location: "global")).geminiLanguageModel(name: "gemini-3.5-flash-lite"), instructions:)`;
   - `run()` retries once in the cloud after an on-device error (Automatic mode only).
+- Privacy in Cloud mode: `CloudRedactor` (`Extension/Hybrid.swift`) replaces profile values and the user's answers with placeholders (`{email}`) in every cloud prompt (profile block, snapshot of filled fields, history, goal) and restores them in the answer on the device. On-device prompts are unchanged. Checked with a unit script and the Mac suite (10/10); not yet run against live Gemini on the iPhone after this change.
 - `Extension/AgentModel.swift`: every model call (`plan`, `decide`, `fill`, `fillAll`) goes through `Hybrid` and returns `engine`. The step list shows a badge (green "On device", blue "Gemini").
 - Setup:
-  1. Create your own Firebase project, enable Firebase AI Logic (Vertex AI backend), register iOS apps for your bundle IDs and download their `GoogleService-Info.plist` files to `Config/` (extension) and `App/` (app, for Sign in with Apple). They are git-ignored and not included in this repo.
+  1. Create your own Firebase project, enable Firebase AI Logic (Vertex AI backend), register iOS apps for your bundle IDs and download their `GoogleService-Info.plist` files to `Config/` (extension) and `App/` (app, for Sign in with Apple). They are git-ignored and not included in the public repo.
   2. Optional: put an App Check debug token in `Config/AppCheckDebugToken.txt` (git-ignored) and register it in the Firebase console.
   3. Run `xcodegen generate`.
 - Privacy: in Cloud mode the goal, page snapshot and profile are sent to Gemini. "On device only" never uses the network for the model.
@@ -469,8 +470,26 @@ Failed, then fixed (not yet re-checked by the user):
 * **Russian dictation was not recognized.** "Automatic" used only the system language. Now it picks Russian when Russian is anywhere in the preferred languages, and New task has an RU/EN switch next to Dictate (the same setting as in Settings).
 * **Repeat and the share sheet opened Chrome.** The user's default browser is Chrome, and the extension exists only in Safari. Links that start the agent now use `x-safari-https://`, which always opens Safari. This covers the app, the Siri intent and the share extension. The macOS app already forced Safari. New unit test.
 
+## Hopla UI, Chat and calendar (2026-11-30)
+- Design: Figma file "Safari Agent — Hackathon UI", direction **B · Voice Orb** (dark). Code: `App/Design/` (tokens, components, blocks, debug galleries `-designGallery` / `-galleryBlocks`), app icon in `App/Assets.xcassets`.
+- App: tabs Home (orb, frequent tasks, recent runs), Chat, History (filters, session detail with engine per step), Settings (profiles, model, voice, calendars, sharing). Add to Calendar shows the day timeline with overlaps, calendar picker and an alert.
+- Chat (`App/ChatView.swift`): on-device `LanguageModelSession` with tools `getCalendarEvents`, `findFreeSlot`, `getHoplaHistory`, `proposeWebTask`. Weekday resolution and free-slot math are done in code; a prepared task opens Safari only after the user taps Start.
+- Calendar: Settings → Calendars works like the Calendar app (per-account lists, coloured checkboxes, default calendar for new events). The app writes busy times only (`Shared/BusyCache.swift`, App Group `busy.json`, 14 days); the extension shows "Fits / N overlaps" on the review card, drawn in a closed shadow root so the page can't read it.
+- Safari panel (`content.js`): orb launcher, compact running capsule, ask card with option chips, review card with **hold to submit** (touch only; mouse, keyboard, VoiceOver and programmatic clicks still submit on activation).
+- Verified: simulator screenshots of every app screen except session detail; Mac harness 10/10 PASS after the redesign; `HOLD_TEST=1` (real touch events) PASS on site1-spa and site3-table; `CAL_STUB=1` screenshot of the calendar strip; device run site3-table PASS on iPhone 17 Pro Max. Not yet checked by hand on the iPhone: the new panel visuals, the hold gesture and the calendar strip with a real calendar.
+
 ## Account: Sign in with Apple (OAuth / OpenID Connect) via Firebase Authentication
 - Optional. Settings → Account → Sign in with Apple (`App/Auth.swift`). Apple's id token (with a SHA-256 nonce) is exchanged for a Firebase Auth user (`OAuthProvider.appleCredential`).
 - The app writes the user's short-lived Firebase ID token to the App Group (`auth.json`). The extension sends it as `Authorization: Bearer` with shared-recipe uploads. The `recipes` function verifies it with `firebase-admin` and stores only the `uid`, and an invalid token is ignored (sharing works without an account).
 - Verified (2026-11-30): live function returns `verified: true` for a real Firebase ID token and `false` for a junk one. The Apple sign-in sheet itself needs a tap on the device and was not exercised by the automated runner.
 - Apple provider enabled in Firebase Auth; the app target has the `com.apple.developer.applesignin` entitlement.
+
+## Multi-page booking and handing control to the person (2026-11-30)
+Test: blazedemo.com (a public flight-booking practice site), goal "Book me a flight from Boston to London, the cheapest one. Fill the passenger details with my data and show me before buying." **PASS on iPhone 17 Pro Max and in Mac Safari** (`node harness/real-device.mjs blazedemo`, `MAC=1` for the Mac). Nothing was bought.
+- Search: cities named in the goal go into the matching `<select>` (from/to told apart by the field label), then the search button is pressed. A form with no personal-data fields and a non-commit button ("Find Flights", "Choose This Flight") counts as navigation, so the submit guard lets it through. Forms with personal data, or buttons like Buy / Pay / Book / Send, still need the user's hold-to-submit.
+- "Cheapest": prices of same-label choices are compared in code (the model does not do the math). 3 pages, 4 steps, 0 model calls before the passenger form.
+- Passenger form: name and city from the profile. Address-like fields only take their own profile key (no shifted mappings); unknown ones stay empty.
+- Payment: card fields are never filled. The agent stops with status **"Your turn"** (handoff): it shows what it filled, says the card and payment are the user's, and offers **Continue** / **Stop**.
+- Handoff is also used instead of failing when the agent is stuck (an action did not change the page), at the step limit, or when the model is not responding. The page stays as it is; Continue resumes from the current page with a fresh step budget.
+- Notifications: on handoff or a question the extension posts a local notification ("Hopla needs you"); the app asks for permission on first launch. The banner itself is not verified yet: the permission prompt on the test iPhone still needs a tap.
+- Local suite: 10/10 (site6-card now expects a handoff with no card data typed).

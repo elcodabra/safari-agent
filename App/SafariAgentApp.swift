@@ -1,18 +1,26 @@
 import SwiftUI
 import FoundationModels
 import UIKit
+import UserNotifications
 
 @main
 struct SafariAgentApp: App {
     @StateObject private var model = AppModel()
+    @Environment(\.scenePhase) private var phase
     init() { RootView.debugPendingFromArgs(); AuthModel.configure() }
     var body: some Scene {
         WindowGroup {
             RootView()
-                .onAppear { AuthModel.shared.start() }
+                .onAppear {
+                    AuthModel.shared.start()
+                    // Banner when the Safari agent hands control back to the person ("Hopla needs you").
+                    UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
+                }
                 .environmentObject(model)
                 .onOpenURL { model.handle(url: $0) }
         }
+        // Busy times for the Safari review card: refreshed whenever the app comes to the foreground.
+        .onChange(of: phase) { if phase == .active { BusySync.refresh() } }
     }
 }
 

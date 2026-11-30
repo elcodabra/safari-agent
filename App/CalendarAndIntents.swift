@@ -2,6 +2,24 @@ import SwiftUI
 import EventKit
 import AppIntents
 
+/// Writes busy times (no titles) of the checked calendars for the next 14 days into the App Group,
+/// so the Safari extension can show "fits / overlaps" on the review card. Clears it without read access.
+enum BusySync {
+    static func refresh(days: Int = 14) {
+        guard EKEventStore.authorizationStatus(for: .event) == .fullAccess else { BusyCache.clear(); return }
+        let cal = Calendar.current
+        let from = cal.startOfDay(for: .now)
+        guard let to = cal.date(byAdding: .day, value: days, to: from) else { return }
+        let store = EKEventStore()
+        let excluded = CalendarPrefs.excluded
+        let calendars = store.calendars(for: .event).filter { !excluded.contains($0.calendarIdentifier) }
+        let events = calendars.isEmpty ? [] : store.events(matching: store.predicateForEvents(withStart: from, end: to, calendars: calendars))
+        let busy = events.filter { !$0.isAllDay && $0.availability != .free }
+            .map { BusyInterval(start: $0.startDate.timeIntervalSince1970, end: $0.endDate.timeIntervalSince1970) }
+        BusyCache.save(busy, from: from, to: to)
+    }
+}
+
 /// Which calendars Hopla looks at, and where new events go. Stored on this device only.
 enum CalendarPrefs {
     private static let d = UserDefaults.standard
@@ -39,7 +57,7 @@ enum CalendarPrefs {
             canRead = (try? await store.requestFullAccessToEvents()) ?? false
             denied = !canRead
         }
-        if canRead { load(day: day) }
+        if canRead { load(day: day); BusySync.refresh() }
     }
 
     func load(day: Date) {
@@ -263,6 +281,7 @@ struct CalendarsSettingsView: View {
     private func toggle(_ id: String) {
         if excluded.contains(id) { excluded.remove(id) } else { excluded.insert(id) }
         CalendarPrefs.excluded = excluded
+        BusySync.refresh()
     }
 }
 

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0240B0B4F0330C3A7156C49F /* Suggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1343DA8D4971A7A3CA2A41B4 /* Suggestions.swift */; };
+		118FA2DEEF6C0998D8FE8D52 /* BusyCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B6C0D5C9D4888A89C0E39A /* BusyCache.swift */; };
 		19722B97C93CE5DAD3BFFB6A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66A137090DB73640B6ACD8BF /* Theme.swift */; };
 		2A4F7174B9F0890B0D37BCDF /* demo.html in Resources */ = {isa = PBXBuildFile; fileRef = 0DE040CF2EC6BA7996BB91C0 /* demo.html */; };
 		3117141F365B861627534630 /* Suggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1343DA8D4971A7A3CA2A41B4 /* Suggestions.swift */; };
@@ -19,9 +20,11 @@
 		418A44C6484FCB930DA3F323 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 86695641CA73955778E90A6C /* GoogleService-Info.plist */; };
 		419AD137388FAE38EE9CAF22 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = 06C25E49B7217E8BD60FAF7E /* popup.html */; };
 		428509A272D29C8028341A58 /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = E169FFBD55CFF1841B31849B /* SafariWebExtensionHandler.swift */; };
+		45E43BAA5F692F8F85D7F6EE /* BusyCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B6C0D5C9D4888A89C0E39A /* BusyCache.swift */; };
 		46B64F1962EDF80E6BC8A0A4 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA4241E1E3146128811D363 /* Store.swift */; };
 		484F6FAAB11C844DD3B2FA89 /* AgentModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7BEEFCCD9F02BE6EAC9F39B /* AgentModel.swift */; };
 		48BF0955644D721F368DF730 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5ECCFBF5F19A2A605AB1592 /* OnboardingView.swift */; };
+		4F310158C5FD1C87073611B1 /* BusyCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B6C0D5C9D4888A89C0E39A /* BusyCache.swift */; };
 		506EDEB3F733AE31F6E00925 /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = B7917DEB768EA8DAFB53DA4A /* background.js */; };
 		5BEBF1392FCB635F9AA7145D /* SafariAgentMacExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 726B42AA7A48B0875877B39C /* SafariAgentMacExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5C8F85AFB047BDAD6D45B941 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = E63FE1C6C9218E34C1B5FDA3 /* popup.js */; };
@@ -34,11 +37,13 @@
 		6F9295304255380E49A72A3E /* DesignGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128DADA2AA3D2D7358BFD2ED /* DesignGallery.swift */; };
 		7B03B8667CE65622418C318E /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 782877FB46F3393BBEB0FD05 /* HistoryView.swift */; };
 		7ECF0F742AC6547318C8B42E /* Profiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E4585F1CAFB98198D067701 /* Profiles.swift */; };
+		7F26F15A3DB47030A29C11A8 /* BusyCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B6C0D5C9D4888A89C0E39A /* BusyCache.swift */; };
 		7FF5BF84390096A623DE766A /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = B7917DEB768EA8DAFB53DA4A /* background.js */; };
 		8F09BC9828E2C92E5DC853CB /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2BC8573A17D0DA0605DFD2 /* ChatView.swift */; };
 		916AA80260CB96F12274AE2A /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = 24407FFDF2C7E990E99E9123 /* FirebaseAILogic */; };
 		949D4DB6D04653F0F53AD8E0 /* demo.html in Resources */ = {isa = PBXBuildFile; fileRef = 0DE040CF2EC6BA7996BB91C0 /* demo.html */; };
 		98F6D9880CC16CCC553E1151 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAEE6B2D636AF66C8974D95E /* ShareViewController.swift */; };
+		9AC9A49735C9D2AB09A65330 /* BusyCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B6C0D5C9D4888A89C0E39A /* BusyCache.swift */; };
 		9BA75076C88FCCCCB076FBF5 /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 39E88815AE2BA8666C2652CE /* manifest.json */; };
 		9C581DCE1ACAFAA2B98FC097 /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 17E2E7FEB6FFFF2940C26FA3 /* content.js */; };
 		A2E5FBE46CC4DF45CC638E89 /* recipes-share.js in Resources */ = {isa = PBXBuildFile; fileRef = D421ECC8291B9C39D5BD3089 /* recipes-share.js */; };
@@ -153,6 +158,7 @@
 		86695641CA73955778E90A6C /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		8EF1EF5408C070A45D671C94 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		9063F51099C404A878BEF81B /* SafariAgentExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SafariAgentExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A8B6C0D5C9D4888A89C0E39A /* BusyCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusyCache.swift; sourceTree = "<group>"; };
 		AAEE6B2D636AF66C8974D95E /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		AD690829DD67963DAD91C00A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B2A7A7618570785AB3E7A70F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -252,6 +258,7 @@
 		B6A19B2892F8D3613739A7AA /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				A8B6C0D5C9D4888A89C0E39A /* BusyCache.swift */,
 				2E4585F1CAFB98198D067701 /* Profiles.swift */,
 				5CA4241E1E3146128811D363 /* Store.swift */,
 				1343DA8D4971A7A3CA2A41B4 /* Suggestions.swift */,
@@ -533,6 +540,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				484F6FAAB11C844DD3B2FA89 /* AgentModel.swift in Sources */,
+				45E43BAA5F692F8F85D7F6EE /* BusyCache.swift in Sources */,
 				602A56A5F3511AC486FD397A /* Hybrid.swift in Sources */,
 				D201303952D5BA7E53DA0336 /* Profiles.swift in Sources */,
 				428509A272D29C8028341A58 /* SafariWebExtensionHandler.swift in Sources */,
@@ -545,6 +553,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9AC9A49735C9D2AB09A65330 /* BusyCache.swift in Sources */,
 				AEC59350C39BEF37AD83B57F /* Profiles.swift in Sources */,
 				B18711782C397C4A3EAA5EBD /* SafariAgentMacApp.swift in Sources */,
 				34A35F1AFDFDCD5D8E1673C8 /* Store.swift in Sources */,
@@ -556,6 +565,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4F310158C5FD1C87073611B1 /* BusyCache.swift in Sources */,
 				7ECF0F742AC6547318C8B42E /* Profiles.swift in Sources */,
 				98F6D9880CC16CCC553E1151 /* ShareViewController.swift in Sources */,
 				E208C4900370EC60BFB3D987 /* Store.swift in Sources */,
@@ -570,6 +580,7 @@
 				64C2BF32C9AEAA2BC4890FC3 /* Auth.swift in Sources */,
 				EF4E7E5D7ACBCA9B5817438A /* Blocks.swift in Sources */,
 				B39ACC9DA3662D404EB0DFEB /* BlocksGallery.swift in Sources */,
+				118FA2DEEF6C0998D8FE8D52 /* BusyCache.swift in Sources */,
 				B39C3DA715740B4A969E6B34 /* CalendarAndIntents.swift in Sources */,
 				8F09BC9828E2C92E5DC853CB /* ChatView.swift in Sources */,
 				CD76B80147C50553666BAB3A /* Components.swift in Sources */,
@@ -592,6 +603,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3EA41E5704BE9DACE048FD69 /* AgentModel.swift in Sources */,
+				7F26F15A3DB47030A29C11A8 /* BusyCache.swift in Sources */,
 				B6CC999BC1CABEBB60647E1B /* Hybrid.swift in Sources */,
 				BECB03AB8D3E112FFA01CC6D /* Profiles.swift in Sources */,
 				3C05B9D77439FED668F823B0 /* SafariWebExtensionHandler.swift in Sources */,
