@@ -19,7 +19,7 @@ License: Apache-2.0. Built for #BuildHybridAI 2026 (`docs/hackathon-spec.md`, `d
   1. Create your own Firebase project, enable Firebase AI Logic (Vertex AI backend), register iOS apps for your bundle IDs and download their `GoogleService-Info.plist` files to `Config/` (extension) and `App/` (app, for Sign in with Apple). They are git-ignored and not included in the public repo.
   2. Optional: put an App Check debug token in `Config/AppCheckDebugToken.txt` (git-ignored) and register it in the Firebase console.
   3. Run `xcodegen generate`.
-- Privacy: in Cloud mode the goal, page snapshot and profile are sent to Gemini. "On device only" never uses the network for the model.
+- Privacy: in Cloud mode the goal and page snapshot go to Gemini, with profile values replaced by placeholders (see above). "On device only" never uses the network for the model.
 - Harness: `MODEL=auto|device|cloud node harness/real-device.mjs <site>`.
 
 > **Hardware test: performed on iPhone 17 Pro Max (iPhone18,2), iOS 26 (Safari 26.6.1). All 3 sites pass on the device** (site2 after one fix, see below).
