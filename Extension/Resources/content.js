@@ -810,6 +810,24 @@
             }
           }
         }
+        // Mobile layouts fold the search form into a summary bar ("Madrid — Barcelona, from $38"). If the goal
+        // has a route and the page shows no route fields, open the element that mentions both cities once.
+        {
+          const g = String(task.goal || '');
+          const word = '([A-ZА-ЯЁ][\\p{L}.\'-]+)';
+          const from = g.match(new RegExp(`(?:^|\\s)(?:from|из|desde|de)\\s+${word}`, 'u'))?.[1];
+          const to = g.match(new RegExp(`(?:^|\\s)(?:to|во?|a|hasta)\\s+${word}`, 'u'))?.[1];
+          const hasRouteField = snap.elements.some(e => /\b(from|to|origin|destination)\b|откуда|куда/i.test(e.label));
+          if (from && to && !hasRouteField && !task.steps.some(s => s.reason === 'open folded search form')) {
+            const bar = [...document.querySelectorAll('button,[role=button],a,[tabindex]')].filter(b => S.isVisible(b) && !b.closest('#__safari_agent_panel'))
+              .find(b => { const t = (b.innerText || b.getAttribute('aria-label') || '').toLowerCase(); return t.length < 160 && t.includes(from.toLowerCase()) && t.includes(to.toLowerCase()); });
+            if (bar) {
+              bar.click();
+              await send({ type: 'addStep', step: { n: task.steps.length + 1, t0: Date.now(), action: 'click', label: S.clean(bar.innerText || '', 40), reason: 'open folded search form', outcome: 'opened the route summary to show the search form', ms: 0, url: location.href, mode: 'browse' } });
+              await sleep(900); snap = S.take(task.plan);
+            }
+          }
+        }
         // Date from the goal into a date button/field of the search form (custom calendars: aviasales "Departure").
         {
           const dt = goalDate(task.goal);
@@ -1178,6 +1196,12 @@
         }
 
         if (act.action === 'ask_user') {
+          if (!snap.fieldText && task.steps.slice(-3).filter(x => /^rejected/.test(x.outcome || '')).length >= 2) {
+            step.outcome = 'stuck: model keeps asking instead of acting'; step.ms = Date.now() - t0;
+            await send({ type: 'addStep', step });
+            await handoff(`I'm not sure how to go on here ("${S.clean(act.value || '', 80)}"). Please do the next step yourself, then tap Continue.`);
+            return;
+          }
           step.outcome = 'asked user'; step.ms = Date.now() - t0;
           await send({ type: 'addStep', step });
           await send({ type: 'patchTask', patch: { status: 'needs_help', message: act.value || 'The agent needs more information.', askField: act.field || '' } });
