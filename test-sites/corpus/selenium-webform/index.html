@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web form</title>
+<!-- Static copy of the form skeleton from https://www.selenium.dev/selenium/web/web-form.html for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1>Web form</h1>
+<form method="get">
+        <div>
+          <div>
+            <label>Text input
+              <input type="text" name="my-text" id="my-text-id" myprop="myvalue">
+            </label>
+
+            <label>Password
+              <input type="password" name="my-password" autocomplete="off">
+            </label>
+
+            <label>Textarea
+              <textarea name="my-textarea" rows="3"></textarea>
+            </label>
+
+            <label>Disabled input
+              <input type="text" name="my-disabled" placeholder="Disabled input" disabled="">
+            </label>
+
+            <label>Readonly input
+              <input type="text" name="my-readonly" value="Readonly input" readonly="">
+            </label>
+
+            <div>
+              <a href="./index.html">
+                Return to index
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <label>Dropdown (select)
+              <select name="my-select">
+                <option selected="">Open this select menu</option>
+                <option value="1">One</option>
+                <option value="2">Two</option>
+                <option value="3">Three</option>
+              </select>
+            </label>
+
+            <label>Dropdown (datalist)
+              <input list="my-options" name="my-datalist" placeholder="Type to search...">
+              
+            </label>
+
+            <label>File input
+              <input type="file" name="my-file">
+            </label>
+
+            <div>
+              <label>
+                <input type="checkbox" name="my-check" id="my-check-1" checked="">
+                Checked checkbox
+              </label>
+
+              <label>
+                <input type="checkbox" name="my-check" id="my-check-2">
+                Default checkbox
+              </label>
+            </div>
+
+            <div>
+              <label>
+                <input type="radio" name="my-radio" id="my-radio-1" checked="">
+                Checked radio
+              </label>
+            </div>
+            <div>
+              <label>
+                <input type="radio" name="my-radio" id="my-radio-2">
+                Default radio
+              </label>
+            </div>
+
+            <button type="submit">Submit</button>
+
+          </div>
+
+          <div>
+            <label>Color picker
+              <input type="color" name="my-colors" value="#563d7c">
+            </label>
+
+            <label>Date picker
+              <input type="text" name="my-date">
+            </label>
+
+            <label>Example range
+              <input type="range" name="my-range" min="0" max="10" step="1" value="5">
+            </label>
+
+            <input type="hidden" name="my-hidden">
+          </div>
+        </div>
+      </form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

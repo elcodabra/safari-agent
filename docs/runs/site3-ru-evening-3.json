@@ -1,0 +1,140 @@
+{
+  "confirm_choice": "12:00 Нейросети на смартфоне (AI) Записаться",
+  "scenario": "site3-ru-evening",
+  "ok": false,
+  "status": "confirm",
+  "message": "",
+  "steps": 9,
+  "navigations": 0,
+  "totalMs": 22874,
+  "helps": [
+    "step 7: Required field \"Опыт программирования, лет*\" is not in your profile. What should I enter?"
+  ],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "reconfirm-required:yes submitted-after-confirm:yes",
+  "fields": [
+    {
+      "label": "ФИО*",
+      "value": "Test User",
+      "required": true
+    },
+    {
+      "label": "Эл. почта*",
+      "value": "test.user@example.com",
+      "required": true
+    },
+    {
+      "label": "Телефон",
+      "value": "+1 555 0100",
+      "required": false
+    },
+    {
+      "label": "Опыт программирования, лет*",
+      "value": "5",
+      "required": true
+    },
+    {
+      "label": "Размер футболки S M L",
+      "value": "S",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Доклады | Мастер-классы",
+      "action": "scroll",
+      "label": "Доклады",
+      "value": "down",
+      "outcome": "scrolled down; no visible change",
+      "ms": 6996,
+      "modelMs": 2687,
+      "reason": "Scroll down to see if there are any events starting at 15:30."
+    },
+    {
+      "n": 2,
+      "context": "",
+      "action": "click",
+      "label": "Мастер-классы",
+      "value": "",
+      "outcome": "clicked",
+      "ms": 3073,
+      "modelMs": 2562,
+      "reason": "override: scroll \"Доклады\" would not change the page; opening unvisited tab \"Мастер-классы\""
+    },
+    {
+      "n": 3,
+      "context": "12:00 Нейросети на смартфоне (AI) Записаться",
+      "action": "click",
+      "label": "Записаться",
+      "value": "Записаться",
+      "outcome": "clicked",
+      "ms": 4041,
+      "modelMs": 3530,
+      "reason": "Click the 'Записаться' button for the 12:00 Neuronets on smartphones (AI) class to complete the goal of signing up for an evening event."
+    },
+    {
+      "n": 4,
+      "context": "ФИО* Эл. почта* Телефон Опыт программирования, лет* Размер футболки S M L Отправить заявку",
+      "action": "type",
+      "label": "ФИО*",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 1097,
+      "modelMs": 586,
+      "reason": "profile.fullName → \"ФИО*\""
+    },
+    {
+      "n": 5,
+      "context": "ФИО* Эл. почта* Телефон Опыт программирования, лет* Размер футболки S M L Отправить заявку",
+      "action": "type",
+      "label": "Эл. почта*",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 1135,
+      "modelMs": 625,
+      "reason": "profile.email → \"Эл. почта*\""
+    },
+    {
+      "n": 6,
+      "context": "ФИО* Эл. почта* Телефон Опыт программирования, лет* Размер футболки S M L Отправить заявку",
+      "action": "type",
+      "label": "Телефон",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 1064,
+      "modelMs": 555,
+      "reason": "profile.phone → \"Телефон\""
+    },
+    {
+      "n": 7,
+      "context": "ФИО* Эл. почта* Телефон Опыт программирования, лет* Размер футболки S M L Отправить заявку",
+      "action": "ask_user",
+      "label": "Опыт программирования, лет*",
+      "value": "Required field \"Опыт программирования, лет*\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 627,
+      "modelMs": 621,
+      "reason": "no profile value"
+    },
+    {
+      "n": 8,
+      "context": "ФИО* Эл. почта* Телефон Опыт программирования, лет* Размер футболки S M L Отправить заявку",
+      "action": "type",
+      "label": "Опыт программирования, лет*",
+      "value": "5",
+      "outcome": "typed; field now \"5\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "user answer → \"Опыт программирования, лет*\""
+    },
+    {
+      "n": 9,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 3
+}

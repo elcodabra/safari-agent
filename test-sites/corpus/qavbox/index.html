@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registration Form</title>
+<!-- Static copy of the form skeleton from https://qavbox.github.io/demo/signup/ for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1>Registration Form</h1>
+<form id="form1" method="get">
+    <fieldset id="regform"><legend><b>[Dummy Controls]</b></legend>
+    <div>
+      <div id="container">
+<h3>Work on these below dummy controls to learn automation testing</h3>
+Find the hidden text below:
+<div id="hidden_div">I am hidden</div>
+
+<div><label id="lblname" for="name">Full Name</label><input id="username" name="uname" type="text"></div>
+
+<div><label data-qa="emailid" for="email">Email</label><input id="email" type="text"></div>
+
+<div><label data-qa="telephone" for="tel">Telephone: </label><input id="tel" type="text"></div>
+
+<div><label for="fax">Fax No.: </label><input id="fax" disabled="disabled" type="text"></div>
+
+<div><label>Upload your profile:</label><input multiple="multiple" name="datafile" size="40" type="file"></div>
+
+<div><label for="experience">Gender:</label>
+<select name="sgender">
+<option value="select">Select:</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="na">Not Applicable</option>
+</select>
+</div>
+
+<div><label for="experience">Years of Experience:</label>
+<input name="experience" type="radio" value="one">1
+<input name="experience" type="radio" value="two">2
+<input name="experience" type="radio" value="three">3
+<input name="experience" type="radio" value="four">4
+<input name="experience" type="radio" value="five">5
+<input name="experience" type="radio" value="six">6
+<input name="experience" type="radio" value="seven">7
+<input name="experience" type="radio" value="above seven">Above 7</div>
+
+<div><label for="skills">Skills:</label>
+<input id="ip" name="language" type="checkbox" value="manualtesting">ManualTesting
+<input id="ip" name="language" type="checkbox" value="automationtesting">AutomationTesting
+<input id="ip" name="language" type="checkbox" value="testng">TestNG
+<input id="ip" name="language" type="checkbox" value="apitesting">API
+<input id="ip" name="language" type="checkbox" value="html">HTML
+<input id="ip" name="language" type="checkbox" value="java">Java
+<input id="ip" name="language" type="checkbox" value="c#">C#
+</div>
+
+<label for="tools">Automation Tools:</label>
+<select id="tools" multiple="multiple">
+<option value="selenium">Selenium</option>
+<option value="cypress">Cypress</option>
+<option value="Webdriverio">WebdriverIO</option>
+<option value="protractor">Protractor</option>
+<option value="jenkins">Jenkins</option>
+<option value="docker">Docker</option>
+<option value="postman">Postman</option>
+<option value="white">TestStackWhite</option>
+<option value="jmeter">JMeter</option>
+<option value="codedui">CodedUI</option>
+</select>
+
+<div>
+<input name="commit" id="submit" type="submit">
+</div>
+
+
+Note: Please make sure your details are correct before submitting form!
+
+<div><a href="http://www.qavalidation.com" target="_blank">Tutorials!</a>
+</div>
+
+&nbsp;
+
+</div>
+
+    </div>
+  </fieldset>
+      </form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

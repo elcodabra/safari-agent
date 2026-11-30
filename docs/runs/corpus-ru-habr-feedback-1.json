@@ -1,0 +1,81 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-ru-habr-feedback",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 4,
+  "navigations": 0,
+  "totalMs": 3411,
+  "helps": [
+    "step 2: Required field \"* Текст вашего сообщения:\" is not in your profile. What should I enter?"
+  ],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "text",
+      "value": "Общие вопросы",
+      "required": false
+    },
+    {
+      "label": "* Ваш адрес электронной почты:",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "* Текст вашего сообщения:",
+      "value": "Berlin",
+      "required": false
+    },
+    {
+      "label": "* Даю согласие на обработку своих персональных данных",
+      "value": "no",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "* Ваш адрес электронной почты: На этот адрес будет отправлен ответ службы поддержки",
+      "action": "type",
+      "label": "* Ваш адрес электронной почты:",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 1422,
+      "modelMs": 907,
+      "reason": "profile.email → \"* Ваш адрес электронной почты:\""
+    },
+    {
+      "n": 2,
+      "context": "Укажите тему обращения: * Ваш адрес электронной почты: На этот адрес будет отправлен ответ службы поддержки * Текст ваше",
+      "action": "ask_user",
+      "label": "* Текст вашего сообщения:",
+      "value": "Required field \"* Текст вашего сообщения:\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 3,
+      "context": "Укажите тему обращения: * Ваш адрес электронной почты: На этот адрес будет отправлен ответ службы поддержки * Текст ваше",
+      "action": "type",
+      "label": "* Текст вашего сообщения:",
+      "value": "Berlin",
+      "outcome": "typed; field now \"Berlin\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "user answer → \"* Текст вашего сообщения:\""
+    },
+    {
+      "n": 4,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

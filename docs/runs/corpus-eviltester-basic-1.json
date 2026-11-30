@@ -1,0 +1,114 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-eviltester-basic",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 5,
+  "navigations": 0,
+  "totalMs": 2914,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Username:",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "Password:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "TextArea Comment:",
+      "value": "Comments...",
+      "required": false
+    },
+    {
+      "label": "Filename:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Checkbox Items: Checkbox 1 Checkbox 2 Checkbox 3",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "checkboxes[]",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "checkboxes[]",
+      "value": "yes",
+      "required": false
+    },
+    {
+      "label": "radioval",
+      "value": "radioval",
+      "required": false
+    },
+    {
+      "label": "Multiple Select Values",
+      "value": "Selection Item 4",
+      "required": false
+    },
+    {
+      "label": "Dropdown:",
+      "value": "Drop Down Item 3",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Username: Password: TextArea Comment: Filename: Checkbox Items: Checkbox 1 Checkbox 2 Checkbox 3 Radio Items: radio 1 ra",
+      "action": "type",
+      "label": "Username:",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 1839,
+      "modelMs": 1323,
+      "reason": "profile.email → \"Username:\""
+    },
+    {
+      "n": 2,
+      "action": "read",
+      "label": "Password:",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 3,
+      "action": "read",
+      "label": "Filename:",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 4,
+      "action": "read",
+      "label": "image",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 5,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

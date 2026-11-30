@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swag Labs</title>
+<!-- Static copy of the form skeleton from https://www.saucedemo.com/ for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1>Swag Labs</h1>
+<form aria-label="Login" method="get"><div><input placeholder="Username" aria-label="Username" data-test="username" id="user-name" autocorrect="off" autocapitalize="none" type="text" value="" name="user-name"></div><div><input placeholder="Password" aria-label="Password" data-test="password" id="password" autocorrect="off" autocapitalize="none" type="password" value="" name="password"></div><div></div><input data-test="login-button" id="login-button" type="submit" value="Login" name="login-button"></form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

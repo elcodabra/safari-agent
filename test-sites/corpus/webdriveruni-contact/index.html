@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebDriver | Contact Us</title>
+<!-- Static copy of the form skeleton from https://webdriveruniversity.com/Contact-Us/contactus.html for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1>CONTACT US</h1>
+<form method="get" id="contact_form">
+                <input name="first_name" type="text" placeholder="First Name">
+                <input name="last_name" type="text" placeholder="Last Name">
+                <input name="email" type="text" placeholder="Email Address">
+                <textarea name="message" placeholder="Comments"></textarea>
+                <div id="form_buttons">
+                  <input type="reset" value="RESET">
+                  <input type="submit" value="SUBMIT">
+                </div>
+              </form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

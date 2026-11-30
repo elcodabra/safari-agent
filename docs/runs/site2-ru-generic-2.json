@@ -1,0 +1,115 @@
+{
+  "modelCalls": 3,
+  "confirm_choice": "14:00 — Hands-on AI workshop: RAG pipelines (workshop) Register",
+  "scenario": "site2-ru-generic",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 7,
+  "navigations": 2,
+  "totalMs": 9320,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "reconfirm-required:yes submitted-after-confirm:yes",
+  "fields": [
+    {
+      "label": "First name *",
+      "value": "Test User",
+      "required": true
+    },
+    {
+      "label": "Last name *",
+      "value": "User",
+      "required": true
+    },
+    {
+      "label": "E-mail *",
+      "value": "test.user@example.com",
+      "required": true
+    },
+    {
+      "label": "Phone",
+      "value": "+1 555 0100",
+      "required": false
+    },
+    {
+      "label": "Your level",
+      "value": "— choose —",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "14:00 — Hands-on AI workshop: RAG pipelines (workshop) Register",
+      "action": "click",
+      "label": "Register",
+      "value": "Register",
+      "outcome": "page loaded: localhost:8765/site2-multipage/register.html",
+      "ms": 2482,
+      "modelMs": 2463,
+      "reason": "Click the first matching workshop to register."
+    },
+    {
+      "n": 2,
+      "context": "First name * Last name * E-mail * Phone Your level — choose — Beginner Intermediate Advanced Register now",
+      "action": "type",
+      "label": "First name *",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 2262,
+      "modelMs": 1752,
+      "reason": "profile.fullName → \"First name *\""
+    },
+    {
+      "n": 3,
+      "context": "First name * Last name * E-mail * Phone Your level — choose — Beginner Intermediate Advanced Register now",
+      "action": "type",
+      "label": "Last name *",
+      "value": "User",
+      "outcome": "typed; field now \"User\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "profile.lastName → \"Last name *\""
+    },
+    {
+      "n": 4,
+      "context": "First name * Last name * E-mail * Phone Your level — choose — Beginner Intermediate Advanced Register now",
+      "action": "type",
+      "label": "E-mail *",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.email → \"E-mail *\""
+    },
+    {
+      "n": 5,
+      "context": "First name * Last name * E-mail * Phone Your level — choose — Beginner Intermediate Advanced Register now",
+      "action": "type",
+      "label": "Phone",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "profile.phone → \"Phone\""
+    },
+    {
+      "n": 6,
+      "action": "read",
+      "label": "Your level",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 7,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 2
+}

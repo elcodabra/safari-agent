@@ -1,0 +1,327 @@
+{
+  "site": "qapractice",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "fields": [
+    "Country of Residence=Select Country",
+    "Title=Select Title",
+    "First Name=Test",
+    "Last Name=User",
+    "YYYY-MM-DD=",
+    "dd/mm/yyyy=",
+    "Email Address=test.user@example.com",
+    "Phone Number=+1",
+    "tel=+1 555 0100"
+  ],
+  "steps": 9,
+  "sec": 169,
+  "session": {
+    "answers": [
+      {
+        "action": "read",
+        "label": "Country of Residence",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 10,
+        "n": 1,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043454569,
+        "url": "https://www.qapractice.com/practice-forms"
+      }
+    ],
+    "confirm": {
+      "changed": false,
+      "choice": "",
+      "fields": [
+        {
+          "label": "Country of Residence",
+          "required": false,
+          "value": "Select Country"
+        },
+        {
+          "label": "Title",
+          "required": false,
+          "value": "Select Title"
+        },
+        {
+          "label": "First Name",
+          "required": false,
+          "value": "Test"
+        },
+        {
+          "label": "Last Name",
+          "required": false,
+          "value": "User"
+        },
+        {
+          "label": "YYYY-MM-DD",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "dd/mm/yyyy",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Email Address",
+          "required": false,
+          "value": "test.user@example.com"
+        },
+        {
+          "label": "Phone Number",
+          "required": false,
+          "value": "+1"
+        },
+        {
+          "label": "tel",
+          "required": false,
+          "value": "+1 555 0100"
+        }
+      ],
+      "hash": -78051187,
+      "site": "www.qapractice.com/practice-forms"
+    },
+    "fillMap": {
+      "": "phone",
+      "Country of Residence": "none",
+      "dd/mm/yyyy": "none",
+      "Email Address": "email",
+      "First Name": "firstName",
+      "Last Name": "lastName",
+      "Title": "none",
+      "YYYY-MM-DD": "none"
+    },
+    "fingerprint": "vkvm7l",
+    "formFp": "9gwp6u-8",
+    "goal": "Fill out the registration form with my details and show it to me before submitting.",
+    "host": "www.qapractice.com",
+    "id": "mx39wduj-vydna8",
+    "message": "",
+    "origin": "https://www.qapractice.com/practice-forms",
+    "plan": {
+      "engine": "device",
+      "itemKind": "registration form",
+      "kindKeywords": [
+        "form",
+        "регистрация",
+        "регистрация"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "registration",
+        "регистрация",
+        "регистрация"
+      ]
+    },
+    "recipeUsed": "recipe:www.qapractice.com:9gwp6u-8",
+    "reviewFields": [
+      {
+        "label": "Country of Residence",
+        "required": false,
+        "value": "Select Country"
+      },
+      {
+        "label": "Title",
+        "required": false,
+        "value": "Select Title"
+      },
+      {
+        "label": "First Name",
+        "required": false,
+        "value": "Test"
+      },
+      {
+        "label": "Last Name",
+        "required": false,
+        "value": "User"
+      },
+      {
+        "label": "YYYY-MM-DD",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "dd/mm/yyyy",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Email Address",
+        "required": false,
+        "value": "test.user@example.com"
+      },
+      {
+        "label": "Phone Number",
+        "required": false,
+        "value": "+1"
+      },
+      {
+        "label": "tel",
+        "required": false,
+        "value": "+1 555 0100"
+      }
+    ],
+    "skipped": [
+      "Country of Residence",
+      "Title",
+      "YYYY-MM-DD",
+      "dd/mm/yyyy"
+    ],
+    "startedAt": 1796043453211,
+    "status": "confirm",
+    "steps": [
+      {
+        "action": "read",
+        "label": "Country of Residence",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 10,
+        "n": 1,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043454569,
+        "url": "https://www.qapractice.com/practice-forms"
+      },
+      {
+        "action": "read",
+        "label": "Title",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 3,
+        "n": 2,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043454582,
+        "url": "https://www.qapractice.com/practice-forms"
+      },
+      {
+        "action": "type",
+        "context": "Country of Residence Title First Name Last Name Date of Birth Date of Joining (dd/mm/yyyy) Email Address Phone Number Pr",
+        "elementId": "e5",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "First Name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 526,
+        "n": 3,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"Test\"",
+        "reason": "profile.firstName → \"First Name\"",
+        "sawCandidates": true,
+        "strategy": "set",
+        "t0": 1796043454588,
+        "url": "https://www.qapractice.com/practice-forms",
+        "value": "Test"
+      },
+      {
+        "action": "type",
+        "context": "First Name Last Name",
+        "elementId": "e6",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Last Name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 519,
+        "n": 4,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"User\"",
+        "reason": "profile.lastName → \"Last Name\"",
+        "sawCandidates": true,
+        "strategy": "set",
+        "t0": 1796043455133,
+        "url": "https://www.qapractice.com/practice-forms",
+        "value": "User"
+      },
+      {
+        "action": "read",
+        "label": "YYYY-MM-DD",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 7,
+        "n": 5,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043455669,
+        "url": "https://www.qapractice.com/practice-forms"
+      },
+      {
+        "action": "read",
+        "label": "dd/mm/yyyy",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 7,
+        "n": 6,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043455685,
+        "url": "https://www.qapractice.com/practice-forms"
+      },
+      {
+        "action": "type",
+        "context": "Country of Residence Title First Name Last Name Date of Birth Date of Joining (dd/mm/yyyy) Email Address Phone Number Pr",
+        "elementId": "e9",
+        "fillOk": true,
+        "kind": "email",
+        "label": "Email Address",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 513,
+        "n": 7,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "reason": "profile.email → \"Email Address\"",
+        "sawCandidates": true,
+        "strategy": "set",
+        "t0": 1796043455699,
+        "url": "https://www.qapractice.com/practice-forms",
+        "value": "test.user@example.com"
+      },
+      {
+        "action": "type",
+        "context": "Phone Number",
+        "elementId": "e11",
+        "engine": "device",
+        "fillOk": true,
+        "kind": "tel",
+        "label": "",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 578,
+        "ms": 1100,
+        "n": 8,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"+1 555 0100\"",
+        "reason": "profile.phone → \"\"",
+        "sawCandidates": true,
+        "strategy": "set",
+        "t0": 1796043456231,
+        "url": "https://www.qapractice.com/practice-forms",
+        "value": "+1 555 0100"
+      },
+      {
+        "action": "finish",
+        "ms": 0,
+        "n": 9,
+        "outcome": "finish",
+        "reason": "all form fields are filled",
+        "t0": 1796043457351,
+        "url": "https://www.qapractice.com/practice-forms"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796043457368.926
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "scenario": "site2-none",
+  "rep": 1,
+  "ok": true,
+  "status": "done",
+  "message": "No matching item exists.",
+  "choice": "",
+  "steps": 1,
+  "totalMs": 10425,
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Safari/605.1.15",
+  "plan": {
+    "itemKind": "workshop",
+    "kindKeywords": [
+      "AI workshop",
+      "AI course",
+      "AI training"
+    ],
+    "topicKeywords": [
+      "AI",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "timeCondition": "after",
+    "time": "15:00"
+  },
+  "log": [
+    {
+      "n": 1,
+      "action": "finish",
+      "label": "",
+      "value": "No matching item exists.",
+      "outcome": "finish",
+      "ms": 3125,
+      "modelMs": 3056,
+      "reason": "After reading/scrolling the relevant list, no item satisfies the goal (topic AND time etc.)."
+    }
+  ]
+}

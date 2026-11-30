@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParaBank | Register for Free Online Account Access</title>
+<!-- Static copy of the form skeleton from https://parabank.parasoft.com/parabank/register.htm for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1>Customer Login</h1>
+<form id="customerForm" method="get">
+  <table>
+    <tbody><tr>
+      <td align="right" width="30%"><b>First Name:</b></td>
+      <td width="20%">
+        <input id="customer.firstName" name="customer.firstName" type="text" value="">
+      </td>
+      <td width="50%">
+        
+      </td>
+    </tr>
+    <tr>
+      <td align="right" width="30%"><b>Last Name:</b></td>
+      <td width="20%">
+        <input id="customer.lastName" name="customer.lastName" type="text" value="">
+      </td>
+      <td width="50%">
+        
+      </td>
+    </tr>
+    <tr>
+      <td align="right" width="30%"><b>Address:</b></td>
+      <td width="20%">
+        <input id="customer.address.street" name="customer.address.street" type="text" value="">
+      </td>
+      <td width="50%">
+        
+      </td>
+    </tr>
+    <tr>
+      <td align="right" width="30%"><b>City:</b></td>
+      <td width="20%">
+        <input id="customer.address.city" name="customer.address.city" type="text" value="">
+      </td>
+      <td width="50%">
+        
+      </td>
+    </tr>
+    <tr>
+      <td align="right" width="30%"><b>State:</b></td>
+      <td width="20%">
+        <input id="customer.address.state" name="customer.address.state" type="text" value="">
+      </td>
+      <td width="50%">
+        
+      </td>
+    </tr>
+    <tr>
+      <td align="right" width="30%"><b>Zip Code:</b></td>
+      <td width="20%">
+        <input id="customer.address.zipCode" name="customer.address.zipCode" type="text" value="">
+      </td>
+      <td width="50%">
+        
+      </td>
+    </tr>
+    <tr>
+      <td align="right" width="30%"><b>Phone #:</b></td>
+      <td width="20%">
+        <input id="customer.phoneNumber" name="customer.phoneNumber" type="text" value="">
+      </td>
+      <td width="50%">
+        
+      </td>
+    </tr>
+    <tr>
+      <td align="right" width="30%"><b>SSN:</b></td>
+      <td width="20%">
+        <input id="customer.ssn" name="customer.ssn" type="text" value="">
+      </td>
+      <td width="50%">
+        
+      </td>
+    </tr>
+    <tr><td>&nbsp;</td></tr>
+    <tr>
+      <td align="right" width="30%"><b>Username:</b></td>
+      <td width="20%">
+        <input id="customer.username" name="customer.username" type="text" value="">
+      </td>
+      <td width="50%">
+        
+      </td>
+    </tr>
+    <tr>
+      <td align="right" width="30%"><b>Password:</b></td>
+      <td width="20%">
+        <input id="customer.password" name="customer.password" type="password" value="">
+      </td>
+      <td width="50%">
+        
+      </td>
+    </tr>
+    <tr>
+      <td align="right" width="30%"><b>Confirm:</b></td>
+      <td width="20%">
+        <input id="repeatedPassword" name="repeatedPassword" type="password" value="">
+      </td>
+      <td width="50%">
+        
+      </td>
+    </tr>    
+    <tr>
+      <td>&nbsp;</td>
+      <td colspan="2"><input type="submit" value="Register"></td>
+    </tr>
+  </tbody></table>
+  
+</form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

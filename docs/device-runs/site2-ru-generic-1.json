@@ -1,0 +1,110 @@
+{
+  "scenario": "site2-ru-generic",
+  "rep": 1,
+  "ok": true,
+  "status": "submitted",
+  "message": "Submitted after your confirmation.",
+  "choice": "14:00 — Hands-on AI workshop: RAG pipelines (workshop) Register",
+  "steps": 7,
+  "totalMs": 131737,
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Safari/605.1.15",
+  "plan": {
+    "itemKind": "workshop",
+    "kindKeywords": [
+      "workshop",
+      "masterclass",
+      "мастер-класс",
+      "воркшоп"
+    ],
+    "topicKeywords": [
+      {
+        "elementId": "e2",
+        "sawCandidates": true,
+        "observation": "There are 4 matching workshops: 14:00 Hands-on AI workshop: RAG pipelines (workshop) Register, 15:15 Generative AI workshop: fine-tuning small models (workshop) Register, 16:00 Cloud cost workshop (workshop) Register, and 17:30 AI ethics panel (panel) Register. All times are before 17:00, and all are in Berlin.",
+        "label": "Register",
+        "nameAttr": "",
+        "t0": 1795951116635,
+        "context": "14:00 — Hands-on AI workshop: RAG pipelines (workshop) Register",
+        "url": "http://localhost:8797/site2-multipage/?agent-test=%7B%22id%22%3A%22site2-ru-generic-1-1795950992745%22%2C%22goal%22%3A%22%D0%BD%D0%B0%D0%B9%D0%B4%D0%B8%20%D0%B2%D0%BE%D1%80%D0%BA%D1%88%D0%BE%D0%BF%D1%8B%20%D0%B8%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%88%D0%B8%D1%81%D1%8C%22%2C%22answer%22%3A%225%22%7D",
+        "match": "MATCHES-GOAL",
+        "value": "Register",
+        "action": "click",
+        "mode": "browse",
+        "reason": "Click the 'Register' link for the 14:00 workshop to complete the goal.",
+        "modelMs": 3708,
+        "kind": "link",
+        "n": 1
+      }
+    ],
+    "timeCondition": "none",
+    "time": ""
+  },
+  "log": [
+    {
+      "n": 1,
+      "action": "click",
+      "label": "Register",
+      "value": "Register",
+      "outcome": "page loaded: localhost:8797/site2-multipage/register.html",
+      "ms": 3767,
+      "modelMs": 3708,
+      "reason": "Click the 'Register' link for the 14:00 workshop to complete the goal."
+    },
+    {
+      "n": 2,
+      "action": "type",
+      "label": "First name *",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 532,
+      "modelMs": 0,
+      "reason": "profile.fullName → \"First name *\""
+    },
+    {
+      "n": 3,
+      "action": "type",
+      "label": "Last name *",
+      "value": "User",
+      "outcome": "typed; field now \"User\"",
+      "ms": 512,
+      "modelMs": 0,
+      "reason": "profile.lastName → \"Last name *\""
+    },
+    {
+      "n": 4,
+      "action": "type",
+      "label": "E-mail *",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 511,
+      "modelMs": 0,
+      "reason": "profile.email → \"E-mail *\""
+    },
+    {
+      "n": 5,
+      "action": "type",
+      "label": "Phone",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 510,
+      "modelMs": 0,
+      "reason": "profile.phone → \"Phone\""
+    },
+    {
+      "n": 6,
+      "action": "read",
+      "label": "Your level",
+      "outcome": "skipped optional field",
+      "ms": 5,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 7,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-expandtesting-contact",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 4,
+  "navigations": 0,
+  "totalMs": 3407,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Name",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "Email",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "You message",
+      "value": "",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Name Email You message Send",
+      "action": "type",
+      "label": "Name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 1605,
+      "modelMs": 1090,
+      "reason": "profile.fullName → \"Name\""
+    },
+    {
+      "n": 2,
+      "context": "Name Email You message Send",
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 510,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 3,
+      "action": "read",
+      "label": "You message",
+      "outcome": "skipped optional field",
+      "ms": 5,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 4,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

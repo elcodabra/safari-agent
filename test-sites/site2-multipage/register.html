@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registration</title></head>
+<body style="font-family:system-ui;margin:16px"><h1>Registration</h1><p id="w"></p>
+<form action="thanks.html" method="get">
+<input type="hidden" name="session" id="hs">
+<p><label for="fn">First name *</label><br><input id="fn" name="fn" required></p>
+<p><label for="ln">Last name *</label><br><input id="ln" name="ln" required></p>
+<p><label for="em">E-mail *</label><br><input id="em" name="em" type="email" required></p>
+<p><label for="ph">Phone</label><br><input id="ph" name="ph" type="tel"></p>
+<p><label for="lv">Your level</label><br><select id="lv" name="lv"><option value="">— choose —</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></p>
+<button>Register now</button></form>
+<script>const q=new URLSearchParams(location.search);w.textContent='Session: '+q.get('s')+' at '+q.get('t');hs.value=q.get('s')</script></body></html>

@@ -1,0 +1,72 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-mdn-example",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 4,
+  "navigations": 0,
+  "totalMs": 3396,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Name:",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "E-mail:",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "Message:",
+      "value": "",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Name: E-mail: Message: Send your message",
+      "action": "type",
+      "label": "Name:",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 1627,
+      "modelMs": 1113,
+      "reason": "profile.fullName → \"Name:\""
+    },
+    {
+      "n": 2,
+      "context": "Name: E-mail: Message: Send your message",
+      "action": "type",
+      "label": "E-mail:",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.email → \"E-mail:\""
+    },
+    {
+      "n": 3,
+      "action": "read",
+      "label": "Message:",
+      "outcome": "skipped optional field",
+      "ms": 4,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 4,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

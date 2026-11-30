@@ -1,0 +1,105 @@
+{
+  "confirm_choice": "15:15 — Generative AI workshop: fine-tuning small models (workshop) Register",
+  "scenario": "site2-ru-goal",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 6,
+  "navigations": 2,
+  "totalMs": 10046,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "reconfirm-required:yes submitted-after-confirm:yes",
+  "fields": [
+    {
+      "label": "First name *",
+      "value": "Test",
+      "required": true
+    },
+    {
+      "label": "Last name *",
+      "value": "User",
+      "required": true
+    },
+    {
+      "label": "E-mail *",
+      "value": "test.user@example.com",
+      "required": true
+    },
+    {
+      "label": "Phone",
+      "value": "+1 555 0100",
+      "required": false
+    },
+    {
+      "label": "Your level",
+      "value": "— choose —",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "15:15 — Generative AI workshop: fine-tuning small models (workshop) Register",
+      "action": "click",
+      "label": "Register",
+      "value": "Register",
+      "outcome": "page loaded: localhost:8765/site2-multipage/register.html",
+      "ms": 2144,
+      "modelMs": 2122,
+      "reason": "Click the workshop to open registration."
+    },
+    {
+      "n": 2,
+      "context": "First name * Last name * E-mail * Phone Your level — choose — Beginner Intermediate Advanced Register now",
+      "action": "type",
+      "label": "First name *",
+      "value": "Test",
+      "outcome": "typed; field now \"Test\"",
+      "ms": 1094,
+      "modelMs": 586,
+      "reason": "profile.firstName → \"First name *\""
+    },
+    {
+      "n": 3,
+      "context": "First name * Last name * E-mail * Phone Your level — choose — Beginner Intermediate Advanced Register now",
+      "action": "type",
+      "label": "Last name *",
+      "value": "User",
+      "outcome": "typed; field now \"User\"",
+      "ms": 1073,
+      "modelMs": 565,
+      "reason": "profile.lastName → \"Last name *\""
+    },
+    {
+      "n": 4,
+      "context": "First name * Last name * E-mail * Phone Your level — choose — Beginner Intermediate Advanced Register now",
+      "action": "type",
+      "label": "E-mail *",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 1106,
+      "modelMs": 597,
+      "reason": "profile.email → \"E-mail *\""
+    },
+    {
+      "n": 5,
+      "context": "First name * Last name * E-mail * Phone Your level — choose — Beginner Intermediate Advanced Register now",
+      "action": "type",
+      "label": "Phone",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 1106,
+      "modelMs": 597,
+      "reason": "profile.phone → \"Phone\""
+    },
+    {
+      "n": 6,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 3
+}

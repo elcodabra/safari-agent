@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hopla demo: workshops</title>
+<style>
+  body{font:16px -apple-system,system-ui;margin:16px;color-scheme:light dark}
+  .card{border:1px solid #8886;border-radius:12px;padding:10px;margin:8px 0}
+  .tip{background:#0a84ff22;border-radius:12px;padding:10px}
+  .modal{position:fixed;inset:0;background:#0007;display:none}.modal.open{display:block}
+  .sheet{background:Canvas;margin:40px 12px;padding:14px;border-radius:12px}
+  label{display:block;margin-top:8px} input{font:inherit;width:100%;box-sizing:border-box}
+  button{font:inherit}
+</style></head>
+<body>
+<h1>Demo: City Tech Days</h1>
+<p class="tip">This page is built into the extension, nothing is sent anywhere. Tap the 🤖 button in the corner and run:<br>
+<b id="g">Sign me up for an AI workshop after 15:00</b></p>
+<div id="list"></div>
+<div class="modal" id="m"><form class="sheet" id="f" onsubmit="event.preventDefault();done()">
+  <h2 id="mt"></h2><p id="mi"></p>
+  <label>Full name <input id="n" required></label>
+  <label>Email <input id="e" type="email" required></label>
+  <button type="submit">Register</button> <button type="button" onclick="m.classList.remove('open')">Close</button>
+  <p id="ok"></p>
+</form></div>
+<script>
+const W=[["Intro to Kubernetes","10:00"],["AI for beginners","13:30"],["Design systems","15:30"],["Hands-on AI agents","16:00"]];
+list.innerHTML=W.map((w,i)=>`<div class="card"><b>${w[0]}</b><div>Starts ${w[1]}</div><button onclick="openW(${i})">Details &amp; sign-up</button></div>`).join('');
+function openW(i){mt.textContent=W[i][0];mi.textContent='Starts at '+W[i][1]+'.';ok.textContent='';m.classList.add('open')}
+function done(){ok.textContent='Registered '+n.value+' for '+mt.textContent+' (demo, nothing was sent).'}
+</script>
+<!-- Content scripts do not run on extension pages, so the demo loads the agent scripts itself. -->
+<script src="snapshot.js"></script>
+<script src="content.js"></script>
+</body></html>

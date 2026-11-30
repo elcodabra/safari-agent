@@ -1,0 +1,223 @@
+{
+  "site": "webdriveruni",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "fields": [
+    "First Name=Test",
+    "Last Name=User",
+    "Email Address=test.user@example.com",
+    "Comments="
+  ],
+  "steps": 5,
+  "sec": 15,
+  "session": {
+    "answers": [
+      {
+        "action": "type",
+        "context": "",
+        "elementId": "e2",
+        "kind": "textbox",
+        "label": "First Name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 1316,
+        "n": 1,
+        "nameAttr": "first_name",
+        "reason": "profile.firstName → \"First Name\"",
+        "sawCandidates": false,
+        "t0": 1795974785934,
+        "url": "https://webdriveruniversity.com/Contact-Us/contactus.html",
+        "value": "Test"
+      }
+    ],
+    "confirm": {
+      "changed": false,
+      "choice": "",
+      "fields": [
+        {
+          "label": "First Name",
+          "required": false,
+          "value": "Test"
+        },
+        {
+          "label": "Last Name",
+          "required": false,
+          "value": "User"
+        },
+        {
+          "label": "Email Address",
+          "required": false,
+          "value": "test.user@example.com"
+        },
+        {
+          "label": "Comments",
+          "required": false,
+          "value": ""
+        }
+      ],
+      "hash": 639051205,
+      "site": "webdriveruniversity.com/Contact-Us/contactus.html"
+    },
+    "fillMap": {
+      "Comments": "none",
+      "Email Address": "email",
+      "First Name": "firstName",
+      "Last Name": "lastName"
+    },
+    "fingerprint": "1lxuj3c",
+    "formFp": "l5gkov-5",
+    "goal": "Send a contact message: I want to learn more about your courses. Show me before sending.",
+    "host": "webdriveruniversity.com",
+    "id": "mx250l1f-ipihem",
+    "message": "",
+    "origin": "https://webdriveruniversity.com/Contact-Us/contactus.html",
+    "plan": {
+      "itemKind": "course",
+      "kindKeywords": [
+        "course",
+        "education",
+        "learning"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        {
+          "action": "type",
+          "context": "",
+          "elementId": "e2",
+          "kind": "textbox",
+          "label": "First Name",
+          "match": "",
+          "mode": "fill",
+          "modelMs": 1316,
+          "n": 1,
+          "nameAttr": "first_name",
+          "reason": "profile.firstName → \"First Name\"",
+          "sawCandidates": false,
+          "t0": 1795974785934,
+          "url": "https://webdriveruniversity.com/Contact-Us/contactus.html",
+          "value": "Test"
+        }
+      ]
+    },
+    "reviewFields": [
+      {
+        "label": "First Name",
+        "required": false,
+        "value": "Test"
+      },
+      {
+        "label": "Last Name",
+        "required": false,
+        "value": "User"
+      },
+      {
+        "label": "Email Address",
+        "required": false,
+        "value": "test.user@example.com"
+      },
+      {
+        "label": "Comments",
+        "required": false,
+        "value": ""
+      }
+    ],
+    "skipped": [
+      "Comments"
+    ],
+    "startedAt": 1795974784899,
+    "status": "confirm",
+    "steps": [
+      {
+        "action": "type",
+        "context": "",
+        "elementId": "e2",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "First Name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 1316,
+        "ms": 2168,
+        "n": 1,
+        "nameAttr": "first_name",
+        "noChange": false,
+        "outcome": "typed; field now \"Test\"",
+        "reason": "profile.firstName → \"First Name\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1795974785934,
+        "url": "https://webdriveruniversity.com/Contact-Us/contactus.html",
+        "value": "Test"
+      },
+      {
+        "action": "type",
+        "context": "",
+        "elementId": "e3",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Last Name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 787,
+        "n": 2,
+        "nameAttr": "last_name",
+        "noChange": false,
+        "outcome": "typed; field now \"User\"",
+        "reason": "profile.lastName → \"Last Name\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1795974788124,
+        "url": "https://webdriveruniversity.com/Contact-Us/contactus.html",
+        "value": "User"
+      },
+      {
+        "action": "type",
+        "context": "",
+        "elementId": "e4",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Email Address",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 713,
+        "n": 3,
+        "nameAttr": "email",
+        "noChange": false,
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "reason": "profile.email → \"Email Address\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1795974788926,
+        "url": "https://webdriveruniversity.com/Contact-Us/contactus.html",
+        "value": "test.user@example.com"
+      },
+      {
+        "action": "read",
+        "label": "Comments",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 10,
+        "n": 4,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1795974789653,
+        "url": "https://webdriveruniversity.com/Contact-Us/contactus.html"
+      },
+      {
+        "action": "finish",
+        "ms": 0,
+        "n": 5,
+        "outcome": "finish",
+        "reason": "all form fields are filled",
+        "t0": 1795974789696,
+        "url": "https://webdriveruniversity.com/Contact-Us/contactus.html"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1795974789708.7778
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "modelCalls": 21,
+  "confirm_choice": "",
+  "scenario": "corpus-automationexercise-contact",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 6,
+  "navigations": 0,
+  "totalMs": 234511,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Name",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "Email",
+      "value": "test.user@example.com",
+      "required": true
+    },
+    {
+      "label": "Subject",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "Your Message Here",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "upload_file",
+      "value": "",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "",
+      "action": "type",
+      "label": "Name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 19828,
+      "modelMs": 569,
+      "reason": "profile.fullName → \"Name\""
+    },
+    {
+      "n": 2,
+      "context": "",
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 1128,
+      "modelMs": 553,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 3,
+      "context": "",
+      "action": "type",
+      "label": "Subject",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 1258,
+      "modelMs": 747,
+      "reason": "profile.fullName → \"Subject\""
+    },
+    {
+      "n": 4,
+      "context": "",
+      "action": "type",
+      "label": "Your Message Here",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 1102,
+      "modelMs": 592,
+      "reason": "profile.fullName → \"Your Message Here\""
+    },
+    {
+      "n": 5,
+      "action": "read",
+      "label": "upload_file",
+      "outcome": "skipped optional field",
+      "ms": 602,
+      "modelMs": 595,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 6,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

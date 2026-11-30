@@ -1,0 +1,117 @@
+{
+  "site": "habr",
+  "ok": true,
+  "status": "needs_help",
+  "message": "Required field \"* Текст вашего сообщения:\" is not in your profile. What should I enter?",
+  "fields": [],
+  "steps": 2,
+  "sec": 79,
+  "session": {
+    "answers": [
+      {
+        "action": "type",
+        "context": "* Ваш адрес электронной почты: На этот адрес будет отправлен ответ службы поддержки",
+        "elementId": "e9",
+        "kind": "textbox",
+        "label": "* Ваш адрес электронной почты:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "n": 1,
+        "nameAttr": "email",
+        "reason": "profile.email → \"* Ваш адрес электронной почты:\"",
+        "sawCandidates": false,
+        "t0": 1796045386379,
+        "url": "https://habr.com/ru/feedback/",
+        "value": "test.user@example.com"
+      }
+    ],
+    "askField": "* Текст вашего сообщения:",
+    "confirm": null,
+    "fillMap": {
+      "* Ваш адрес электронной почты:": "email",
+      "* Текст вашего сообщения:": "none"
+    },
+    "fingerprint": "",
+    "formFp": "1x3mgc9-3",
+    "goal": "Напиши в поддержку, что не приходит письмо подтверждения. Покажи перед отправкой.",
+    "host": "habr.com",
+    "id": "mx3b1s8o-ieh3nv",
+    "message": "Required field \"* Текст вашего сообщения:\" is not in your profile. What should I enter?",
+    "origin": "https://habr.com/ru/feedback/",
+    "plan": {
+      "engine": "device",
+      "itemKind": "support",
+      "kindKeywords": [
+        "support",
+        "поддержка"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "email",
+        "confirmation",
+        "письмо",
+        "подтверждение"
+      ]
+    },
+    "recipeLookup": {
+      "found": true,
+      "lib": true,
+      "loaded": true,
+      "ok": true,
+      "sk": "shared:habr.com:1x3mgc9-3"
+    },
+    "recipeSync": {
+      "off": true,
+      "sharing": false
+    },
+    "recipeUsed": "shared:habr.com:1x3mgc9-3",
+    "startedAt": 1796045384760,
+    "status": "needs_help",
+    "steps": [
+      {
+        "action": "type",
+        "context": "* Ваш адрес электронной почты: На этот адрес будет отправлен ответ службы поддержки",
+        "elementId": "e9",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "* Ваш адрес электронной почты:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 543,
+        "n": 1,
+        "nameAttr": "email",
+        "noChange": false,
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "reason": "profile.email → \"* Ваш адрес электронной почты:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045386379,
+        "url": "https://habr.com/ru/feedback/",
+        "value": "test.user@example.com"
+      },
+      {
+        "action": "ask_user",
+        "context": "Укажите тему обращения: * Ваш адрес электронной почты: Обязательное поле * Текст вашего сообщения: * Даю согласие на обр",
+        "elementId": "e10",
+        "kind": "textarea",
+        "label": "* Текст вашего сообщения:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 12,
+        "n": 2,
+        "nameAttr": "message",
+        "outcome": "asked user",
+        "reason": "no profile value",
+        "t0": 1796045386942,
+        "url": "https://habr.com/ru/feedback/",
+        "value": "Required field \"* Текст вашего сообщения:\" is not in your profile. What should I enter?"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796045386966.0781
+  }
+}

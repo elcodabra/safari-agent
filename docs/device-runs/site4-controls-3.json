@@ -1,0 +1,121 @@
+{
+  "scenario": "site4-controls",
+  "rep": 3,
+  "ok": true,
+  "status": "submitted",
+  "message": "Submitted after your confirmation.",
+  "choice": "",
+  "steps": 10,
+  "totalMs": 91983,
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Safari/605.1.15",
+  "plan": {
+    "itemKind": "meetup",
+    "kindKeywords": [
+      "meetup"
+    ],
+    "topicKeywords": [
+      "meetup"
+    ],
+    "timeCondition": "none",
+    "time": ""
+  },
+  "log": [
+    {
+      "n": 1,
+      "action": "type",
+      "label": "Full name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 741,
+      "modelMs": 0,
+      "reason": "profile.fullName → \"Full name\""
+    },
+    {
+      "n": 2,
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 690,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 3,
+      "action": "select",
+      "label": "Country",
+      "value": "Germany",
+      "outcome": "selected \"Germany\"",
+      "ms": 683,
+      "modelMs": 0,
+      "reason": "profile.country → \"Country\""
+    },
+    {
+      "n": 4,
+      "action": "ask_user",
+      "label": "T-shirt size",
+      "value": "Required field \"T-shirt size\": which option? S, M, L, XL",
+      "outcome": "asked user",
+      "ms": 5,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 5,
+      "action": "select",
+      "label": "T-shirt size",
+      "value": "M",
+      "outcome": "selected \"M\"",
+      "ms": 651,
+      "modelMs": 0,
+      "reason": "user answer → \"T-shirt size\""
+    },
+    {
+      "n": 6,
+      "action": "ask_user",
+      "label": "Arrival date",
+      "value": "Required field \"Arrival date\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 4,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 7,
+      "action": "type",
+      "label": "Arrival date",
+      "value": "2027-03-12",
+      "outcome": "typed; field now \"2027-03-12\"",
+      "ms": 747,
+      "modelMs": 0,
+      "reason": "user answer → \"Arrival date\""
+    },
+    {
+      "n": 8,
+      "action": "ask_user",
+      "label": "Friend",
+      "value": "Required: \"How did you hear about us?\". Which option? Friend, Website",
+      "outcome": "asked user",
+      "ms": 4,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 9,
+      "action": "click",
+      "label": "Friend",
+      "value": "Friend",
+      "outcome": "clicked",
+      "ms": 763,
+      "modelMs": 0,
+      "reason": "user answer → \"How did you hear about us?\""
+    },
+    {
+      "n": 10,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ]
+}

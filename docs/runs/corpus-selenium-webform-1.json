@@ -1,0 +1,172 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-selenium-webform",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 9,
+  "navigations": 0,
+  "totalMs": 5899,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Text input",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "Password",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Textarea",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Disabled input",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Readonly input",
+      "value": "Readonly input",
+      "required": false
+    },
+    {
+      "label": "Dropdown (select)",
+      "value": "Open this select menu",
+      "required": false
+    },
+    {
+      "label": "Dropdown (datalist)",
+      "value": "Berlin",
+      "required": false
+    },
+    {
+      "label": "File input",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Checked checkbox",
+      "value": "yes",
+      "required": false
+    },
+    {
+      "label": "Default checkbox",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "my-radio",
+      "value": "Checked radio",
+      "required": false
+    },
+    {
+      "label": "Color picker",
+      "value": "#563d7c",
+      "required": false
+    },
+    {
+      "label": "Date picker",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Example range",
+      "value": "5",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Text input Password Textarea Disabled input Readonly input Return to index",
+      "action": "type",
+      "label": "Text input",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 2520,
+      "modelMs": 2005,
+      "reason": "profile.fullName → \"Text input\""
+    },
+    {
+      "n": 2,
+      "action": "read",
+      "label": "Password",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 3,
+      "action": "read",
+      "label": "Textarea",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 4,
+      "action": "read",
+      "label": "Disabled input",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 5,
+      "action": "read",
+      "label": "Dropdown (select)",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 6,
+      "context": "Dropdown (select) Open this select menu One Two Three Dropdown (datalist) File input Checked checkbox Default checkbox C",
+      "action": "type",
+      "label": "Dropdown (datalist)",
+      "value": "Berlin",
+      "outcome": "type; field now \"Berlin\"",
+      "ms": 2376,
+      "modelMs": 0,
+      "reason": "profile.city → \"Dropdown (datalist)\""
+    },
+    {
+      "n": 7,
+      "action": "read",
+      "label": "File input",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 8,
+      "action": "read",
+      "label": "Date picker",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 9,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

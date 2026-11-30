@@ -1,0 +1,88 @@
+{
+  "scenario": "site5-datepicker",
+  "rep": 1,
+  "ok": true,
+  "status": "submitted",
+  "message": "Submitted after your confirmation.",
+  "choice": "",
+  "steps": 5,
+  "totalMs": 8106,
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Safari/605.1.15",
+  "plan": {
+    "itemKind": "seat",
+    "kindKeywords": [
+      "seat",
+      "place"
+    ],
+    "topicKeywords": [
+      {
+        "elementId": "e1",
+        "sawCandidates": false,
+        "label": "Full name",
+        "nameAttr": "",
+        "t0": 1795951165440,
+        "context": "Full name Email Visit date Book",
+        "url": "http://localhost:8797/site5-datepicker/?agent-test=%7B%22id%22%3A%22site5-datepicker-1-1795951161823%22%2C%22goal%22%3A%22Book%20me%20a%20seat.%20Show%20me%20before%20sending.%22%2C%22answer%22%3A%2212.03.2027%22%7D",
+        "match": "",
+        "value": "Test User",
+        "action": "type",
+        "mode": "fill",
+        "reason": "profile.fullName → \"Full name\"",
+        "modelMs": 0,
+        "kind": "textbox",
+        "n": 1
+      }
+    ],
+    "timeCondition": "none",
+    "time": ""
+  },
+  "log": [
+    {
+      "n": 1,
+      "action": "type",
+      "label": "Full name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 522,
+      "modelMs": 0,
+      "reason": "profile.fullName → \"Full name\""
+    },
+    {
+      "n": 2,
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 511,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 3,
+      "action": "ask_user",
+      "label": "Visit date",
+      "value": "Required field \"Visit date\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 4,
+      "action": "type",
+      "label": "Visit date",
+      "value": "12.03.2027",
+      "outcome": "picked 2027-03-12 in the calendar; field now \"2027-03-12\"",
+      "ms": 1653,
+      "modelMs": 0,
+      "reason": "user answer → \"Visit date\""
+    },
+    {
+      "n": 5,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ]
+}

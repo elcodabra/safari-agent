@@ -1,0 +1,368 @@
+{
+  "site": "tutorialspoint",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "fields": [
+    "Name:=Test User",
+    "Email:=test.user@example.com",
+    "Mobile(10 Digits):=+1 555 0100",
+    "Date of Birth:=",
+    "Subjects:=",
+    "Hobbies:=no",
+    "checkbox=no",
+    "checkbox=no",
+    "Picture: State and City=",
+    "Currend Address=",
+    "State and City=Choose State",
+    "Choose City Agra Lucknow Meerut=Choose City"
+  ],
+  "steps": 10,
+  "sec": 75,
+  "session": {
+    "answers": [
+      {
+        "action": "type",
+        "context": "Student Registration Form Name: Email: Gender: Male Female Other Mobile(10 Digits): Date of Birth: Subjects: Hobbies: Sp",
+        "elementId": "e11",
+        "kind": "textbox",
+        "label": "Name:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "n": 1,
+        "nameAttr": "name",
+        "reason": "profile.fullName → \"Name:\"",
+        "sawCandidates": false,
+        "t0": 1796043379816,
+        "url": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php",
+        "value": "Test User"
+      }
+    ],
+    "confirm": {
+      "changed": false,
+      "choice": "",
+      "fields": [
+        {
+          "label": "Name:",
+          "required": false,
+          "value": "Test User"
+        },
+        {
+          "label": "Email:",
+          "required": false,
+          "value": "test.user@example.com"
+        },
+        {
+          "label": "Mobile(10 Digits):",
+          "required": false,
+          "value": "+1 555 0100"
+        },
+        {
+          "label": "Date of Birth:",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Subjects:",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Hobbies:",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "checkbox",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "checkbox",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "Picture: State and City",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Currend Address",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "State and City",
+          "required": false,
+          "value": "Choose State"
+        },
+        {
+          "label": "Choose City Agra Lucknow Meerut",
+          "required": false,
+          "value": "Choose City"
+        }
+      ],
+      "hash": 547314015,
+      "site": "www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php"
+    },
+    "fillMap": {
+      "Choose City Agra Lucknow Meerut": "none",
+      "Currend Address": "none",
+      "Date of Birth:": "none",
+      "Email:": "email",
+      "Mobile(10 Digits):": "phone",
+      "Name:": "fullName",
+      "Picture: State and City": "none",
+      "State and City": "none",
+      "Subjects:": "none"
+    },
+    "fingerprint": "74pyhx",
+    "formFp": "1rir5vl-9",
+    "goal": "Fill the student registration form with my data. Show me before sending.",
+    "host": "www.tutorialspoint.com",
+    "id": "mx39us2w-9c93sh",
+    "message": "",
+    "origin": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php",
+    "plan": {
+      "engine": "device",
+      "itemKind": "form",
+      "kindKeywords": [
+        "registration",
+        "зарегистрироваться"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "student",
+        "регистрация",
+        "студент"
+      ]
+    },
+    "recipeUsed": "recipe:www.tutorialspoint.com:1rir5vl-9",
+    "reviewFields": [
+      {
+        "label": "Name:",
+        "required": false,
+        "value": "Test User"
+      },
+      {
+        "label": "Email:",
+        "required": false,
+        "value": "test.user@example.com"
+      },
+      {
+        "label": "Mobile(10 Digits):",
+        "required": false,
+        "value": "+1 555 0100"
+      },
+      {
+        "label": "Date of Birth:",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Subjects:",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Hobbies:",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "checkbox",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "checkbox",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "Picture: State and City",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Currend Address",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "State and City",
+        "required": false,
+        "value": "Choose State"
+      },
+      {
+        "label": "Choose City Agra Lucknow Meerut",
+        "required": false,
+        "value": "Choose City"
+      }
+    ],
+    "skipped": [
+      "Date of Birth:",
+      "Subjects:",
+      "Picture: State and City",
+      "Currend Address",
+      "State and City",
+      "Choose City Agra Lucknow Meerut"
+    ],
+    "startedAt": 1796043378344,
+    "status": "confirm",
+    "steps": [
+      {
+        "action": "type",
+        "context": "Student Registration Form Name: Email: Gender: Male Female Other Mobile(10 Digits): Date of Birth: Subjects: Hobbies: Sp",
+        "elementId": "e11",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Name:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 533,
+        "n": 1,
+        "nameAttr": "name",
+        "noChange": false,
+        "outcome": "typed; field now \"Test User\"",
+        "reason": "profile.fullName → \"Name:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796043379816,
+        "url": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php",
+        "value": "Test User"
+      },
+      {
+        "action": "type",
+        "context": "Student Registration Form Name: Email: Gender: Male Female Other Mobile(10 Digits): Date of Birth: Subjects: Hobbies: Sp",
+        "elementId": "e12",
+        "fillOk": true,
+        "kind": "email",
+        "label": "Email:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 517,
+        "n": 2,
+        "nameAttr": "email",
+        "noChange": false,
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "reason": "profile.email → \"Email:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796043380366,
+        "url": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php",
+        "value": "test.user@example.com"
+      },
+      {
+        "action": "type",
+        "context": "Student Registration Form Name: Email: Gender: Male Female Other Mobile(10 Digits): Date of Birth: Subjects: Hobbies: Sp",
+        "elementId": "e16",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Mobile(10 Digits):",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 518,
+        "n": 3,
+        "nameAttr": "mobile",
+        "noChange": false,
+        "outcome": "typed; field now \"+1 555 0100\"",
+        "reason": "profile.phone → \"Mobile(10 Digits):\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796043380901,
+        "url": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php",
+        "value": "+1 555 0100"
+      },
+      {
+        "action": "read",
+        "label": "Date of Birth:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 9,
+        "n": 4,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043381438,
+        "url": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php"
+      },
+      {
+        "action": "read",
+        "label": "Subjects:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 8,
+        "n": 5,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043381457,
+        "url": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php"
+      },
+      {
+        "action": "read",
+        "label": "Picture: State and City",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 7,
+        "n": 6,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043381472,
+        "url": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php"
+      },
+      {
+        "action": "read",
+        "label": "Currend Address",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 4,
+        "n": 7,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043381484,
+        "url": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php"
+      },
+      {
+        "action": "read",
+        "label": "State and City",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 4,
+        "n": 8,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043381496,
+        "url": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php"
+      },
+      {
+        "action": "read",
+        "label": "Choose City Agra Lucknow Meerut",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 4,
+        "n": 9,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043381504,
+        "url": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php"
+      },
+      {
+        "action": "finish",
+        "ms": 0,
+        "n": 10,
+        "outcome": "finish",
+        "reason": "all form fields are filled",
+        "t0": 1796043381514,
+        "url": "https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796043381522.632
+  }
+}

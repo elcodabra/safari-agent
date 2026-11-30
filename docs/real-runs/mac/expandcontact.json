@@ -1,0 +1,111 @@
+{
+  "site": "expandcontact",
+  "ok": false,
+  "status": "confirm",
+  "message": "",
+  "fields": [
+    "You message="
+  ],
+  "steps": 2,
+  "sec": 16,
+  "session": {
+    "answers": [
+      {
+        "action": "read",
+        "label": "You message",
+        "mode": "fill",
+        "modelMs": 2192,
+        "ms": 2210,
+        "n": 1,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796036543044,
+        "url": "https://practice.expandtesting.com/contact"
+      }
+    ],
+    "confirm": {
+      "changed": false,
+      "choice": "",
+      "fields": [
+        {
+          "label": "You message",
+          "required": false,
+          "value": ""
+        }
+      ],
+      "hash": -1693261225,
+      "site": "practice.expandtesting.com/contact"
+    },
+    "fillMap": {
+      "You message": "none"
+    },
+    "fingerprint": "iy1csm",
+    "formFp": "1itebwm-1",
+    "goal": "Send them a message that I want a demo. Show me before sending.",
+    "host": "practice.expandtesting.com",
+    "id": "mx35s8nd-6u2tk5",
+    "message": "",
+    "origin": "https://practice.expandtesting.com/contact",
+    "plan": {
+      "itemKind": "demo",
+      "kindKeywords": [
+        "demo",
+        "show"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "demo",
+        "show"
+      ]
+    },
+    "recipeLookup": {
+      "found": false,
+      "lib": true,
+      "loaded": true,
+      "ok": false,
+      "sk": "shared:practice.expandtesting.com:1itebwm-1"
+    },
+    "recipeSync": {
+      "off": true,
+      "sharing": false
+    },
+    "reviewFields": [
+      {
+        "label": "You message",
+        "required": false,
+        "value": ""
+      }
+    ],
+    "skipped": [
+      "You message"
+    ],
+    "startedAt": 1796036541385,
+    "status": "confirm",
+    "steps": [
+      {
+        "action": "read",
+        "label": "You message",
+        "mode": "fill",
+        "modelMs": 2192,
+        "ms": 2210,
+        "n": 1,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796036543044,
+        "url": "https://practice.expandtesting.com/contact"
+      },
+      {
+        "action": "finish",
+        "ms": 0,
+        "n": 2,
+        "outcome": "finish",
+        "reason": "all form fields are filled",
+        "t0": 1796036545259,
+        "url": "https://practice.expandtesting.com/contact"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796036545265.655
+  }
+}

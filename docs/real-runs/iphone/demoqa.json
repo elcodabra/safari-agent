@@ -1,0 +1,162 @@
+{
+  "site": "demoqa",
+  "ok": true,
+  "status": "needs_help",
+  "message": "Required: \"gender\". Which option? Male, Female, Other",
+  "fields": [],
+  "steps": 4,
+  "sec": 76,
+  "session": {
+    "answers": [
+      {
+        "action": "type",
+        "context": "Name Email Gender MaleFemaleOther Mobile(10 Digits) Date of Birth Subjects Hobbies SportsReadingMusic Picture Current Ad",
+        "elementId": "e3",
+        "kind": "textbox",
+        "label": "First Name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "n": 1,
+        "nameAttr": "",
+        "reason": "profile.firstName → \"First Name\"",
+        "sawCandidates": true,
+        "t0": 1796045694435,
+        "url": "https://demoqa.com/automation-practice-form",
+        "value": "Test"
+      }
+    ],
+    "askField": "Male",
+    "confirm": null,
+    "fillMap": {
+      "Email": "email",
+      "First Name": "firstName",
+      "Last Name": "lastName",
+      "Male": "none"
+    },
+    "fingerprint": "",
+    "formFp": "pz1ye1-10",
+    "goal": "Fill the student registration form with my data. Show me before sending.",
+    "host": "demoqa.com",
+    "id": "mx3b8dz3-wayv11",
+    "message": "Required: \"gender\". Which option? Male, Female, Other",
+    "origin": "https://demoqa.com/automation-practice-form",
+    "plan": {
+      "engine": "device",
+      "itemKind": "form",
+      "kindKeywords": [
+        "registration",
+        "зарегистрироваться"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "student",
+        "регистрация",
+        "студент"
+      ]
+    },
+    "recipeLookup": {
+      "found": true,
+      "lib": true,
+      "loaded": true,
+      "ok": true,
+      "sk": "shared:demoqa.com:pz1ye1-10"
+    },
+    "recipeSync": {
+      "off": true,
+      "sharing": false
+    },
+    "recipeUsed": "shared:demoqa.com:pz1ye1-10",
+    "startedAt": 1796045692863,
+    "status": "needs_help",
+    "steps": [
+      {
+        "action": "type",
+        "context": "Name Email Gender MaleFemaleOther Mobile(10 Digits) Date of Birth Subjects Hobbies SportsReadingMusic Picture Current Ad",
+        "elementId": "e3",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "First Name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 530,
+        "n": 1,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"Test\"",
+        "reason": "profile.firstName → \"First Name\"",
+        "sawCandidates": true,
+        "strategy": "set",
+        "t0": 1796045694435,
+        "url": "https://demoqa.com/automation-practice-form",
+        "value": "Test"
+      },
+      {
+        "action": "type",
+        "context": "Name Email Gender MaleFemaleOther Mobile(10 Digits) Date of Birth Subjects Hobbies SportsReadingMusic Picture Current Ad",
+        "elementId": "e4",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Last Name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 515,
+        "n": 2,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"User\"",
+        "reason": "profile.lastName → \"Last Name\"",
+        "sawCandidates": true,
+        "strategy": "set",
+        "t0": 1796045694978,
+        "url": "https://demoqa.com/automation-practice-form",
+        "value": "User"
+      },
+      {
+        "action": "type",
+        "context": "Name Email Gender MaleFemaleOther Mobile(10 Digits) Date of Birth Subjects Hobbies SportsReadingMusic Picture Current Ad",
+        "elementId": "e5",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Email",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 515,
+        "n": 3,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "reason": "profile.email → \"Email\"",
+        "sawCandidates": true,
+        "strategy": "set",
+        "t0": 1796045695507,
+        "url": "https://demoqa.com/automation-practice-form",
+        "value": "test.user@example.com"
+      },
+      {
+        "action": "ask_user",
+        "context": "MaleFemaleOther",
+        "elementId": "e6",
+        "kind": "radio",
+        "label": "Male",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 2,
+        "n": 4,
+        "nameAttr": "gender",
+        "outcome": "asked user",
+        "reason": "no profile value",
+        "t0": 1796045696036,
+        "url": "https://demoqa.com/automation-practice-form",
+        "value": "Required: \"gender\". Which option? Male, Female, Other"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796045696066.888
+  }
+}

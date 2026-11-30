@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conference booking</title>
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:10px}#cal{display:none;border:1px solid #ccc;padding:6px;margin-top:4px}#cal.open{display:block}#days span{display:inline-block;width:32px;text-align:center;padding:4px;cursor:pointer}.nav{cursor:pointer;padding:0 10px}</style></head>
+<body><h1>DevConf 2027: book a seat</h1>
+<form id="f" onsubmit="event.preventDefault();ok.textContent='Booked';console.log('SUBMITTED')">
+ <label>Full name <input id="n" required></label>
+ <label>Email <input id="e" type="email" required></label>
+ <label>Visit date <input id="d" readonly required placeholder="Pick a date"></label>
+ <div id="cal" role="dialog"><span class="nav" id="prev" role="button" aria-label="Previous month">‹</span><b id="title"></b><span class="nav" id="next" role="button" aria-label="Next month">›</span><div id="days"></div></div>
+ <button type="submit">Book</button></form><p id="ok"></p>
+<script>
+// Opens on the current month (or ?start=YYYY-MM), like real pickers.
+const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const q=new URLSearchParams(location.search).get('start');let y,m;
+if(q){[y,m]=q.split('-').map(Number);m--}else{const t=new Date();y=t.getFullYear();m=t.getMonth()}
+function render(){title.textContent=M[m]+' '+y;days.innerHTML='';const n=new Date(y,m+1,0).getDate();
+ for(let i=1;i<=n;i++){const s=document.createElement('span');s.textContent=i;s.setAttribute('role','button');s.tabIndex=0;
+  s.onclick=()=>{d.value=y+'-'+String(m+1).padStart(2,'0')+'-'+String(i).padStart(2,'0');cal.classList.remove('open');d.dispatchEvent(new Event('change',{bubbles:true}))};days.appendChild(s)}}
+prev.onclick=()=>{if(--m<0){m=11;y--}render()};next.onclick=()=>{if(++m>11){m=0;y++}render()};
+d.onclick=d.onfocus=()=>{cal.classList.add('open');render()};
+</script></body></html>

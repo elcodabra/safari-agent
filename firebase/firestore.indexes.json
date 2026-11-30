@@ -1,0 +1,9 @@
+{
+  "indexes": [
+    { "collectionGroup": "submissions", "queryScope": "COLLECTION",
+      "fields": [ { "fieldPath": "host", "order": "ASCENDING" }, { "fieldPath": "at", "order": "DESCENDING" } ] }
+  ],
+  "fieldOverrides": [
+    { "collectionGroup": "ratelimits", "fieldPath": "expireAt", "ttl": true, "indexes": [] }
+  ]
+}

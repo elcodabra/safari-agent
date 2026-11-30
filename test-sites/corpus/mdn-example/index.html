@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your first HTML form, styled</title>
+<!-- Static copy of the form skeleton from https://mdn.github.io/learning-area/html/forms/your-first-HTML-form/first-form-styled.html for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1>Your first HTML form, styled</h1>
+<form method="get">
+			<p>
+				<label for="name">Name:</label>
+				<input type="text" id="name" name="user_name">
+			</p>
+			<p>
+				<label for="mail">E-mail:</label>
+				<input type="email" id="mail" name="user_mail">
+			</p>
+			<p>
+				<label for="msg">Message:</label>
+				<textarea id="msg" name="user_message"></textarea>
+			</p>
+			<p>
+				<button type="submit">Send your message</button>
+			</p>
+		</form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

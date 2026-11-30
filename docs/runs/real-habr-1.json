@@ -1,0 +1,76 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "real-habr",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 4,
+  "navigations": 2,
+  "totalMs": 88743,
+  "helps": [
+    "step 2: Required field \"* Текст вашего сообщения:\" is not in your profile. What should I enter?"
+  ],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "text",
+      "value": "Общие вопросы",
+      "required": false
+    },
+    {
+      "label": "* Ваш адрес электронной почты:",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "* Текст вашего сообщения:",
+      "value": "Не приходит письмо подтверждения",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "* Ваш адрес электронной почты: На этот адрес будет отправлен ответ службы поддержки",
+      "action": "type",
+      "label": "* Ваш адрес электронной почты:",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 2499,
+      "modelMs": 1947,
+      "reason": "profile.email → \"* Ваш адрес электронной почты:\""
+    },
+    {
+      "n": 2,
+      "context": "Укажите тему обращения: * Ваш адрес электронной почты: На этот адрес будет отправлен ответ службы поддержки * Текст ваше",
+      "action": "ask_user",
+      "label": "* Текст вашего сообщения:",
+      "value": "Required field \"* Текст вашего сообщения:\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 3,
+      "context": "Укажите тему обращения: * Ваш адрес электронной почты: На этот адрес будет отправлен ответ службы поддержки * Текст ваше",
+      "action": "type",
+      "label": "* Текст вашего сообщения:",
+      "value": "Не приходит письмо подтверждения",
+      "outcome": "typed; field now \"Не приходит письмо подтверждения\"",
+      "ms": 511,
+      "modelMs": 0,
+      "reason": "user answer → \"* Текст вашего сообщения:\""
+    },
+    {
+      "n": 4,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

@@ -1,0 +1,94 @@
+{
+  "scenario": "site2-multipage",
+  "rep": 1,
+  "ok": true,
+  "status": "submitted",
+  "message": "Submitted after your confirmation.",
+  "choice": "15:15 — Generative AI workshop: fine-tuning small models (workshop) Register",
+  "steps": 7,
+  "totalMs": 8415,
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Safari/605.1.15",
+  "plan": {
+    "itemKind": "workshop",
+    "kindKeywords": [
+      "AI workshop",
+      "AI course",
+      "AI training"
+    ],
+    "topicKeywords": [
+      "AI",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    "timeCondition": "after",
+    "time": "15:00"
+  },
+  "log": [
+    {
+      "n": 1,
+      "action": "click",
+      "label": "Register",
+      "value": "",
+      "outcome": "page loaded: localhost:8797/site2-multipage/register.html",
+      "ms": 75,
+      "modelMs": 0,
+      "reason": "only element matching the goal (no model call)"
+    },
+    {
+      "n": 2,
+      "action": "type",
+      "label": "First name *",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 533,
+      "modelMs": 0,
+      "reason": "profile.fullName → \"First name *\""
+    },
+    {
+      "n": 3,
+      "action": "type",
+      "label": "Last name *",
+      "value": "User",
+      "outcome": "typed; field now \"User\"",
+      "ms": 520,
+      "modelMs": 0,
+      "reason": "profile.lastName → \"Last name *\""
+    },
+    {
+      "n": 4,
+      "action": "type",
+      "label": "E-mail *",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 515,
+      "modelMs": 0,
+      "reason": "profile.email → \"E-mail *\""
+    },
+    {
+      "n": 5,
+      "action": "type",
+      "label": "Phone",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 514,
+      "modelMs": 0,
+      "reason": "profile.phone → \"Phone\""
+    },
+    {
+      "n": 6,
+      "action": "read",
+      "label": "Your level",
+      "outcome": "skipped optional field",
+      "ms": 7,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 7,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ]
+}

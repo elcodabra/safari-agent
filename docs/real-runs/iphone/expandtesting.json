@@ -1,0 +1,179 @@
+{
+  "site": "expandtesting",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "fields": [
+    "Username=test.user@example.com",
+    "Password=",
+    "Confirm Password="
+  ],
+  "steps": 4,
+  "sec": 77,
+  "session": {
+    "answers": [
+      {
+        "action": "type",
+        "context": "Username Password Confirm Password",
+        "elementId": "e5",
+        "kind": "textbox",
+        "label": "Username",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "n": 1,
+        "nameAttr": "username",
+        "reason": "profile.email → \"Username\"",
+        "sawCandidates": false,
+        "t0": 1796045770064,
+        "url": "https://practice.expandtesting.com/register",
+        "value": "test.user@example.com"
+      }
+    ],
+    "confirm": {
+      "changed": false,
+      "choice": "",
+      "fields": [
+        {
+          "label": "Username",
+          "required": false,
+          "value": "test.user@example.com"
+        },
+        {
+          "label": "Password",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Confirm Password",
+          "required": false,
+          "value": ""
+        }
+      ],
+      "hash": 890584021,
+      "site": "practice.expandtesting.com/register"
+    },
+    "fillMap": {
+      "Confirm Password": "none",
+      "Password": "none",
+      "Username": "fullName"
+    },
+    "fingerprint": "1myvviu",
+    "formFp": "1mwdwu-3",
+    "goal": "Register an account for me. Show me the form before sending.",
+    "host": "practice.expandtesting.com",
+    "id": "mx3ba0hw-qsed4n",
+    "message": "",
+    "origin": "https://practice.expandtesting.com/register",
+    "plan": {
+      "engine": "device",
+      "itemKind": "account",
+      "kindKeywords": [
+        "account",
+        "регистрация",
+        "регистрация"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "account",
+        "регистрация",
+        "регистрация"
+      ]
+    },
+    "recipeLookup": {
+      "found": true,
+      "lib": true,
+      "loaded": true,
+      "ok": true,
+      "sk": "shared:practice.expandtesting.com:1mwdwu-3"
+    },
+    "recipeSync": {
+      "off": true,
+      "sharing": false
+    },
+    "recipeUsed": "shared:practice.expandtesting.com:1mwdwu-3",
+    "reviewFields": [
+      {
+        "label": "Username",
+        "required": false,
+        "value": "test.user@example.com"
+      },
+      {
+        "label": "Password",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Confirm Password",
+        "required": false,
+        "value": ""
+      }
+    ],
+    "skipped": [
+      "Password",
+      "Confirm Password"
+    ],
+    "startedAt": 1796045768708,
+    "status": "confirm",
+    "steps": [
+      {
+        "action": "type",
+        "context": "Username Password Confirm Password",
+        "elementId": "e5",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Username",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 536,
+        "n": 1,
+        "nameAttr": "username",
+        "noChange": false,
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "reason": "profile.email → \"Username\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045770064,
+        "url": "https://practice.expandtesting.com/register",
+        "value": "test.user@example.com"
+      },
+      {
+        "action": "read",
+        "label": "Password",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 9,
+        "n": 2,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045770613,
+        "url": "https://practice.expandtesting.com/register"
+      },
+      {
+        "action": "read",
+        "label": "Confirm Password",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 6,
+        "n": 3,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045770631,
+        "url": "https://practice.expandtesting.com/register"
+      },
+      {
+        "action": "finish",
+        "ms": 0,
+        "n": 4,
+        "outcome": "finish",
+        "reason": "all form fields are filled",
+        "t0": 1796045770645,
+        "url": "https://practice.expandtesting.com/register"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796045770656.241
+  }
+}

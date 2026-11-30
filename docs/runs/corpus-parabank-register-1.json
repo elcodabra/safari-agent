@@ -1,0 +1,190 @@
+{
+  "modelCalls": 3,
+  "confirm_choice": "",
+  "scenario": "corpus-parabank-register",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 12,
+  "navigations": 0,
+  "totalMs": 7962,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "First Name:",
+      "value": "Test",
+      "required": false
+    },
+    {
+      "label": "Last Name:",
+      "value": "User",
+      "required": false
+    },
+    {
+      "label": "Address:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "City:",
+      "value": "Berlin",
+      "required": false
+    },
+    {
+      "label": "State:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Zip Code:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Phone #:",
+      "value": "+1 555 0100",
+      "required": false
+    },
+    {
+      "label": "SSN:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Username:",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "Password:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Confirm:",
+      "value": "",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "First Name: Last Name: Address: City: State: Zip Code: Phone #: SSN: Username: Password: Confirm:",
+      "action": "type",
+      "label": "First Name:",
+      "value": "Test",
+      "outcome": "typed; field now \"Test\"",
+      "ms": 3002,
+      "modelMs": 2485,
+      "reason": "profile.firstName → \"First Name:\""
+    },
+    {
+      "n": 2,
+      "context": "First Name: Last Name: Address: City: State: Zip Code: Phone #: SSN: Username: Password: Confirm:",
+      "action": "type",
+      "label": "Last Name:",
+      "value": "User",
+      "outcome": "typed; field now \"User\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.lastName → \"Last Name:\""
+    },
+    {
+      "n": 3,
+      "action": "read",
+      "label": "Address:",
+      "outcome": "skipped optional field",
+      "ms": 4,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 4,
+      "context": "First Name: Last Name: Address: City: State: Zip Code: Phone #: SSN: Username: Password: Confirm:",
+      "action": "type",
+      "label": "City:",
+      "value": "Berlin",
+      "outcome": "typed; field now \"Berlin\"",
+      "ms": 506,
+      "modelMs": 0,
+      "reason": "profile.city → \"City:\""
+    },
+    {
+      "n": 5,
+      "action": "read",
+      "label": "State:",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 6,
+      "action": "read",
+      "label": "Zip Code:",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 7,
+      "context": "First Name: Last Name: Address: City: State: Zip Code: Phone #: SSN: Username: Password: Confirm:",
+      "action": "type",
+      "label": "Phone #:",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 506,
+      "modelMs": 0,
+      "reason": "profile.phone → \"Phone #:\""
+    },
+    {
+      "n": 8,
+      "action": "read",
+      "label": "SSN:",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 9,
+      "context": "First Name: Last Name: Address: City: State: Zip Code: Phone #: SSN: Username: Password: Confirm:",
+      "action": "type",
+      "label": "Username:",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "profile.email → \"Username:\""
+    },
+    {
+      "n": 10,
+      "action": "read",
+      "label": "Password:",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 11,
+      "action": "read",
+      "label": "Confirm:",
+      "outcome": "skipped optional field",
+      "ms": 1813,
+      "modelMs": 1805,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 12,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

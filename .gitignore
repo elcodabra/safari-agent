@@ -1,0 +1,11 @@
+harness/node_modules/
+harness/bridge
+*.xcodeproj/xcuserdata/
+build/
+server/data.json*
+Config/AppCheckDebugToken.txt
+docs/real-runs/**/*.png
+docs/runs/server-data.json
+
+# Firebase config: use your own
+**/GoogleService-Info.plist

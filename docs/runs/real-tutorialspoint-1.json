@@ -1,0 +1,173 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "real-tutorialspoint",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 10,
+  "navigations": 0,
+  "totalMs": 4826,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Name:",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "Email:",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "Mobile(10 Digits):",
+      "value": "+1 555 0100",
+      "required": false
+    },
+    {
+      "label": "Date of Birth:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Subjects:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Hobbies:",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "checkbox",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "checkbox",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "Picture: State and City",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Currend Address",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "State and City",
+      "value": "Choose State",
+      "required": false
+    },
+    {
+      "label": "Choose City Agra Lucknow Meerut",
+      "value": "Choose City",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Student Registration Form Name: Email: Gender: Male Female Other Mobile(10 Digits): Date of Birth: Subjects: Hobbies: Sp",
+      "action": "type",
+      "label": "Name:",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 2849,
+      "modelMs": 2328,
+      "reason": "profile.fullName → \"Name:\""
+    },
+    {
+      "n": 2,
+      "context": "Student Registration Form Name: Email: Gender: Male Female Other Mobile(10 Digits): Date of Birth: Subjects: Hobbies: Sp",
+      "action": "type",
+      "label": "Email:",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email:\""
+    },
+    {
+      "n": 3,
+      "context": "Student Registration Form Name: Email: Gender: Male Female Other Mobile(10 Digits): Date of Birth: Subjects: Hobbies: Sp",
+      "action": "type",
+      "label": "Mobile(10 Digits):",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 510,
+      "modelMs": 0,
+      "reason": "profile.phone → \"Mobile(10 Digits):\""
+    },
+    {
+      "n": 4,
+      "action": "read",
+      "label": "Date of Birth:",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 5,
+      "action": "read",
+      "label": "Subjects:",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 6,
+      "action": "read",
+      "label": "Picture: State and City",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 7,
+      "action": "read",
+      "label": "Currend Address",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 8,
+      "action": "read",
+      "label": "State and City",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 9,
+      "action": "read",
+      "label": "Choose City Agra Lucknow Meerut",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 10,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

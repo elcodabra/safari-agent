@@ -1,0 +1,87 @@
+{
+  "scenario": "site1-spa",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 5,
+  "navigations": 1,
+  "totalMs": 6962,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "reconfirm-required:yes",
+  "fields": [
+    {
+      "label": "Full name",
+      "value": "Test User",
+      "required": true
+    },
+    {
+      "label": "Email",
+      "value": "test.user@example.com",
+      "required": true
+    },
+    {
+      "label": "Company",
+      "value": "Example Labs",
+      "required": false
+    },
+    {
+      "label": "I agree to the code of conduct",
+      "value": "no",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Building AI agents with LLMs Starts 16:00 Details & sign-up",
+      "action": "click",
+      "label": "Details & sign-up",
+      "value": "Details & sign-up",
+      "outcome": "clicked",
+      "ms": 2378,
+      "modelMs": 1867,
+      "reason": "Click the button to open the registration form for the workshop."
+    },
+    {
+      "n": 2,
+      "context": "Full name Email Company I agree to the code of conduct Send registration Close",
+      "action": "type",
+      "label": "Full name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 996,
+      "modelMs": 486,
+      "reason": "profile.fullName → \"Full name\""
+    },
+    {
+      "n": 3,
+      "context": "Full name Email Company I agree to the code of conduct Send registration Close",
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 999,
+      "modelMs": 487,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 4,
+      "context": "Full name Email Company I agree to the code of conduct Send registration Close",
+      "action": "type",
+      "label": "Company",
+      "value": "Example Labs",
+      "outcome": "typed; field now \"Example Labs\"",
+      "ms": 965,
+      "modelMs": 455,
+      "reason": "profile.company → \"Company\""
+    },
+    {
+      "n": 5,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ]
+}

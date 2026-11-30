@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "source": "functions",
+    "predeploy": [
+      "cp \"$RESOURCE_DIR/../../Extension/Resources/recipes-share.js\" \"$RESOURCE_DIR/\""
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

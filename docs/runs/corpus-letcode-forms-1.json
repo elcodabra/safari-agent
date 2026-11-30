@@ -1,0 +1,256 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-letcode-forms",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 16,
+  "navigations": 0,
+  "totalMs": 10999,
+  "helps": [
+    "step 4: Required field \"Address Line-1\" is not in your profile. What should I enter?",
+    "step 6: Required field \"Address Line-2\" is not in your profile. What should I enter?",
+    "step 8: Required field \"State\" is not in your profile. What should I enter?",
+    "step 10: Required field \"Postal-Code\" is not in your profile. What should I enter?",
+    "step 12: Required field \"Date Of Birth\" is not in your profile. What should I enter?",
+    "step 14: Required: \"\". Reply \"yes\" to tick it."
+  ],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "First Name",
+      "value": "Test",
+      "required": true
+    },
+    {
+      "label": "Last Name",
+      "value": "User",
+      "required": true
+    },
+    {
+      "label": "Email",
+      "value": "hello@",
+      "required": true
+    },
+    {
+      "label": "Country code",
+      "value": "USA (+1)",
+      "required": true
+    },
+    {
+      "label": "Phone Number",
+      "value": "+1 555 0100",
+      "required": true
+    },
+    {
+      "label": "Address Line-1",
+      "value": "Berlin",
+      "required": true
+    },
+    {
+      "label": "Address Line-2",
+      "value": "Berlin",
+      "required": true
+    },
+    {
+      "label": "State",
+      "value": "Berlin",
+      "required": true
+    },
+    {
+      "label": "Postal-Code",
+      "value": "Berlin",
+      "required": true
+    },
+    {
+      "label": "Country",
+      "value": "India",
+      "required": true
+    },
+    {
+      "label": "Date Of Birth",
+      "value": "2027-03-12",
+      "required": true
+    },
+    {
+      "label": "checkbox",
+      "value": "no",
+      "required": true
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "First Name Last Name Email Country code USA (+1) UK (+44) Other Countries Algeria (+213) Andorra (+376) Angola (+244) An",
+      "action": "type",
+      "label": "First Name",
+      "value": "Test",
+      "outcome": "typed; field now \"Test\"",
+      "ms": 2972,
+      "modelMs": 2456,
+      "reason": "profile.firstName → \"First Name\""
+    },
+    {
+      "n": 2,
+      "context": "First Name Last Name",
+      "action": "type",
+      "label": "Last Name",
+      "value": "User",
+      "outcome": "typed; field now \"User\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "profile.lastName → \"Last Name\""
+    },
+    {
+      "n": 3,
+      "context": "Phone Number Address Line-1",
+      "action": "type",
+      "label": "Phone Number",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.phone → \"Phone Number\""
+    },
+    {
+      "n": 4,
+      "context": "Phone Number Address Line-1",
+      "action": "ask_user",
+      "label": "Address Line-1",
+      "value": "Required field \"Address Line-1\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 5,
+      "context": "Phone Number Address Line-1",
+      "action": "type",
+      "label": "Address Line-1",
+      "value": "Berlin",
+      "outcome": "typed; field now \"Berlin\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "user answer → \"Address Line-1\""
+    },
+    {
+      "n": 6,
+      "context": "First Name Last Name Email Country code USA (+1) UK (+44) Other Countries Algeria (+213) Andorra (+376) Angola (+244) An",
+      "action": "ask_user",
+      "label": "Address Line-2",
+      "value": "Required field \"Address Line-2\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 7,
+      "context": "First Name Last Name Email Country code USA (+1) UK (+44) Other Countries Algeria (+213) Andorra (+376) Angola (+244) An",
+      "action": "type",
+      "label": "Address Line-2",
+      "value": "Berlin",
+      "outcome": "typed; field now \"Berlin\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "user answer → \"Address Line-2\""
+    },
+    {
+      "n": 8,
+      "context": "Address Line-2 State",
+      "action": "ask_user",
+      "label": "State",
+      "value": "Required field \"State\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 9,
+      "context": "Address Line-2 State",
+      "action": "type",
+      "label": "State",
+      "value": "Berlin",
+      "outcome": "typed; field now \"Berlin\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "user answer → \"State\""
+    },
+    {
+      "n": 10,
+      "context": "Postal-Code Country India United States United Kingdom Afghanistan Åland Islands Albania Algeria American Samoa Andorra ",
+      "action": "ask_user",
+      "label": "Postal-Code",
+      "value": "Required field \"Postal-Code\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 11,
+      "context": "Postal-Code Country India United States United Kingdom Afghanistan Åland Islands Albania Algeria American Samoa Andorra ",
+      "action": "type",
+      "label": "Postal-Code",
+      "value": "Berlin",
+      "outcome": "typed; field now \"Berlin\"",
+      "ms": 507,
+      "modelMs": 0,
+      "reason": "user answer → \"Postal-Code\""
+    },
+    {
+      "n": 12,
+      "context": "Date Of Birth Gender Male Female Transgender",
+      "action": "ask_user",
+      "label": "Date Of Birth",
+      "value": "Required field \"Date Of Birth\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 13,
+      "context": "Date Of Birth Gender Male Female Transgender",
+      "action": "type",
+      "label": "Date Of Birth",
+      "value": "2027-03-12",
+      "outcome": "typed; field now \"2027-03-12\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "user answer → \"Date Of Birth\""
+    },
+    {
+      "n": 14,
+      "context": "I agree to the terms and conditions",
+      "action": "ask_user",
+      "label": "",
+      "value": "Required: \"\". Reply \"yes\" to tick it.",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 15,
+      "action": "read",
+      "label": "",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 16,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

@@ -1,0 +1,46 @@
+{
+  "scenario": "site3-table",
+  "rep": 3,
+  "ok": false,
+  "status": "failed",
+  "message": "Model error: no reply from the model (background page restarted)",
+  "choice": "",
+  "steps": 2,
+  "totalMs": 233089,
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "plan": {
+    "itemKind": "workshop",
+    "kindKeywords": [
+      "workshop",
+      "воркшоп"
+    ],
+    "topicKeywords": [
+      "AI",
+      "ИИ"
+    ],
+    "timeCondition": "after",
+    "time": "15:00"
+  },
+  "log": [
+    {
+      "n": 1,
+      "action": "click",
+      "label": "Мастер-классы",
+      "value": "",
+      "outcome": "clicked",
+      "ms": 3403,
+      "modelMs": 2888,
+      "reason": "override: model asked a question while browsing; opening unvisited tab \"Мастер-классы\""
+    },
+    {
+      "n": 2,
+      "action": "type",
+      "label": "Записаться",
+      "value": "test.user@example.com",
+      "outcome": "clicked",
+      "ms": 3199,
+      "modelMs": 2685,
+      "reason": "The user must enter their email into the registration form field to complete the process."
+    }
+  ]
+}

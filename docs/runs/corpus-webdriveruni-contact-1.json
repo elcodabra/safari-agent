@@ -1,0 +1,88 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-webdriveruni-contact",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 5,
+  "navigations": 0,
+  "totalMs": 4397,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "First Name",
+      "value": "Test",
+      "required": false
+    },
+    {
+      "label": "Last Name",
+      "value": "User",
+      "required": false
+    },
+    {
+      "label": "Email Address",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "Comments",
+      "value": "",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "",
+      "action": "type",
+      "label": "First Name",
+      "value": "Test",
+      "outcome": "typed; field now \"Test\"",
+      "ms": 2160,
+      "modelMs": 1644,
+      "reason": "profile.firstName → \"First Name\""
+    },
+    {
+      "n": 2,
+      "context": "",
+      "action": "type",
+      "label": "Last Name",
+      "value": "User",
+      "outcome": "typed; field now \"User\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.lastName → \"Last Name\""
+    },
+    {
+      "n": 3,
+      "context": "",
+      "action": "type",
+      "label": "Email Address",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email Address\""
+    },
+    {
+      "n": 4,
+      "action": "read",
+      "label": "Comments",
+      "outcome": "skipped optional field",
+      "ms": 4,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 5,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

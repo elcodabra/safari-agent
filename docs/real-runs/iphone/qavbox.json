@@ -1,0 +1,360 @@
+{
+  "site": "qavbox",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "fields": [
+    "Full Name=Test User",
+    "Email=test.user@example.com",
+    "Telephone:=+1 555 0100",
+    "Fax No.:=",
+    "Upload your profile:=",
+    "Gender:=Select:",
+    "Skills:=no",
+    "language=no",
+    "language=no",
+    "language=no",
+    "language=no",
+    "language=no",
+    "language=no",
+    "Automation Tools:="
+  ],
+  "steps": 8,
+  "sec": 79,
+  "session": {
+    "answers": [
+      {
+        "action": "type",
+        "context": "Work on these below dummy controls to learn automation testing Find the hidden text below: Full Name Email Telephone: Fa",
+        "elementId": "e3",
+        "kind": "textbox",
+        "label": "Full Name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "n": 1,
+        "nameAttr": "uname",
+        "reason": "profile.fullName → \"Full Name\"",
+        "sawCandidates": false,
+        "t0": 1796043306832,
+        "url": "https://qavbox.github.io/demo/signup/",
+        "value": "Test User"
+      }
+    ],
+    "confirm": {
+      "changed": false,
+      "choice": "",
+      "fields": [
+        {
+          "label": "Full Name",
+          "required": false,
+          "value": "Test User"
+        },
+        {
+          "label": "Email",
+          "required": false,
+          "value": "test.user@example.com"
+        },
+        {
+          "label": "Telephone:",
+          "required": false,
+          "value": "+1 555 0100"
+        },
+        {
+          "label": "Fax No.:",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Upload your profile:",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Gender:",
+          "required": false,
+          "value": "Select:"
+        },
+        {
+          "label": "Skills:",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "language",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "language",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "language",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "language",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "language",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "language",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "Automation Tools:",
+          "required": false,
+          "value": ""
+        }
+      ],
+      "hash": -870564610,
+      "site": "qavbox.github.io/demo/signup/"
+    },
+    "fillMap": {
+      "Automation Tools:": "none",
+      "Email": "email",
+      "Fax No.:": "none",
+      "Full Name": "fullName",
+      "Gender:": "none",
+      "Telephone:": "phone",
+      "Upload your profile:": "none"
+    },
+    "fingerprint": "a817vq",
+    "formFp": "11b2wf8-7",
+    "goal": "Fill this registration form with my data and show me before sending.",
+    "host": "qavbox.github.io",
+    "id": "mx39t7vs-pcgic2",
+    "message": "",
+    "origin": "https://qavbox.github.io/demo/signup/",
+    "plan": {
+      "engine": "device",
+      "itemKind": "registration form",
+      "kindKeywords": [
+        "registration form"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "form",
+        "data"
+      ]
+    },
+    "recipeUsed": "recipe:qavbox.github.io:11b2wf8-7",
+    "reviewFields": [
+      {
+        "label": "Full Name",
+        "required": false,
+        "value": "Test User"
+      },
+      {
+        "label": "Email",
+        "required": false,
+        "value": "test.user@example.com"
+      },
+      {
+        "label": "Telephone:",
+        "required": false,
+        "value": "+1 555 0100"
+      },
+      {
+        "label": "Fax No.:",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Upload your profile:",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Gender:",
+        "required": false,
+        "value": "Select:"
+      },
+      {
+        "label": "Skills:",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "language",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "language",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "language",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "language",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "language",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "language",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "Automation Tools:",
+        "required": false,
+        "value": ""
+      }
+    ],
+    "skipped": [
+      "Fax No.:",
+      "Upload your profile:",
+      "Gender:",
+      "Automation Tools:"
+    ],
+    "startedAt": 1796043305512,
+    "status": "confirm",
+    "steps": [
+      {
+        "action": "type",
+        "context": "Work on these below dummy controls to learn automation testing Find the hidden text below: Full Name Email Telephone: Fa",
+        "elementId": "e3",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Full Name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 524,
+        "n": 1,
+        "nameAttr": "uname",
+        "noChange": false,
+        "outcome": "typed; field now \"Test User\"",
+        "reason": "profile.fullName → \"Full Name\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796043306832,
+        "url": "https://qavbox.github.io/demo/signup/",
+        "value": "Test User"
+      },
+      {
+        "action": "type",
+        "context": "Work on these below dummy controls to learn automation testing Find the hidden text below: Full Name Email Telephone: Fa",
+        "elementId": "e4",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Email",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 516,
+        "n": 2,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "reason": "profile.email → \"Email\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796043307369,
+        "url": "https://qavbox.github.io/demo/signup/",
+        "value": "test.user@example.com"
+      },
+      {
+        "action": "type",
+        "context": "Work on these below dummy controls to learn automation testing Find the hidden text below: Full Name Email Telephone: Fa",
+        "elementId": "e5",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Telephone:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 516,
+        "n": 3,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"+1 555 0100\"",
+        "reason": "profile.phone → \"Telephone:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796043307898,
+        "url": "https://qavbox.github.io/demo/signup/",
+        "value": "+1 555 0100"
+      },
+      {
+        "action": "read",
+        "label": "Fax No.:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 7,
+        "n": 4,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043308429,
+        "url": "https://qavbox.github.io/demo/signup/"
+      },
+      {
+        "action": "read",
+        "label": "Upload your profile:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 6,
+        "n": 5,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043308443,
+        "url": "https://qavbox.github.io/demo/signup/"
+      },
+      {
+        "action": "read",
+        "label": "Gender:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 5,
+        "n": 6,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043308456,
+        "url": "https://qavbox.github.io/demo/signup/"
+      },
+      {
+        "action": "read",
+        "label": "Automation Tools:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 5,
+        "n": 7,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796043308466,
+        "url": "https://qavbox.github.io/demo/signup/"
+      },
+      {
+        "action": "finish",
+        "ms": 0,
+        "n": 8,
+        "outcome": "finish",
+        "reason": "all form fields are filled",
+        "t0": 1796043308475,
+        "url": "https://qavbox.github.io/demo/signup/"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796043308483.16
+  }
+}

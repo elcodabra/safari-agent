@@ -1,0 +1,26 @@
+{
+  "scenario": "site2-none",
+  "ok": true,
+  "status": "done",
+  "message": "no matching item exists",
+  "steps": 1,
+  "navigations": 0,
+  "totalMs": 2208,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "",
+  "fields": [],
+  "log": [
+    {
+      "n": 1,
+      "context": "",
+      "action": "finish",
+      "label": "",
+      "value": "no matching item exists",
+      "outcome": "finish",
+      "ms": 1163,
+      "modelMs": 1160,
+      "reason": "no matching item exists"
+    }
+  ]
+}

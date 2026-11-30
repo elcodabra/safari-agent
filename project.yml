@@ -1,0 +1,165 @@
+name: SafariAgent
+options:
+  bundleIdPrefix: dev.elcodabra.safariagent
+  deploymentTarget:
+    iOS: "26.0"
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: 12.19.0
+settings:
+  base:
+    DEVELOPMENT_TEAM: FWM92L553T
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  SafariAgent:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    entitlements:
+      path: Config/App.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.elcodabra.safariagent]
+        keychain-access-groups: ["$(AppIdentifierPrefix)dev.elcodabra.safariagent.shared"]
+        com.apple.developer.applesignin: [Default]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.elcodabra.safariagent
+        CODE_SIGN_ENTITLEMENTS: Config/App.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Hopla
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Hopla uses the microphone only while you dictate a task. Speech is recognized on this iPhone.
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: Your spoken task is turned into text on this iPhone so the agent can run it.
+        INFOPLIST_KEY_NSCalendarsWriteOnlyAccessUsageDescription: After you register for an event, Hopla can add it to your calendar when you tap Add. It never reads your calendar.
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: Only if you tap Show my day, Hopla reads that day's events on this iPhone to show overlaps before you add an event. Nothing from your calendar is uploaded.
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.elcodabra.safariagent
+            CFBundleURLSchemes: [safariagent]
+        # Extra names Siri accepts for the app (helps when "Hopla" is heard as "hop la" or "hoopla").
+        INAlternativeAppNames:
+          - INAlternativeAppName: Hop La
+            INAlternativeAppNamePronunciationHint: hop lah
+    dependencies:
+      - target: SafariAgentExtension
+      - target: SafariAgentShare
+      - package: Firebase
+        product: FirebaseAuth
+  SafariAgentExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extension/SafariWebExtensionHandler.swift
+      - path: Extension/AgentModel.swift
+      - path: Extension/Hybrid.swift
+      - path: Shared
+      - path: Extension/Resources
+        buildPhase: resources
+      - path: Config/GoogleService-Info.plist
+        buildPhase: resources
+      - path: Config/AppCheckDebugToken.txt
+        buildPhase: resources
+        optional: true
+    dependencies:
+      - package: Firebase
+        product: FirebaseAILogic
+      - package: Firebase
+        product: FirebaseAppCheck
+    entitlements:
+      path: Config/Shared.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.elcodabra.safariagent]
+        keychain-access-groups: ["$(AppIdentifierPrefix)dev.elcodabra.safariagent.shared"]
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: Hopla
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.elcodabra.safariagent.extension
+        CODE_SIGN_ENTITLEMENTS: Config/Shared.entitlements
+  SafariAgentShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+      - path: Shared
+    entitlements:
+      path: Config/Shared.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.elcodabra.safariagent]
+        keychain-access-groups: ["$(AppIdentifierPrefix)dev.elcodabra.safariagent.shared"]
+    info:
+      path: ShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Hopla
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsText: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.elcodabra.safariagent.share
+        CODE_SIGN_ENTITLEMENTS: Config/Shared.entitlements
+  # macOS: same web extension resources and native handler. Build-only, not run in Mac Safari yet.
+  SafariAgentMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources: [MacApp, Shared]
+    entitlements:
+      path: Config/Mac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups: [FWM92L553T.group.dev.elcodabra.safariagent]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.elcodabra.safariagent.mac
+        CODE_SIGN_ENTITLEMENTS: Config/Mac.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Hopla
+    dependencies:
+      - target: SafariAgentMacExtension
+  SafariAgentMacExtension:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: Extension/SafariWebExtensionHandler.swift
+      - path: Extension/AgentModel.swift
+      - path: Extension/Hybrid.swift
+      - path: Shared
+      - path: Extension/Resources
+        buildPhase: resources
+    entitlements:
+      path: Config/Mac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups: [FWM92L553T.group.dev.elcodabra.safariagent]
+    info:
+      path: MacApp/ExtensionInfo.plist
+      properties:
+        CFBundleDisplayName: Hopla
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.elcodabra.safariagent.mac.extension
+        CODE_SIGN_ENTITLEMENTS: Config/Mac.entitlements

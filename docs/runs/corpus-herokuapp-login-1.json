@@ -1,0 +1,56 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-herokuapp-login",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 3,
+  "navigations": 0,
+  "totalMs": 2640,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Username",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "Password",
+      "value": "",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Username Password Login",
+      "action": "type",
+      "label": "Username",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 1443,
+      "modelMs": 928,
+      "reason": "profile.email → \"Username\""
+    },
+    {
+      "n": 2,
+      "action": "read",
+      "label": "Password",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 3,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

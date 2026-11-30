@@ -1,0 +1,81 @@
+{
+  "scenario": "site7-combobox",
+  "rep": 1,
+  "ok": true,
+  "status": "submitted",
+  "message": "Submitted after your confirmation.",
+  "choice": "",
+  "steps": 6,
+  "totalMs": 8074,
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Safari/605.1.15",
+  "plan": {
+    "itemKind": "hackathon",
+    "kindKeywords": [
+      "hackathon"
+    ],
+    "topicKeywords": [
+      "hackathon"
+    ],
+    "timeCondition": "none",
+    "time": ""
+  },
+  "log": [
+    {
+      "n": 1,
+      "action": "type",
+      "label": "Full name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 526,
+      "modelMs": 0,
+      "reason": "profile.fullName → \"Full name\""
+    },
+    {
+      "n": 2,
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 3,
+      "action": "type",
+      "label": "City",
+      "value": "Berlin",
+      "outcome": "pick \"Berlin\" from the list; field now \"Berlin\"",
+      "ms": 1374,
+      "modelMs": 0,
+      "reason": "profile.city → \"City\""
+    },
+    {
+      "n": 4,
+      "action": "ask_user",
+      "label": "Ticket type",
+      "value": "Required field \"Ticket type\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 5,
+      "action": "type",
+      "label": "Ticket type",
+      "value": "Student",
+      "outcome": "pick \"Student\" from the list; field now \"Student\"",
+      "ms": 758,
+      "modelMs": 0,
+      "reason": "user answer → \"Ticket type\""
+    },
+    {
+      "n": 6,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ]
+}

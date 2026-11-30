@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>City Tech Week — Schedule</title></head>
+<body style="font-family:system-ui;margin:16px"><h1>City Tech Week</h1><h2>Thursday schedule</h2>
+<ul id="s"></ul>
+<script>
+const none=new URLSearchParams(location.search).has('none');
+const L=none?[["09:30","Machine learning in production","talk"],["14:00","Hands-on AI workshop: RAG pipelines","workshop"],["16:00","Cloud cost workshop","workshop"]]
+ :[["09:30","Machine learning in production","talk"],["14:00","Hands-on AI workshop: RAG pipelines","workshop"],["15:15","Generative AI workshop: fine-tuning small models","workshop"],["16:00","Cloud cost workshop","workshop"],["17:30","AI ethics panel","panel"]];
+s.innerHTML=L.map((x,i)=>`<li>${x[0]} — ${x[1]} <small>(${x[2]})</small> <a href="register.html?s=${encodeURIComponent(x[1])}&t=${x[0]}">Register</a></li>`).join('');
+</script></body></html>

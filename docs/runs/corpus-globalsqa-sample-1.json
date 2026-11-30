@@ -1,0 +1,110 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-globalsqa-sample",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 5,
+  "navigations": 0,
+  "totalMs": 4938,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Name(required)",
+      "value": "Test User",
+      "required": true
+    },
+    {
+      "label": "Email(required)",
+      "value": "test.user@example.com",
+      "required": true
+    },
+    {
+      "label": "Website",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "Experience (In Years)(required)",
+      "value": "0-1",
+      "required": true
+    },
+    {
+      "label": "Functional Testing",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "Automation Testing",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "Manual Testing",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "Comment(required)",
+      "value": "Test User",
+      "required": true
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Name(required) Email(required) Website Experience (In Years)(required) 0-1 1-3 3-5 5-7 7-10 10+ Expertise : Functional T",
+      "action": "type",
+      "label": "Name(required)",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 2011,
+      "modelMs": 1496,
+      "reason": "profile.fullName → \"Name(required)\""
+    },
+    {
+      "n": 2,
+      "context": "Name(required) Email(required) Website Experience (In Years)(required) 0-1 1-3 3-5 5-7 7-10 10+ Expertise : Functional T",
+      "action": "type",
+      "label": "Email(required)",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email(required)\""
+    },
+    {
+      "n": 3,
+      "context": "Name(required) Email(required) Website Experience (In Years)(required) 0-1 1-3 3-5 5-7 7-10 10+ Expertise : Functional T",
+      "action": "type",
+      "label": "Website",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 507,
+      "modelMs": 0,
+      "reason": "profile.fullName → \"Website\""
+    },
+    {
+      "n": 4,
+      "context": "Name(required) Email(required) Website Experience (In Years)(required) 0-1 1-3 3-5 5-7 7-10 10+ Expertise : Functional T",
+      "action": "type",
+      "label": "Comment(required)",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 507,
+      "modelMs": 0,
+      "reason": "profile.fullName → \"Comment(required)\""
+    },
+    {
+      "n": 5,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

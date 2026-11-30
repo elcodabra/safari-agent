@@ -1,0 +1,292 @@
+{
+  "site": "httpbin",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "fields": [
+    "Customer name:=Test User",
+    "Telephone:=+1 555 0100",
+    "E-mail address:=test.user@example.com",
+    "Bacon=no",
+    "Extra Cheese=no",
+    "Onion=no",
+    "Mushroom=no",
+    "Preferred delivery time:=",
+    "Delivery instructions:="
+  ],
+  "steps": 6,
+  "sec": 76,
+  "session": {
+    "answers": [
+      {
+        "action": "type",
+        "context": "Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom",
+        "elementId": "e1",
+        "engine": "cloud",
+        "kind": "textbox",
+        "label": "Customer name:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 1459,
+        "n": 1,
+        "nameAttr": "custname",
+        "reason": "profile.fullName → \"Customer name:\"",
+        "sawCandidates": false,
+        "t0": 1796046208984,
+        "url": "https://httpbin.org/forms/post",
+        "value": "Test User"
+      }
+    ],
+    "confirm": {
+      "changed": false,
+      "choice": "",
+      "fields": [
+        {
+          "label": "Customer name:",
+          "required": false,
+          "value": "Test User"
+        },
+        {
+          "label": "Telephone:",
+          "required": false,
+          "value": "+1 555 0100"
+        },
+        {
+          "label": "E-mail address:",
+          "required": false,
+          "value": "test.user@example.com"
+        },
+        {
+          "label": "Bacon",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "Extra Cheese",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "Onion",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "Mushroom",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "Preferred delivery time:",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Delivery instructions:",
+          "required": false,
+          "value": ""
+        }
+      ],
+      "hash": 1249900066,
+      "site": "httpbin.org/forms/post"
+    },
+    "fillMap": {
+      "Customer name:": "fullName",
+      "Delivery instructions:": "none",
+      "E-mail address:": "email",
+      "Preferred delivery time:": "none",
+      "Telephone:": "phone"
+    },
+    "fingerprint": "dcn63i",
+    "formFp": "3ea11w-5",
+    "goal": "Order a pizza for me. Show me before sending.",
+    "host": "httpbin.org",
+    "id": "mx3bjetv-0wqstj",
+    "message": "",
+    "origin": "https://httpbin.org/forms/post",
+    "plan": {
+      "engine": "cloud",
+      "itemKind": "pizza",
+      "kindKeywords": [
+        "pizza",
+        "пицца",
+        "pizzeria",
+        "пиццерия"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "pizza",
+        "пицца"
+      ]
+    },
+    "recipeLookup": {
+      "found": false,
+      "lib": true,
+      "loaded": true,
+      "ok": false,
+      "sk": "shared:httpbin.org:3ea11w-5"
+    },
+    "recipeSync": {
+      "off": true,
+      "sharing": false
+    },
+    "reviewFields": [
+      {
+        "label": "Customer name:",
+        "required": false,
+        "value": "Test User"
+      },
+      {
+        "label": "Telephone:",
+        "required": false,
+        "value": "+1 555 0100"
+      },
+      {
+        "label": "E-mail address:",
+        "required": false,
+        "value": "test.user@example.com"
+      },
+      {
+        "label": "Bacon",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "Extra Cheese",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "Onion",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "Mushroom",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "Preferred delivery time:",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Delivery instructions:",
+        "required": false,
+        "value": ""
+      }
+    ],
+    "skipped": [
+      "Preferred delivery time:",
+      "Delivery instructions:"
+    ],
+    "startedAt": 1796046207187,
+    "status": "confirm",
+    "steps": [
+      {
+        "action": "type",
+        "context": "Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom",
+        "elementId": "e1",
+        "engine": "cloud",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Customer name:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 1459,
+        "ms": 2038,
+        "n": 1,
+        "nameAttr": "custname",
+        "noChange": false,
+        "outcome": "typed; field now \"Test User\"",
+        "reason": "profile.fullName → \"Customer name:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796046208984,
+        "url": "https://httpbin.org/forms/post",
+        "value": "Test User"
+      },
+      {
+        "action": "type",
+        "context": "Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom",
+        "elementId": "e2",
+        "fillOk": true,
+        "kind": "tel",
+        "label": "Telephone:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 514,
+        "n": 2,
+        "nameAttr": "custtel",
+        "noChange": false,
+        "outcome": "typed; field now \"+1 555 0100\"",
+        "reason": "profile.phone → \"Telephone:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796046211035,
+        "url": "https://httpbin.org/forms/post",
+        "value": "+1 555 0100"
+      },
+      {
+        "action": "type",
+        "context": "Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom",
+        "elementId": "e3",
+        "fillOk": true,
+        "kind": "email",
+        "label": "E-mail address:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 514,
+        "n": 3,
+        "nameAttr": "custemail",
+        "noChange": false,
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "reason": "profile.email → \"E-mail address:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796046211567,
+        "url": "https://httpbin.org/forms/post",
+        "value": "test.user@example.com"
+      },
+      {
+        "action": "read",
+        "label": "Preferred delivery time:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 8,
+        "n": 4,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796046212098,
+        "url": "https://httpbin.org/forms/post"
+      },
+      {
+        "action": "read",
+        "label": "Delivery instructions:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 7,
+        "n": 5,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796046212116,
+        "url": "https://httpbin.org/forms/post"
+      },
+      {
+        "action": "finish",
+        "ms": 0,
+        "n": 6,
+        "outcome": "finish",
+        "reason": "all form fields are filled",
+        "t0": 1796046212130,
+        "url": "https://httpbin.org/forms/post"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796046212141.743
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "scenario": "site3-ru-evening",
+  "rep": 2,
+  "ok": true,
+  "status": "submitted",
+  "message": "Submitted after your confirmation.",
+  "choice": "16:30 Figma для разработчиков Записаться",
+  "steps": 8,
+  "totalMs": 11128,
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Safari/605.1.15",
+  "plan": {
+    "itemKind": "event",
+    "kindKeywords": [
+      "event",
+      "meeting",
+      "conference"
+    ],
+    "topicKeywords": [
+      {
+        "elementId": "e2",
+        "sawCandidates": false,
+        "observation": "The page shows a conference titled 'Код и данные 2026' with a session at 15:30. This matches the goal topic and time.",
+        "label": "Мастер-классы",
+        "nameAttr": "",
+        "t0": 1795951294121,
+        "context": "",
+        "url": "http://localhost:8797/site3-table/?agent-test=%7B%22id%22%3A%22site3-ru-evening-2-1795951290927%22%2C%22goal%22%3A%22%D0%B7%D0%B0%D0%BF%D0%B8%D1%88%D0%B8%D1%81%D1%8C%20%D0%BD%D0%B0%20%D1%87%D1%82%D0%BE-%D0%BD%D0%B8%D0%B1%D1%83%D0%B4%D1%8C%20%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC%22%2C%22answer%22%3A%225%22%7D",
+        "match": "",
+        "value": "Мастер-классы",
+        "action": "select",
+        "mode": "browse",
+        "reason": "Select the 'Мастер-классы' tab to find more details about the session.",
+        "modelMs": 2580,
+        "kind": "tab",
+        "n": 1
+      }
+    ],
+    "timeCondition": "after",
+    "time": "16:00"
+  },
+  "log": [
+    {
+      "n": 1,
+      "action": "select",
+      "label": "Мастер-классы",
+      "value": "Мастер-классы",
+      "outcome": "clicked",
+      "ms": 3094,
+      "modelMs": 2580,
+      "reason": "Select the 'Мастер-классы' tab to find more details about the session."
+    },
+    {
+      "n": 2,
+      "action": "click",
+      "label": "Записаться",
+      "value": "",
+      "outcome": "clicked",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "only element matching the goal (no model call)"
+    },
+    {
+      "n": 3,
+      "action": "type",
+      "label": "ФИО*",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 520,
+      "modelMs": 0,
+      "reason": "profile.fullName → \"ФИО*\""
+    },
+    {
+      "n": 4,
+      "action": "type",
+      "label": "Эл. почта*",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "profile.email → \"Эл. почта*\""
+    },
+    {
+      "n": 5,
+      "action": "type",
+      "label": "Телефон",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 511,
+      "modelMs": 0,
+      "reason": "profile.phone → \"Телефон\""
+    },
+    {
+      "n": 6,
+      "action": "ask_user",
+      "label": "Опыт программирования, лет*",
+      "value": "Required field \"Опыт программирования, лет*\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 5,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 7,
+      "action": "type",
+      "label": "Опыт программирования, лет*",
+      "value": "5",
+      "outcome": "typed; field now \"5\"",
+      "ms": 512,
+      "modelMs": 0,
+      "reason": "user answer → \"Опыт программирования, лет*\""
+    },
+    {
+      "n": 8,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ]
+}

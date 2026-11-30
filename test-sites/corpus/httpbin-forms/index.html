@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<!-- Static copy of the form skeleton from https://httpbin.org/forms/post for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1></h1>
+<form method="get">
+   <p><label>Customer name: <input name="custname"></label></p>
+   <p><label>Telephone: <input type="tel" name="custtel"></label></p>
+   <p><label>E-mail address: <input type="email" name="custemail"></label></p>
+   <fieldset>
+    <legend> Pizza Size </legend>
+    <p><label> <input type="radio" name="size" value="small"> Small </label></p>
+    <p><label> <input type="radio" name="size" value="medium"> Medium </label></p>
+    <p><label> <input type="radio" name="size" value="large"> Large </label></p>
+   </fieldset>
+   <fieldset>
+    <legend> Pizza Toppings </legend>
+    <p><label> <input type="checkbox" name="topping" value="bacon"> Bacon </label></p>
+    <p><label> <input type="checkbox" name="topping" value="cheese"> Extra Cheese </label></p>
+    <p><label> <input type="checkbox" name="topping" value="onion"> Onion </label></p>
+    <p><label> <input type="checkbox" name="topping" value="mushroom"> Mushroom </label></p>
+   </fieldset>
+   <p><label>Preferred delivery time: <input type="time" min="11:00" max="21:00" step="900" name="delivery"></label></p>
+   <p><label>Delivery instructions: <textarea name="comments"></textarea></label></p>
+   <p><button>Submit order</button></p>
+  </form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

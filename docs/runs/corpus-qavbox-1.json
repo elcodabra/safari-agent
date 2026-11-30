@@ -1,0 +1,165 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-qavbox",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 8,
+  "navigations": 0,
+  "totalMs": 4408,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Full Name",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "Email",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "Telephone:",
+      "value": "+1 555 0100",
+      "required": false
+    },
+    {
+      "label": "Fax No.:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Upload your profile:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Gender:",
+      "value": "Select:",
+      "required": false
+    },
+    {
+      "label": "Skills:",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "language",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "language",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "language",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "language",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "language",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "language",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "Automation Tools:",
+      "value": "",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Work on these below dummy controls to learn automation testing Find the hidden text below: I am hidden Full Name Email T",
+      "action": "type",
+      "label": "Full Name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 2156,
+      "modelMs": 1642,
+      "reason": "profile.fullName → \"Full Name\""
+    },
+    {
+      "n": 2,
+      "context": "Work on these below dummy controls to learn automation testing Find the hidden text below: I am hidden Full Name Email T",
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 3,
+      "context": "Work on these below dummy controls to learn automation testing Find the hidden text below: I am hidden Full Name Email T",
+      "action": "type",
+      "label": "Telephone:",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.phone → \"Telephone:\""
+    },
+    {
+      "n": 4,
+      "action": "read",
+      "label": "Fax No.:",
+      "outcome": "skipped optional field",
+      "ms": 4,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 5,
+      "action": "read",
+      "label": "Upload your profile:",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 6,
+      "action": "read",
+      "label": "Gender:",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 7,
+      "action": "read",
+      "label": "Automation Tools:",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 8,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

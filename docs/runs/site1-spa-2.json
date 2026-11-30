@@ -1,0 +1,90 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "Building AI agents with LLMs Starts 16:00 Details & sign-up",
+  "scenario": "site1-spa",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 5,
+  "navigations": 1,
+  "totalMs": 6392,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "reconfirm-required:yes submitted-after-confirm:yes",
+  "fields": [
+    {
+      "label": "Full name",
+      "value": "Test User",
+      "required": true
+    },
+    {
+      "label": "Email",
+      "value": "test.user@example.com",
+      "required": true
+    },
+    {
+      "label": "Company",
+      "value": "Example Labs",
+      "required": false
+    },
+    {
+      "label": "I agree to the code of conduct",
+      "value": "no",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Building AI agents with LLMs Starts 16:00 Details & sign-up",
+      "action": "click",
+      "label": "Details & sign-up",
+      "value": "",
+      "outcome": "clicked",
+      "ms": 507,
+      "modelMs": 0,
+      "reason": "only element matching the goal (no model call)"
+    },
+    {
+      "n": 2,
+      "context": "Full name Email Company I agree to the code of conduct Send registration Close",
+      "action": "type",
+      "label": "Full name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 1302,
+      "modelMs": 790,
+      "reason": "profile.fullName → \"Full name\""
+    },
+    {
+      "n": 3,
+      "context": "Full name Email Company I agree to the code of conduct Send registration Close",
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 511,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 4,
+      "context": "Full name Email Company I agree to the code of conduct Send registration Close",
+      "action": "type",
+      "label": "Company",
+      "value": "Example Labs",
+      "outcome": "typed; field now \"Example Labs\"",
+      "ms": 511,
+      "modelMs": 0,
+      "reason": "profile.company → \"Company\""
+    },
+    {
+      "n": 5,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 2
+}

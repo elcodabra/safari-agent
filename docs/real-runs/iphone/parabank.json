@@ -1,0 +1,456 @@
+{
+  "site": "parabank",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "fields": [
+    "First Name:=Test",
+    "Last Name:=User",
+    "Address:=",
+    "City:=Berlin",
+    "State:=",
+    "Zip Code:=",
+    "Phone #:=+1 555 0100",
+    "SSN:=",
+    "Username:=undefined",
+    "Password:=",
+    "Confirm:="
+  ],
+  "steps": 14,
+  "sec": 75,
+  "session": {
+    "answers": [
+      {
+        "action": "type",
+        "context": "Username Password Forgot login info? Register",
+        "elementId": "e9",
+        "engine": "device",
+        "kind": "textbox",
+        "label": "Username",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 792,
+        "n": 1,
+        "nameAttr": "username",
+        "reason": "profile.email → \"Username\"",
+        "sawCandidates": false,
+        "t0": 1796045082320,
+        "url": "https://parabank.parasoft.com/parabank/register.htm",
+        "value": "test.user@example.com"
+      }
+    ],
+    "confirm": {
+      "changed": false,
+      "choice": "",
+      "fields": [
+        {
+          "label": "First Name:",
+          "required": false,
+          "value": "Test"
+        },
+        {
+          "label": "Last Name:",
+          "required": false,
+          "value": "User"
+        },
+        {
+          "label": "Address:",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "City:",
+          "required": false,
+          "value": "Berlin"
+        },
+        {
+          "label": "State:",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Zip Code:",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Phone #:",
+          "required": false,
+          "value": "+1 555 0100"
+        },
+        {
+          "label": "SSN:",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Username:",
+          "required": false,
+          "value": "undefined"
+        },
+        {
+          "label": "Password:",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Confirm:",
+          "required": false,
+          "value": ""
+        }
+      ],
+      "hash": -703119066,
+      "site": "parabank.parasoft.com/parabank/register.htm"
+    },
+    "fillMap": {
+      "Address:": "none",
+      "City:": "none",
+      "Confirm:": "none",
+      "First Name:": "none",
+      "Last Name:": "none",
+      "Password": "lastName",
+      "Password:": "none",
+      "Phone #:": "none",
+      "SSN:": "none",
+      "State:": "none",
+      "Username": "firstName",
+      "Username:": "undefined",
+      "Zip Code:": "none"
+    },
+    "fingerprint": "121elco",
+    "formFp": "161fazl-13",
+    "goal": "Open an account for me with my details. Show me before sending.",
+    "host": "parabank.parasoft.com",
+    "id": "mx3av9qg-kt7ha0",
+    "message": "",
+    "origin": "https://parabank.parasoft.com/parabank/register.htm",
+    "plan": {
+      "engine": "device",
+      "itemKind": "account",
+      "kindKeywords": [
+        "account",
+        "акаунт"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "account",
+        "оформление",
+        "регистрация",
+        "акаунт",
+        "регистрация",
+        "оформление"
+      ]
+    },
+    "recipeLookup": {
+      "found": false,
+      "lib": true,
+      "loaded": true,
+      "ok": false,
+      "sk": "shared:parabank.parasoft.com:161fazl-13"
+    },
+    "recipeSync": {
+      "off": true,
+      "sharing": false
+    },
+    "reviewFields": [
+      {
+        "label": "First Name:",
+        "required": false,
+        "value": "Test"
+      },
+      {
+        "label": "Last Name:",
+        "required": false,
+        "value": "User"
+      },
+      {
+        "label": "Address:",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "City:",
+        "required": false,
+        "value": "Berlin"
+      },
+      {
+        "label": "State:",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Zip Code:",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Phone #:",
+        "required": false,
+        "value": "+1 555 0100"
+      },
+      {
+        "label": "SSN:",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Username:",
+        "required": false,
+        "value": "undefined"
+      },
+      {
+        "label": "Password:",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Confirm:",
+        "required": false,
+        "value": ""
+      }
+    ],
+    "skipped": [
+      "Password",
+      "Address:",
+      "State:",
+      "Zip Code:",
+      "SSN:",
+      "Password:",
+      "Confirm:"
+    ],
+    "startedAt": 1796045080840,
+    "status": "confirm",
+    "steps": [
+      {
+        "action": "type",
+        "context": "Username Password Forgot login info? Register",
+        "elementId": "e9",
+        "engine": "device",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Username",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 792,
+        "ms": 1323,
+        "n": 1,
+        "nameAttr": "username",
+        "noChange": false,
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "reason": "profile.email → \"Username\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045082320,
+        "url": "https://parabank.parasoft.com/parabank/register.htm",
+        "value": "test.user@example.com"
+      },
+      {
+        "action": "read",
+        "label": "Password",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 6,
+        "n": 2,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045083658,
+        "url": "https://parabank.parasoft.com/parabank/register.htm"
+      },
+      {
+        "action": "type",
+        "context": "First Name: Last Name: Address: City: State: Zip Code: Phone #: SSN: Username: Password: Confirm:",
+        "elementId": "e14",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "First Name:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 526,
+        "n": 3,
+        "nameAttr": "customer.firstName",
+        "noChange": false,
+        "outcome": "typed; field now \"Test\"",
+        "reason": "profile.firstName → \"First Name:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045083672,
+        "url": "https://parabank.parasoft.com/parabank/register.htm",
+        "value": "Test"
+      },
+      {
+        "action": "type",
+        "context": "First Name: Last Name: Address: City: State: Zip Code: Phone #: SSN: Username: Password: Confirm:",
+        "elementId": "e15",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Last Name:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 515,
+        "n": 4,
+        "nameAttr": "customer.lastName",
+        "noChange": false,
+        "outcome": "typed; field now \"User\"",
+        "reason": "profile.lastName → \"Last Name:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045084213,
+        "url": "https://parabank.parasoft.com/parabank/register.htm",
+        "value": "User"
+      },
+      {
+        "action": "read",
+        "label": "Address:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 7,
+        "n": 5,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045084743,
+        "url": "https://parabank.parasoft.com/parabank/register.htm"
+      },
+      {
+        "action": "type",
+        "context": "First Name: Last Name: Address: City: State: Zip Code: Phone #: SSN: Username: Password: Confirm:",
+        "elementId": "e17",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "City:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 513,
+        "n": 6,
+        "nameAttr": "customer.address.city",
+        "noChange": false,
+        "outcome": "typed; field now \"Berlin\"",
+        "reason": "profile.city → \"City:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045084758,
+        "url": "https://parabank.parasoft.com/parabank/register.htm",
+        "value": "Berlin"
+      },
+      {
+        "action": "read",
+        "label": "State:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 7,
+        "n": 7,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045085287,
+        "url": "https://parabank.parasoft.com/parabank/register.htm"
+      },
+      {
+        "action": "read",
+        "label": "Zip Code:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 6,
+        "n": 8,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045085303,
+        "url": "https://parabank.parasoft.com/parabank/register.htm"
+      },
+      {
+        "action": "type",
+        "context": "First Name: Last Name: Address: City: State: Zip Code: Phone #: SSN: Username: Password: Confirm:",
+        "elementId": "e20",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Phone #:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 510,
+        "n": 9,
+        "nameAttr": "customer.phoneNumber",
+        "noChange": false,
+        "outcome": "typed; field now \"+1 555 0100\"",
+        "reason": "profile.phone → \"Phone #:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045085316,
+        "url": "https://parabank.parasoft.com/parabank/register.htm",
+        "value": "+1 555 0100"
+      },
+      {
+        "action": "read",
+        "label": "SSN:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 7,
+        "n": 10,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045085840,
+        "url": "https://parabank.parasoft.com/parabank/register.htm"
+      },
+      {
+        "action": "type",
+        "context": "First Name: Last Name: Address: City: State: Zip Code: Phone #: SSN: Username: Password: Confirm:",
+        "elementId": "e22",
+        "engine": "device",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Username:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 830,
+        "ms": 1349,
+        "n": 11,
+        "nameAttr": "customer.username",
+        "noChange": false,
+        "outcome": "typed; field now \"undefined\"",
+        "reason": "profile.undefined → \"Username:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045085855,
+        "url": "https://parabank.parasoft.com/parabank/register.htm",
+        "value": "undefined"
+      },
+      {
+        "action": "read",
+        "label": "Password:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 7,
+        "n": 12,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045087220,
+        "url": "https://parabank.parasoft.com/parabank/register.htm"
+      },
+      {
+        "action": "read",
+        "label": "Confirm:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 7,
+        "n": 13,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045087236,
+        "url": "https://parabank.parasoft.com/parabank/register.htm"
+      },
+      {
+        "action": "finish",
+        "ms": 0,
+        "n": 14,
+        "outcome": "finish",
+        "reason": "all form fields are filled",
+        "t0": 1796045087250,
+        "url": "https://parabank.parasoft.com/parabank/register.htm"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796045087261.4
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formy</title>
+<!-- Static copy of the form skeleton from https://formy-project.herokuapp.com/form for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1>Complete Web Form</h1>
+<form method="get">
+  <div>
+
+    <!-- TEXT FIELDS -->
+    <div>
+      <strong><label for="first-name">First name</label></strong>
+      <input type="text" id="first-name" placeholder="Enter first name">
+    </div>
+    
+
+    <div>
+      <strong><label for="last-name">Last name</label></strong>
+      <input type="text" id="last-name" placeholder="Enter last name">
+    </div>
+    
+
+    <div>
+      <strong><label for="job-title">Job title</label></strong>
+      <input type="text" id="job-title" placeholder="Enter your job title">
+    </div>
+    
+
+    <!-- RADIO BUTTONS -->
+    <div>
+      <div>
+        <strong><label for="radio-button">Highest level of education</label></strong>
+      </div>
+      <div>
+        <input type="radio" id="radio-button-1" aria-label="Radio button" value="radio-button-1">
+        High School
+      </div>
+      <div>
+        <input type="radio" id="radio-button-2" aria-label="Radio button" value="radio-button-2">
+        College
+      </div>
+      <div>
+        <input type="radio" id="radio-button-3" aria-label="Radio button" value="radio-button-3">
+        Grad School
+      </div>
+    </div>
+    
+
+    <!-- CHECKBOXES -->
+    <div>
+      <div>
+        <strong><label for="radio-button">Sex</label></strong>
+      </div>
+      <div>
+        <input type="checkbox" id="checkbox-1" aria-label="checkbox" value="checkbox-1">
+        Male
+      </div>
+      <div>
+        <input type="checkbox" id="checkbox-2" aria-label="checkbox" value="checkbox-2">
+        Female
+      </div>
+      <div>
+        <input type="checkbox" id="checkbox-3" aria-label="checkbox" value="checkbox-3">
+        Prefer not to say
+      </div>
+    </div>
+    
+
+    <!-- DROPDOWN/ SELECT -->
+    <div>
+      <strong><label for="select-menu">Years of experience:</label></strong>
+        <select id="select-menu">
+          <option value="0" selected="">Select an option</option>
+          <option value="1">0-1</option>
+          <option value="2">2-4</option>
+          <option value="3">5-9</option>
+          <option value="4">10+</option>
+        </select>
+    </div>
+    
+
+    <!-- INSERT DATE-->
+    <div>
+        <strong><label>Date</label></strong>
+        <input type="text" id="datepicker" data-provide="datepicker" placeholder="mm/dd/yyyy" data-date-autoclose="true" data-date-today-highlight="true">
+    </div>
+    
+    <div>
+      <a role="button" href="/thanks">Submit</a>
+    </div>
+
+</div>
+
+  </form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

@@ -1,0 +1,368 @@
+{
+  "site": "seleniumweb",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "fields": [
+    "Text input=+1 555 0100",
+    "Password=",
+    "Textarea=Test User",
+    "Disabled input=",
+    "Readonly input=Readonly input",
+    "Dropdown (select)=Open this select menu",
+    "Dropdown (datalist)=",
+    "File input=",
+    "Checked checkbox=yes",
+    "Default checkbox=no",
+    "my-radio=Checked radio",
+    "Color picker=#563d7c",
+    "Date picker=",
+    "Example range=5"
+  ],
+  "steps": 9,
+  "sec": 77,
+  "session": {
+    "answers": [
+      {
+        "action": "type",
+        "context": "Text input Password Textarea Disabled input Readonly input Return to index",
+        "elementId": "e1",
+        "kind": "textbox",
+        "label": "Text input",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "n": 1,
+        "nameAttr": "my-text",
+        "reason": "profile.phone → \"Text input\"",
+        "sawCandidates": false,
+        "t0": 1796045617709,
+        "url": "https://www.selenium.dev/selenium/web/web-form.html",
+        "value": "+1 555 0100"
+      }
+    ],
+    "confirm": {
+      "changed": false,
+      "choice": "",
+      "fields": [
+        {
+          "label": "Text input",
+          "required": false,
+          "value": "+1 555 0100"
+        },
+        {
+          "label": "Password",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Textarea",
+          "required": false,
+          "value": "Test User"
+        },
+        {
+          "label": "Disabled input",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Readonly input",
+          "required": false,
+          "value": "Readonly input"
+        },
+        {
+          "label": "Dropdown (select)",
+          "required": false,
+          "value": "Open this select menu"
+        },
+        {
+          "label": "Dropdown (datalist)",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "File input",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Checked checkbox",
+          "required": false,
+          "value": "yes"
+        },
+        {
+          "label": "Default checkbox",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "my-radio",
+          "required": false,
+          "value": "Checked radio"
+        },
+        {
+          "label": "Color picker",
+          "required": false,
+          "value": "#563d7c"
+        },
+        {
+          "label": "Date picker",
+          "required": false,
+          "value": ""
+        },
+        {
+          "label": "Example range",
+          "required": false,
+          "value": "5"
+        }
+      ],
+      "hash": -384051348,
+      "site": "www.selenium.dev/selenium/web/web-form.html"
+    },
+    "fillMap": {
+      "Date picker": "none",
+      "Disabled input": "none",
+      "Dropdown (datalist)": "none",
+      "Dropdown (select)": "none",
+      "File input": "none",
+      "Password": "email",
+      "Text input": "phone",
+      "Textarea": "fullName"
+    },
+    "fingerprint": "17mnfii",
+    "formFp": "1x6u0d5-11",
+    "goal": "Fill this form with my data. Show me before sending.",
+    "host": "www.selenium.dev",
+    "id": "mx3b6r1y-rveimz",
+    "message": "",
+    "origin": "https://www.selenium.dev/selenium/web/web-form.html",
+    "plan": {
+      "engine": "device",
+      "itemKind": "form",
+      "kindKeywords": [
+        "form",
+        "запрос"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "data",
+        "show",
+        "before",
+        "send"
+      ]
+    },
+    "recipeUsed": "recipe:www.selenium.dev:1x6u0d5-11",
+    "reviewFields": [
+      {
+        "label": "Text input",
+        "required": false,
+        "value": "+1 555 0100"
+      },
+      {
+        "label": "Password",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Textarea",
+        "required": false,
+        "value": "Test User"
+      },
+      {
+        "label": "Disabled input",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Readonly input",
+        "required": false,
+        "value": "Readonly input"
+      },
+      {
+        "label": "Dropdown (select)",
+        "required": false,
+        "value": "Open this select menu"
+      },
+      {
+        "label": "Dropdown (datalist)",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "File input",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Checked checkbox",
+        "required": false,
+        "value": "yes"
+      },
+      {
+        "label": "Default checkbox",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "my-radio",
+        "required": false,
+        "value": "Checked radio"
+      },
+      {
+        "label": "Color picker",
+        "required": false,
+        "value": "#563d7c"
+      },
+      {
+        "label": "Date picker",
+        "required": false,
+        "value": ""
+      },
+      {
+        "label": "Example range",
+        "required": false,
+        "value": "5"
+      }
+    ],
+    "skipped": [
+      "Password",
+      "Disabled input",
+      "Dropdown (select)",
+      "Dropdown (datalist)",
+      "File input",
+      "Date picker"
+    ],
+    "startedAt": 1796045616502,
+    "status": "confirm",
+    "steps": [
+      {
+        "action": "type",
+        "context": "Text input Password Textarea Disabled input Readonly input Return to index",
+        "elementId": "e1",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Text input",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 524,
+        "n": 1,
+        "nameAttr": "my-text",
+        "noChange": false,
+        "outcome": "typed; field now \"+1 555 0100\"",
+        "reason": "profile.phone → \"Text input\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045617709,
+        "url": "https://www.selenium.dev/selenium/web/web-form.html",
+        "value": "+1 555 0100"
+      },
+      {
+        "action": "read",
+        "label": "Password",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 9,
+        "n": 2,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045618249,
+        "url": "https://www.selenium.dev/selenium/web/web-form.html"
+      },
+      {
+        "action": "type",
+        "context": "Text input Password Textarea Disabled input Readonly input Return to index",
+        "elementId": "e3",
+        "fillOk": true,
+        "kind": "textarea",
+        "label": "Textarea",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 512,
+        "n": 3,
+        "nameAttr": "my-textarea",
+        "noChange": false,
+        "outcome": "typed; field now \"Test User\"",
+        "reason": "profile.fullName → \"Textarea\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045618268,
+        "url": "https://www.selenium.dev/selenium/web/web-form.html",
+        "value": "Test User"
+      },
+      {
+        "action": "read",
+        "label": "Disabled input",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 8,
+        "n": 4,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045618797,
+        "url": "https://www.selenium.dev/selenium/web/web-form.html"
+      },
+      {
+        "action": "read",
+        "label": "Dropdown (select)",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 9,
+        "n": 5,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045618813,
+        "url": "https://www.selenium.dev/selenium/web/web-form.html"
+      },
+      {
+        "action": "read",
+        "label": "Dropdown (datalist)",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 7,
+        "n": 6,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045618828,
+        "url": "https://www.selenium.dev/selenium/web/web-form.html"
+      },
+      {
+        "action": "read",
+        "label": "File input",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 4,
+        "n": 7,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045618840,
+        "url": "https://www.selenium.dev/selenium/web/web-form.html"
+      },
+      {
+        "action": "read",
+        "label": "Date picker",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 4,
+        "n": 8,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045618849,
+        "url": "https://www.selenium.dev/selenium/web/web-form.html"
+      },
+      {
+        "action": "finish",
+        "ms": 0,
+        "n": 9,
+        "outcome": "finish",
+        "reason": "all form fields are filled",
+        "t0": 1796045618857,
+        "url": "https://www.selenium.dev/selenium/web/web-form.html"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796045618864.2822
+  }
+}

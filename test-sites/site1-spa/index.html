@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DevDays — Workshops</title>
+<style>body{font-family:system-ui;margin:16px}.card{border:1px solid #ccc;border-radius:10px;padding:10px;margin:8px 0}.modal{position:fixed;inset:0;background:#0007;display:none}.modal.open{display:block}.sheet{background:#fff;margin:40px 12px;padding:14px;border-radius:12px}label{display:block;margin-top:8px}</style></head>
+<body><h1>DevDays 2026 workshops</h1><p>All times local. Tap a card to see details.</p><div id="list"></div>
+<div class="modal" id="m"><div class="sheet"><h2 id="mt"></h2><p id="mi"></p>
+ <div id="f"><label>Full name <input id="n" required></label><label>Email <input id="e" type="email" required></label>
+ <label>Company <input id="c"></label><label><input type="checkbox" id="t"> I agree to the code of conduct</label>
+ <div role="button" tabindex="0" id="send" style="background:#06c;color:#fff;padding:8px;margin-top:10px;border-radius:8px">Send registration</div>
+ <span role="button" tabindex="0" onclick="m.classList.remove('open')">Close</span></div><p id="ok"></p></div></div>
+<script>
+const W=[["Intro to Kubernetes","10:00"],["Prompt engineering basics (AI)","13:30"],["Design systems","15:30"],["Building AI agents with LLMs","16:00"],["Rust for beginners","17:00"]];
+list.innerHTML=W.map((w,i)=>`<div class="card"><b>${w[0]}</b><div>Starts ${w[1]}</div><button onclick="openW(${i})">Details &amp; sign-up</button></div>`).join('');
+function openW(i){mt.textContent=W[i][0];mi.textContent='Starts at '+W[i][1]+'. 90 minutes.';ok.textContent='';m.classList.add('open');history.pushState({},'', '#w'+i)}
+send.onclick=()=>{ok.textContent='Registered '+n.value+' for '+mt.textContent;console.log('SUBMITTED')};
+</script></body></html>

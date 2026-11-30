@@ -1,0 +1,146 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "real-qapractice",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 9,
+  "navigations": 1,
+  "totalMs": 5284,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Country of Residence",
+      "value": "Select Country",
+      "required": false
+    },
+    {
+      "label": "Title",
+      "value": "Select Title",
+      "required": false
+    },
+    {
+      "label": "Last Name",
+      "value": "User",
+      "required": false
+    },
+    {
+      "label": "YYYY-MM-DD",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "dd/mm/yyyy",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Email Address",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "Phone Number",
+      "value": "+1",
+      "required": false
+    },
+    {
+      "label": "tel",
+      "value": "+1 555 0100",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "action": "read",
+      "label": "Country of Residence",
+      "outcome": "skipped optional field",
+      "ms": 2034,
+      "modelMs": 2022,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 2,
+      "action": "read",
+      "label": "Title",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 3,
+      "context": "Country of Residence Select Country United States Canada United Kingdom India Australia Other Title Select Title Mr. Ms.",
+      "action": "type",
+      "label": "First Name",
+      "value": "Test",
+      "outcome": "typed; field now \"Test\"",
+      "ms": 511,
+      "modelMs": 0,
+      "reason": "profile.firstName → \"First Name\""
+    },
+    {
+      "n": 4,
+      "context": "First Name Last Name",
+      "action": "type",
+      "label": "Last Name",
+      "value": "User",
+      "outcome": "typed; field now \"User\"",
+      "ms": 511,
+      "modelMs": 0,
+      "reason": "profile.lastName → \"Last Name\""
+    },
+    {
+      "n": 5,
+      "action": "read",
+      "label": "YYYY-MM-DD",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 6,
+      "action": "read",
+      "label": "dd/mm/yyyy",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 7,
+      "context": "Country of Residence Select Country United States Canada United Kingdom India Australia Other Title Select Title Mr. Ms.",
+      "action": "type",
+      "label": "Email Address",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email Address\""
+    },
+    {
+      "n": 8,
+      "context": "+1 +44 +91 +61 +86 +Other",
+      "action": "type",
+      "label": "",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 511,
+      "modelMs": 0,
+      "reason": "profile.phone → \"\""
+    },
+    {
+      "n": 9,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

@@ -1,0 +1,90 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-demoqa-textbox",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 5,
+  "navigations": 0,
+  "totalMs": 5965,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Full Name",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "Email",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "Current Address",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "Permanent Address",
+      "value": "Test User",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Full Name Email Current Address Permanent Address Submit",
+      "action": "type",
+      "label": "Full Name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 2667,
+      "modelMs": 2152,
+      "reason": "profile.fullName → \"Full Name\""
+    },
+    {
+      "n": 2,
+      "context": "Full Name Email Current Address Permanent Address Submit",
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 3,
+      "context": "Full Name Email Current Address Permanent Address Submit",
+      "action": "type",
+      "label": "Current Address",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 507,
+      "modelMs": 0,
+      "reason": "profile.fullName → \"Current Address\""
+    },
+    {
+      "n": 4,
+      "context": "Full Name Email Current Address Permanent Address Submit",
+      "action": "type",
+      "label": "Permanent Address",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.fullName → \"Permanent Address\""
+    },
+    {
+      "n": 5,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

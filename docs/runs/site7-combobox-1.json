@@ -1,0 +1,103 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "site7-combobox",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 6,
+  "navigations": 0,
+  "totalMs": 5843,
+  "helps": [
+    "step 4: Required field \"Ticket type\" is not in your profile. What should I enter?"
+  ],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Full name",
+      "value": "Test User",
+      "required": true
+    },
+    {
+      "label": "Email",
+      "value": "test.user@example.com",
+      "required": true
+    },
+    {
+      "label": "City",
+      "value": "Berlin",
+      "required": true
+    },
+    {
+      "label": "Ticket type",
+      "value": "Student",
+      "required": true
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Full name Email City Ticket type Choose a ticket Register",
+      "action": "type",
+      "label": "Full name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 1809,
+      "modelMs": 1293,
+      "reason": "profile.fullName → \"Full name\""
+    },
+    {
+      "n": 2,
+      "context": "Full name Email City Ticket type Choose a ticket Register",
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 507,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 3,
+      "context": "Full name Email City Ticket type Choose a ticket Register",
+      "action": "type",
+      "label": "City",
+      "value": "Berlin",
+      "outcome": "pick \"Berlin\" from the list; field now \"Berlin\"",
+      "ms": 1366,
+      "modelMs": 0,
+      "reason": "profile.city → \"City\""
+    },
+    {
+      "n": 4,
+      "context": "Full name Email City Ticket type Choose a ticket Register",
+      "action": "ask_user",
+      "label": "Ticket type",
+      "value": "Required field \"Ticket type\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 1,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 5,
+      "context": "Full name Email City Ticket type Choose a ticket Register",
+      "action": "type",
+      "label": "Ticket type",
+      "value": "Student",
+      "outcome": "pick \"Student\" from the list; field now \"Student\"",
+      "ms": 759,
+      "modelMs": 0,
+      "reason": "user answer → \"Ticket type\""
+    },
+    {
+      "n": 6,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

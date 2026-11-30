@@ -1,0 +1,530 @@
+{
+  "at": "2026-11-30T12:30:39.739Z",
+  "pass": 10,
+  "total": 11,
+  "byCause": {
+    "widget not filled": [
+      "real-automationtesting"
+    ]
+  },
+  "results": [
+    {
+      "scenario": "real-automationtesting",
+      "ok": false,
+      "status": "confirm",
+      "cause": "widget not filled",
+      "modelCalls": 22,
+      "fields": [
+        {
+          "label": "Email address*",
+          "value": "test.user@example.com",
+          "required": true
+        },
+        {
+          "label": "Phone*",
+          "value": "+1 555 0100",
+          "required": true
+        },
+        {
+          "label": "radiooptions",
+          "value": "Male",
+          "required": true
+        },
+        {
+          "label": "Hobbies",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "checkbox",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "checkbox",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "Skills",
+          "value": "Select Skills",
+          "required": false
+        },
+        {
+          "label": "Country*",
+          "value": "Select Country",
+          "required": true
+        },
+        {
+          "label": "Select Country :",
+          "value": "",
+          "required": false
+        },
+        {
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "Year",
+          "value": "1916",
+          "required": true
+        },
+        {
+          "label": "Month",
+          "value": "January",
+          "required": true
+        },
+        {
+          "label": "Day",
+          "value": "1",
+          "required": true
+        },
+        {
+          "label": "Password",
+          "value": "Male",
+          "required": true
+        },
+        {
+          "label": "Confirm Password",
+          "value": "Male",
+          "required": true
+        }
+      ]
+    },
+    {
+      "scenario": "real-demoqa",
+      "ok": true,
+      "status": "confirm",
+      "cause": "",
+      "modelCalls": 2,
+      "fields": [
+        {
+          "label": "First Name",
+          "value": "Test",
+          "required": true
+        },
+        {
+          "label": "Last Name",
+          "value": "User",
+          "required": true
+        },
+        {
+          "label": "Email",
+          "value": "test.user@example.com",
+          "required": false
+        },
+        {
+          "label": "gender",
+          "value": "Male",
+          "required": true
+        },
+        {
+          "label": "Mobile Number",
+          "value": "+1 555 0100",
+          "required": true
+        },
+        {
+          "label": "text",
+          "value": "30 Nov 2026",
+          "required": false
+        },
+        {
+          "label": "text",
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "Sports",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "Reading",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "Music",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "Picture",
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "Current Address",
+          "value": "Germany",
+          "required": false
+        },
+        {
+          "label": "Select State",
+          "value": "",
+          "required": false
+        }
+      ]
+    },
+    {
+      "scenario": "real-habr",
+      "ok": true,
+      "status": "confirm",
+      "cause": "",
+      "modelCalls": 2,
+      "fields": [
+        {
+          "label": "text",
+          "value": "Общие вопросы",
+          "required": false
+        },
+        {
+          "label": "* Ваш адрес электронной почты:",
+          "value": "test.user@example.com",
+          "required": false
+        },
+        {
+          "label": "* Текст вашего сообщения:",
+          "value": "Не приходит письмо подтверждения",
+          "required": false
+        }
+      ]
+    },
+    {
+      "scenario": "real-qavbox",
+      "ok": true,
+      "status": "confirm",
+      "cause": "",
+      "modelCalls": 2,
+      "fields": [
+        {
+          "label": "Full Name",
+          "value": "Test User",
+          "required": false
+        },
+        {
+          "label": "Email",
+          "value": "test.user@example.com",
+          "required": false
+        },
+        {
+          "label": "Telephone:",
+          "value": "+1 555 0100",
+          "required": false
+        },
+        {
+          "label": "Fax No.:",
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "Upload your profile:",
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "Gender:",
+          "value": "Select:",
+          "required": false
+        },
+        {
+          "label": "Skills:",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "language",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "language",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "language",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "language",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "language",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "language",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "Automation Tools:",
+          "value": "",
+          "required": false
+        }
+      ]
+    },
+    {
+      "scenario": "real-tutorialspoint",
+      "ok": true,
+      "status": "confirm",
+      "cause": "",
+      "modelCalls": 2,
+      "fields": [
+        {
+          "label": "Name:",
+          "value": "Test User",
+          "required": false
+        },
+        {
+          "label": "Email:",
+          "value": "test.user@example.com",
+          "required": false
+        },
+        {
+          "label": "Mobile(10 Digits):",
+          "value": "+1 555 0100",
+          "required": false
+        },
+        {
+          "label": "Date of Birth:",
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "Subjects:",
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "Hobbies:",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "checkbox",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "checkbox",
+          "value": "no",
+          "required": false
+        },
+        {
+          "label": "Picture: State and City",
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "Currend Address",
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "State and City",
+          "value": "Choose State",
+          "required": false
+        },
+        {
+          "label": "Choose City Agra Lucknow Meerut",
+          "value": "Choose City",
+          "required": false
+        }
+      ]
+    },
+    {
+      "scenario": "real-qapractice",
+      "ok": true,
+      "status": "confirm",
+      "cause": "",
+      "modelCalls": 2,
+      "fields": [
+        {
+          "label": "Country of Residence",
+          "value": "Select Country",
+          "required": false
+        },
+        {
+          "label": "Title",
+          "value": "Select Title",
+          "required": false
+        },
+        {
+          "label": "Last Name",
+          "value": "User",
+          "required": false
+        },
+        {
+          "label": "YYYY-MM-DD",
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "dd/mm/yyyy",
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "Email Address",
+          "value": "test.user@example.com",
+          "required": false
+        },
+        {
+          "label": "Phone Number",
+          "value": "+1",
+          "required": false
+        },
+        {
+          "label": "tel",
+          "value": "+1 555 0100",
+          "required": false
+        }
+      ]
+    },
+    {
+      "scenario": "real-expandtesting",
+      "ok": true,
+      "status": "confirm",
+      "cause": "",
+      "modelCalls": 2,
+      "fields": [
+        {
+          "label": "Username",
+          "value": "test.user@example.com",
+          "required": false
+        },
+        {
+          "label": "Password",
+          "value": "",
+          "required": false
+        },
+        {
+          "label": "Confirm Password",
+          "value": "",
+          "required": false
+        }
+      ]
+    },
+    {
+      "scenario": "site4-controls",
+      "ok": true,
+      "status": "confirm",
+      "cause": "",
+      "modelCalls": 2,
+      "fields": [
+        {
+          "label": "Full name",
+          "value": "Test User",
+          "required": true
+        },
+        {
+          "label": "Email",
+          "value": "test.user@example.com",
+          "required": true
+        },
+        {
+          "label": "Country",
+          "value": "Germany",
+          "required": true
+        },
+        {
+          "label": "T-shirt size",
+          "value": "M",
+          "required": true
+        },
+        {
+          "label": "Arrival date",
+          "value": "2027-03-12",
+          "required": true
+        },
+        {
+          "label": "How did you hear about us?",
+          "value": "Friend",
+          "required": true
+        }
+      ]
+    },
+    {
+      "scenario": "site5-datepicker",
+      "ok": true,
+      "status": "confirm",
+      "cause": "",
+      "modelCalls": 2,
+      "fields": [
+        {
+          "label": "Full name",
+          "value": "Test User",
+          "required": true
+        },
+        {
+          "label": "Email",
+          "value": "test.user@example.com",
+          "required": true
+        },
+        {
+          "label": "Visit date",
+          "value": "2027-03-12",
+          "required": true
+        }
+      ]
+    },
+    {
+      "scenario": "site5-datepicker-back",
+      "ok": true,
+      "status": "confirm",
+      "cause": "",
+      "modelCalls": 2,
+      "fields": [
+        {
+          "label": "Full name",
+          "value": "Test User",
+          "required": true
+        },
+        {
+          "label": "Email",
+          "value": "test.user@example.com",
+          "required": true
+        },
+        {
+          "label": "Visit date",
+          "value": "2027-03-12",
+          "required": true
+        }
+      ]
+    },
+    {
+      "scenario": "site7-combobox",
+      "ok": true,
+      "status": "confirm",
+      "cause": "",
+      "modelCalls": 2,
+      "fields": [
+        {
+          "label": "Full name",
+          "value": "Test User",
+          "required": true
+        },
+        {
+          "label": "Email",
+          "value": "test.user@example.com",
+          "required": true
+        },
+        {
+          "label": "City",
+          "value": "Berlin",
+          "required": true
+        },
+        {
+          "label": "Ticket type",
+          "value": "Student",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "modelCalls": 2,
+  "scenario": "site2-none",
+  "ok": true,
+  "status": "done",
+  "message": "No matching item exists.",
+  "steps": 1,
+  "navigations": 0,
+  "totalMs": 6498,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "",
+  "fields": [],
+  "log": [
+    {
+      "n": 1,
+      "context": "",
+      "action": "finish",
+      "label": "",
+      "value": "No matching item exists.",
+      "outcome": "finish",
+      "ms": 1643,
+      "modelMs": 1638,
+      "reason": "No item satisfies the goal of starting after 15:00 and being an AI workshop."
+    }
+  ],
+  "rep": 1
+}

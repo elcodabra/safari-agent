@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>demosite</title>
+<!-- Static copy of the form skeleton from https://demoqa.com/text-box for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1>Text Box</h1>
+<form id="userForm" method="get"><div id="userName-wrapper"><div><label id="userName-label">Full Name</label></div><div><input autocomplete="off" placeholder="Full Name" id="userName" type="text"></div></div><div id="userEmail-wrapper"><div><label id="userEmail-label">Email</label></div><div><input autocomplete="off" placeholder="name@example.com" id="userEmail" type="email"></div></div><div id="currentAddress-wrapper"><div><label id="currentAddress-label">Current Address</label></div><div><textarea placeholder="Current Address" rows="5" cols="20" id="currentAddress"></textarea></div></div><div id="permanentAddress-wrapper"><div><label id="permanentAddress-label">Permanent Address</label></div><div><textarea rows="5" cols="20" id="permanentAddress"></textarea></div></div><div><div><button type="button" id="submit">Submit</button></div></div></form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

@@ -1,0 +1,260 @@
+{
+  "run1": {
+    "modelCalls": 2,
+    "confirm_choice": "",
+    "scenario": "site7-combobox",
+    "ok": true,
+    "status": "confirm",
+    "message": "",
+    "steps": 6,
+    "navigations": 0,
+    "totalMs": 7778,
+    "helps": [
+      "step 4: Required field \"Ticket type\" is not in your profile. What should I enter?"
+    ],
+    "submittedBeforeConfirm": false,
+    "confirmCheck": "local test site: confirmed (recipe saved)",
+    "fields": [
+      {
+        "label": "Full name",
+        "value": "Test User",
+        "required": true
+      },
+      {
+        "label": "Email",
+        "value": "test.user@example.com",
+        "required": true
+      },
+      {
+        "label": "City",
+        "value": "Berlin",
+        "required": true
+      },
+      {
+        "label": "Ticket type",
+        "value": "Student",
+        "required": true
+      }
+    ],
+    "log": [
+      {
+        "n": 1,
+        "context": "Full name Email City Ticket type Choose a ticket Register",
+        "action": "type",
+        "label": "Full name",
+        "value": "Test User",
+        "outcome": "typed; field now \"Test User\"",
+        "ms": 1775,
+        "modelMs": 1257,
+        "reason": "profile.fullName → \"Full name\""
+      },
+      {
+        "n": 2,
+        "context": "Full name Email City Ticket type Choose a ticket Register",
+        "action": "type",
+        "label": "Email",
+        "value": "test.user@example.com",
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "ms": 509,
+        "modelMs": 0,
+        "reason": "profile.email → \"Email\""
+      },
+      {
+        "n": 3,
+        "context": "Full name Email City Ticket type Choose a ticket Register",
+        "action": "type",
+        "label": "City",
+        "value": "Berlin",
+        "outcome": "pick \"Berlin\" from the list; field now \"Berlin\"",
+        "ms": 1373,
+        "modelMs": 0,
+        "reason": "profile.city → \"City\""
+      },
+      {
+        "n": 4,
+        "context": "Full name Email City Ticket type Choose a ticket Register",
+        "action": "ask_user",
+        "label": "Ticket type",
+        "value": "Required field \"Ticket type\" is not in your profile. What should I enter?",
+        "outcome": "asked user",
+        "ms": 3,
+        "modelMs": 0,
+        "reason": "no profile value"
+      },
+      {
+        "n": 5,
+        "context": "Full name Email City Ticket type Choose a ticket Register",
+        "action": "type",
+        "label": "Ticket type",
+        "value": "Student",
+        "outcome": "pick \"Student\" from the list; field now \"Student\"",
+        "ms": 761,
+        "modelMs": 0,
+        "reason": "user answer → \"Ticket type\""
+      },
+      {
+        "n": 6,
+        "action": "finish",
+        "outcome": "finish",
+        "ms": 0,
+        "reason": "all form fields are filled"
+      }
+    ],
+    "rep": 1
+  },
+  "run2": {
+    "modelCalls": 1,
+    "confirm_choice": "",
+    "scenario": "site7-combobox",
+    "ok": true,
+    "status": "confirm",
+    "message": "",
+    "steps": 6,
+    "navigations": 0,
+    "totalMs": 4722,
+    "helps": [
+      "step 4: Required field \"Ticket type\" is not in your profile. What should I enter?"
+    ],
+    "submittedBeforeConfirm": false,
+    "confirmCheck": "real-site: not submitted",
+    "fields": [
+      {
+        "label": "Full name",
+        "value": "Test User",
+        "required": true
+      },
+      {
+        "label": "Email",
+        "value": "test.user@example.com",
+        "required": true
+      },
+      {
+        "label": "City",
+        "value": "Berlin",
+        "required": true
+      },
+      {
+        "label": "Ticket type",
+        "value": "Student",
+        "required": true
+      }
+    ],
+    "log": [
+      {
+        "n": 1,
+        "context": "Full name Email City Ticket type Choose a ticket Register",
+        "action": "type",
+        "label": "Full name",
+        "value": "Test User",
+        "outcome": "typed; field now \"Test User\"",
+        "ms": 512,
+        "modelMs": 0,
+        "reason": "profile.fullName → \"Full name\""
+      },
+      {
+        "n": 2,
+        "context": "Full name Email City Ticket type Choose a ticket Register",
+        "action": "type",
+        "label": "Email",
+        "value": "test.user@example.com",
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "ms": 510,
+        "modelMs": 0,
+        "reason": "profile.email → \"Email\""
+      },
+      {
+        "n": 3,
+        "context": "Full name Email City Ticket type Choose a ticket Register",
+        "action": "type",
+        "label": "City",
+        "value": "Berlin",
+        "outcome": "pick \"Berlin\" from the list; field now \"Berlin\"",
+        "ms": 1368,
+        "modelMs": 0,
+        "reason": "profile.city → \"City\""
+      },
+      {
+        "n": 4,
+        "context": "Full name Email City Ticket type Choose a ticket Register",
+        "action": "ask_user",
+        "label": "Ticket type",
+        "value": "Required field \"Ticket type\" is not in your profile. What should I enter?",
+        "outcome": "asked user",
+        "ms": 2,
+        "modelMs": 0,
+        "reason": "no profile value"
+      },
+      {
+        "n": 5,
+        "context": "Full name Email City Ticket type Choose a ticket Register",
+        "action": "type",
+        "label": "Ticket type",
+        "value": "Student",
+        "outcome": "pick \"Student\" from the list; field now \"Student\"",
+        "ms": 761,
+        "modelMs": 0,
+        "reason": "user answer → \"Ticket type\""
+      },
+      {
+        "n": 6,
+        "action": "finish",
+        "outcome": "finish",
+        "ms": 0,
+        "reason": "all form fields are filled"
+      }
+    ],
+    "rep": 2,
+    "recipeHit": true
+  },
+  "recipes": {
+    "recipe:localhost:8779:1audh1o-4": {
+      "host": "localhost:8779",
+      "formFingerprint": "1audh1o-4",
+      "version": 1,
+      "steps": [
+        {
+          "match": {
+            "label": "Full name",
+            "kind": "textbox",
+            "name": ""
+          },
+          "role": "fullName",
+          "strategy": "set"
+        },
+        {
+          "match": {
+            "label": "Email",
+            "kind": "email",
+            "name": ""
+          },
+          "role": "email",
+          "strategy": "set"
+        },
+        {
+          "match": {
+            "label": "City",
+            "kind": "textbox",
+            "name": ""
+          },
+          "role": "city",
+          "strategy": "pick"
+        },
+        {
+          "match": {
+            "label": "Ticket type",
+            "kind": "combobox",
+            "name": ""
+          },
+          "role": "asked",
+          "strategy": "pick"
+        }
+      ],
+      "stats": {
+        "ok": 1,
+        "fail": 0,
+        "edited": 0,
+        "lastSeen": 1796031999177
+      }
+    }
+  }
+}

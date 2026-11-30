@@ -1,0 +1,87 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "site5-datepicker-back",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 5,
+  "navigations": 0,
+  "totalMs": 5429,
+  "helps": [
+    "step 3: Required field \"Visit date\" is not in your profile. What should I enter?"
+  ],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Full name",
+      "value": "Test User",
+      "required": true
+    },
+    {
+      "label": "Email",
+      "value": "test.user@example.com",
+      "required": true
+    },
+    {
+      "label": "Visit date",
+      "value": "2027-03-12",
+      "required": true
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Full name Email Visit date Book",
+      "action": "type",
+      "label": "Full name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 1585,
+      "modelMs": 1069,
+      "reason": "profile.fullName → \"Full name\""
+    },
+    {
+      "n": 2,
+      "context": "Full name Email Visit date Book",
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 3,
+      "context": "Full name Email Visit date Book",
+      "action": "ask_user",
+      "label": "Visit date",
+      "value": "Required field \"Visit date\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 1,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 4,
+      "context": "Full name Email Visit date Book",
+      "action": "type",
+      "label": "Visit date",
+      "value": "12.03.2027",
+      "outcome": "picked 2027-03-12 in the calendar; field now \"2027-03-12\"",
+      "ms": 1778,
+      "modelMs": 0,
+      "reason": "user answer → \"Visit date\""
+    },
+    {
+      "n": 5,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

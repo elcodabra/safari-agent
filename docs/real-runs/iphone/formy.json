@@ -1,0 +1,269 @@
+{
+  "site": "formy",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "fields": [
+    "First name=Test",
+    "Last name=User",
+    "Job title=Software Engineer",
+    "checkbox=no",
+    "checkbox=no",
+    "checkbox=no",
+    "Years of experience:=Select an option",
+    "mm/dd/yyyy="
+  ],
+  "steps": 6,
+  "sec": 75,
+  "session": {
+    "answers": [
+      {
+        "action": "type",
+        "context": "First name Last name Job title Highest level of education High School College Grad School Sex Male Female Prefer not to ",
+        "elementId": "e3",
+        "kind": "textbox",
+        "label": "First name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "n": 1,
+        "nameAttr": "",
+        "reason": "profile.firstName → \"First name\"",
+        "sawCandidates": false,
+        "t0": 1796045542244,
+        "url": "https://formy-project.herokuapp.com/form",
+        "value": "Test"
+      }
+    ],
+    "confirm": {
+      "changed": false,
+      "choice": "",
+      "fields": [
+        {
+          "label": "First name",
+          "required": false,
+          "value": "Test"
+        },
+        {
+          "label": "Last name",
+          "required": false,
+          "value": "User"
+        },
+        {
+          "label": "Job title",
+          "required": false,
+          "value": "Software Engineer"
+        },
+        {
+          "label": "checkbox",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "checkbox",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "checkbox",
+          "required": false,
+          "value": "no"
+        },
+        {
+          "label": "Years of experience:",
+          "required": false,
+          "value": "Select an option"
+        },
+        {
+          "label": "mm/dd/yyyy",
+          "required": false,
+          "value": ""
+        }
+      ],
+      "hash": 481437755,
+      "site": "formy-project.herokuapp.com/form"
+    },
+    "fillMap": {
+      "First name": "firstName",
+      "Job title": "jobTitle",
+      "Last name": "lastName",
+      "mm/dd/yyyy": "none",
+      "Years of experience:": "none"
+    },
+    "fingerprint": "4t9rkn",
+    "formFp": "1t8z18i-5",
+    "goal": "Fill this form with my data. Show me before sending.",
+    "host": "formy-project.herokuapp.com",
+    "id": "mx3b54qt-xg6hky",
+    "message": "",
+    "origin": "https://formy-project.herokuapp.com/form",
+    "plan": {
+      "engine": "device",
+      "itemKind": "form",
+      "kindKeywords": [
+        "form",
+        "запрос"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "data",
+        "show",
+        "before",
+        "send"
+      ]
+    },
+    "recipeUsed": "recipe:formy-project.herokuapp.com:1t8z18i-5",
+    "reviewFields": [
+      {
+        "label": "First name",
+        "required": false,
+        "value": "Test"
+      },
+      {
+        "label": "Last name",
+        "required": false,
+        "value": "User"
+      },
+      {
+        "label": "Job title",
+        "required": false,
+        "value": "Software Engineer"
+      },
+      {
+        "label": "checkbox",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "checkbox",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "checkbox",
+        "required": false,
+        "value": "no"
+      },
+      {
+        "label": "Years of experience:",
+        "required": false,
+        "value": "Select an option"
+      },
+      {
+        "label": "mm/dd/yyyy",
+        "required": false,
+        "value": ""
+      }
+    ],
+    "skipped": [
+      "Years of experience:",
+      "mm/dd/yyyy"
+    ],
+    "startedAt": 1796045540933,
+    "status": "confirm",
+    "steps": [
+      {
+        "action": "type",
+        "context": "First name Last name Job title Highest level of education High School College Grad School Sex Male Female Prefer not to ",
+        "elementId": "e3",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "First name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 523,
+        "n": 1,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"Test\"",
+        "reason": "profile.firstName → \"First name\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045542244,
+        "url": "https://formy-project.herokuapp.com/form",
+        "value": "Test"
+      },
+      {
+        "action": "type",
+        "context": "First name Last name Job title Highest level of education High School College Grad School Sex Male Female Prefer not to ",
+        "elementId": "e4",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Last name",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 516,
+        "n": 2,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"User\"",
+        "reason": "profile.lastName → \"Last name\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045542783,
+        "url": "https://formy-project.herokuapp.com/form",
+        "value": "User"
+      },
+      {
+        "action": "type",
+        "context": "First name Last name Job title Highest level of education High School College Grad School Sex Male Female Prefer not to ",
+        "elementId": "e5",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Job title",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 519,
+        "n": 3,
+        "nameAttr": "",
+        "noChange": false,
+        "outcome": "typed; field now \"Software Engineer\"",
+        "reason": "profile.jobTitle → \"Job title\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045543316,
+        "url": "https://formy-project.herokuapp.com/form",
+        "value": "Software Engineer"
+      },
+      {
+        "action": "read",
+        "label": "Years of experience:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 8,
+        "n": 4,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045543852,
+        "url": "https://formy-project.herokuapp.com/form"
+      },
+      {
+        "action": "read",
+        "label": "mm/dd/yyyy",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 8,
+        "n": 5,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045543868,
+        "url": "https://formy-project.herokuapp.com/form"
+      },
+      {
+        "action": "finish",
+        "ms": 0,
+        "n": 6,
+        "outcome": "finish",
+        "reason": "all form fields are filled",
+        "t0": 1796045543882,
+        "url": "https://formy-project.herokuapp.com/form"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796045543900.059
+  }
+}

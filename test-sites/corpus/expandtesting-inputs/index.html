@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web inputs page for Automation Testing Practice</title>
+<!-- Static copy of the form skeleton from https://practice.expandtesting.com/inputs for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1>Web inputs page for Automation Testing Practice</h1>
+<form><div>
+
+        <div>
+          <div>
+            <label for="input-number">Input: Number</label>
+            <input id="input-number" name="input-number" type="number" value="">
+          </div>
+        </div>
+
+        <div>
+          <div>
+            <label for="input-text">Input: Text</label>
+            <input id="input-text" name="input-text" type="text" value="" autocomplete="off">
+          </div>
+        </div>
+        <div>
+          <div>
+            <label for="input-password">Input: Password</label>
+            <input id="input-password" name="input-password" type="password" value="" autocomplete="off">
+          </div>
+        </div>
+        <div>
+          <div>
+            <label for="input-date">Input: Date</label>
+            <input id="input-date" name="input-date" type="date" value="">
+          </div>
+        </div>
+
+      </div></form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

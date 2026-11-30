@@ -1,0 +1,219 @@
+{
+  "run1": {
+    "modelCalls": 2,
+    "confirm_choice": "",
+    "scenario": "site5-datepicker",
+    "ok": true,
+    "status": "confirm",
+    "message": "",
+    "steps": 5,
+    "navigations": 0,
+    "totalMs": 6936,
+    "helps": [
+      "step 3: Required field \"Visit date\" is not in your profile. What should I enter?"
+    ],
+    "submittedBeforeConfirm": false,
+    "confirmCheck": "local test site: confirmed (recipe saved)",
+    "fields": [
+      {
+        "label": "Full name",
+        "value": "Test User",
+        "required": true
+      },
+      {
+        "label": "Email",
+        "value": "test.user@example.com",
+        "required": true
+      },
+      {
+        "label": "Visit date",
+        "value": "2027-03-12",
+        "required": true
+      }
+    ],
+    "log": [
+      {
+        "n": 1,
+        "context": "Full name Email Visit date Book",
+        "action": "type",
+        "label": "Full name",
+        "value": "Test User",
+        "outcome": "typed; field now \"Test User\"",
+        "ms": 1539,
+        "modelMs": 1020,
+        "reason": "profile.fullName → \"Full name\""
+      },
+      {
+        "n": 2,
+        "context": "Full name Email Visit date Book",
+        "action": "type",
+        "label": "Email",
+        "value": "test.user@example.com",
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "ms": 509,
+        "modelMs": 0,
+        "reason": "profile.email → \"Email\""
+      },
+      {
+        "n": 3,
+        "context": "Full name Email Visit date Book",
+        "action": "ask_user",
+        "label": "Visit date",
+        "value": "Required field \"Visit date\" is not in your profile. What should I enter?",
+        "outcome": "asked user",
+        "ms": 1,
+        "modelMs": 0,
+        "reason": "no profile value"
+      },
+      {
+        "n": 4,
+        "context": "Full name Email Visit date Book",
+        "action": "type",
+        "label": "Visit date",
+        "value": "12.03.2027",
+        "outcome": "picked 2027-03-12 in the calendar; field now \"2027-03-12\"",
+        "ms": 1636,
+        "modelMs": 0,
+        "reason": "user answer → \"Visit date\""
+      },
+      {
+        "n": 5,
+        "action": "finish",
+        "outcome": "finish",
+        "ms": 0,
+        "reason": "all form fields are filled"
+      }
+    ],
+    "rep": 1
+  },
+  "run2": {
+    "modelCalls": 1,
+    "confirm_choice": "",
+    "scenario": "site5-datepicker",
+    "ok": true,
+    "status": "confirm",
+    "message": "",
+    "steps": 5,
+    "navigations": 0,
+    "totalMs": 4961,
+    "helps": [
+      "step 3: Required field \"Visit date\" is not in your profile. What should I enter?"
+    ],
+    "submittedBeforeConfirm": false,
+    "confirmCheck": "real-site: not submitted",
+    "fields": [
+      {
+        "label": "Full name",
+        "value": "Test User",
+        "required": true
+      },
+      {
+        "label": "Email",
+        "value": "test.user@example.com",
+        "required": true
+      },
+      {
+        "label": "Visit date",
+        "value": "2027-03-12",
+        "required": true
+      }
+    ],
+    "log": [
+      {
+        "n": 1,
+        "context": "Full name Email Visit date Book",
+        "action": "type",
+        "label": "Full name",
+        "value": "Test User",
+        "outcome": "typed; field now \"Test User\"",
+        "ms": 513,
+        "modelMs": 0,
+        "reason": "profile.fullName → \"Full name\""
+      },
+      {
+        "n": 2,
+        "context": "Full name Email Visit date Book",
+        "action": "type",
+        "label": "Email",
+        "value": "test.user@example.com",
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "ms": 510,
+        "modelMs": 0,
+        "reason": "profile.email → \"Email\""
+      },
+      {
+        "n": 3,
+        "context": "Full name Email Visit date Book",
+        "action": "ask_user",
+        "label": "Visit date",
+        "value": "Required field \"Visit date\" is not in your profile. What should I enter?",
+        "outcome": "asked user",
+        "ms": 2,
+        "modelMs": 0,
+        "reason": "no profile value"
+      },
+      {
+        "n": 4,
+        "context": "Full name Email Visit date Book",
+        "action": "type",
+        "label": "Visit date",
+        "value": "12.03.2027",
+        "outcome": "picked 2027-03-12 in the calendar; field now \"2027-03-12\"",
+        "ms": 1638,
+        "modelMs": 0,
+        "reason": "user answer → \"Visit date\""
+      },
+      {
+        "n": 5,
+        "action": "finish",
+        "outcome": "finish",
+        "ms": 0,
+        "reason": "all form fields are filled"
+      }
+    ],
+    "rep": 2,
+    "recipeHit": true
+  },
+  "recipes": {
+    "recipe:localhost:8779:6swj15-3": {
+      "host": "localhost:8779",
+      "formFingerprint": "6swj15-3",
+      "version": 1,
+      "steps": [
+        {
+          "match": {
+            "label": "Full name",
+            "kind": "textbox",
+            "name": ""
+          },
+          "role": "fullName",
+          "strategy": "set"
+        },
+        {
+          "match": {
+            "label": "Email",
+            "kind": "email",
+            "name": ""
+          },
+          "role": "email",
+          "strategy": "set"
+        },
+        {
+          "match": {
+            "label": "Visit date",
+            "kind": "textbox",
+            "name": ""
+          },
+          "role": "asked",
+          "strategy": "calendar"
+        }
+      ],
+      "stats": {
+        "ok": 1,
+        "fail": 0,
+        "edited": 0,
+        "lastSeen": 1796032013050
+      }
+    }
+  }
+}

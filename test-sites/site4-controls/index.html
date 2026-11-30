@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meetup signup</title>
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:10px}fieldset{margin-top:10px}</style></head>
+<body><h1>Berlin JS Meetup: sign up</h1>
+<form id="f" onsubmit="event.preventDefault();ok.textContent='Thanks!';console.log('SUBMITTED')">
+ <label>Full name <input id="n" required></label>
+ <label>Email <input id="e" type="email" required></label>
+ <label>Country
+  <select id="c" required><option value="">Select country</option><option>France</option><option>Germany</option><option>Poland</option><option>Spain</option></select></label>
+ <label>T-shirt size
+  <select id="s" required><option value="">-- choose --</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>
+ <label>Arrival date <input id="d" type="date" required></label>
+ <fieldset><legend>How did you hear about us?</legend>
+  <label><input type="radio" name="h" value="friend" required> Friend</label>
+  <label><input type="radio" name="h" value="web"> Website</label></fieldset>
+ <button type="submit">Register</button></form><p id="ok"></p>
+</body></html>

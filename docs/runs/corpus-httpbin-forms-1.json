@@ -1,0 +1,124 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "corpus-httpbin-forms",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 6,
+  "navigations": 0,
+  "totalMs": 4454,
+  "helps": [],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Customer name:",
+      "value": "Test User",
+      "required": false
+    },
+    {
+      "label": "Telephone:",
+      "value": "+1 555 0100",
+      "required": false
+    },
+    {
+      "label": "E-mail address:",
+      "value": "test.user@example.com",
+      "required": false
+    },
+    {
+      "label": "Bacon",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "Extra Cheese",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "Onion",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "Mushroom",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "Preferred delivery time:",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Delivery instructions:",
+      "value": "Example Labs",
+      "required": false
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom",
+      "action": "type",
+      "label": "Customer name:",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 1908,
+      "modelMs": 1396,
+      "reason": "profile.fullName → \"Customer name:\""
+    },
+    {
+      "n": 2,
+      "context": "Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom",
+      "action": "type",
+      "label": "Telephone:",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.phone → \"Telephone:\""
+    },
+    {
+      "n": 3,
+      "context": "Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom",
+      "action": "type",
+      "label": "E-mail address:",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 507,
+      "modelMs": 0,
+      "reason": "profile.email → \"E-mail address:\""
+    },
+    {
+      "n": 4,
+      "action": "read",
+      "label": "Preferred delivery time:",
+      "outcome": "skipped optional field",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 5,
+      "context": "Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom",
+      "action": "type",
+      "label": "Delivery instructions:",
+      "value": "Example Labs",
+      "outcome": "typed; field now \"Example Labs\"",
+      "ms": 506,
+      "modelMs": 0,
+      "reason": "profile.company → \"Delivery instructions:\""
+    },
+    {
+      "n": 6,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

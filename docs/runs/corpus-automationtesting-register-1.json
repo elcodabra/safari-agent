@@ -1,0 +1,321 @@
+{
+  "modelCalls": 3,
+  "confirm_choice": "",
+  "scenario": "corpus-automationtesting-register",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 20,
+  "navigations": 0,
+  "totalMs": 12938,
+  "helps": [
+    "step 5: Required: \"Gender*\". Which option? Male, FeMale",
+    "step 10: Required field \"Year\": which option? 1916, 1917, 1918, 1919, 1920, 1921, 1922, 1923",
+    "step 12: Required field \"Month\": which option? January, February, March, April, May, June, July, August",
+    "step 14: Required field \"Day\": which option? 1, 2, 3, 4, 5, 6, 7, 8",
+    "step 16: Required field \"Password\" is not in your profile. What should I enter?",
+    "step 18: Required field \"Confirm Password\" is not in your profile. What should I enter?"
+  ],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "First Name",
+      "value": "Test",
+      "required": true
+    },
+    {
+      "label": "Last Name",
+      "value": "User",
+      "required": true
+    },
+    {
+      "label": "Address",
+      "value": " ",
+      "required": false
+    },
+    {
+      "label": "Email address*",
+      "value": "test.user@example.com",
+      "required": true
+    },
+    {
+      "label": "Phone*",
+      "value": "+1 555 0100",
+      "required": true
+    },
+    {
+      "label": "radiooptions",
+      "value": "Male",
+      "required": true
+    },
+    {
+      "label": "Hobbies",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "checkbox",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "checkbox",
+      "value": "no",
+      "required": false
+    },
+    {
+      "label": "Skills",
+      "value": "Select Skills",
+      "required": false
+    },
+    {
+      "label": "Country*",
+      "value": "Select Country",
+      "required": true
+    },
+    {
+      "label": "Select Country :",
+      "value": "",
+      "required": false
+    },
+    {
+      "label": "Year",
+      "value": "1916",
+      "required": true
+    },
+    {
+      "label": "Month",
+      "value": "January",
+      "required": true
+    },
+    {
+      "label": "Day",
+      "value": "1",
+      "required": true
+    },
+    {
+      "label": "Password",
+      "value": "TestPass123!",
+      "required": true
+    },
+    {
+      "label": "Confirm Password",
+      "value": "TestPass123!",
+      "required": true
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Full Name* Address Email address* Phone* Gender* Male FeMale Hobbies Cricket Movies Hockey Languages Skills Select Skill",
+      "action": "type",
+      "label": "First Name",
+      "value": "Test",
+      "outcome": "typed; field now \"Test\"",
+      "ms": 2523,
+      "modelMs": 2006,
+      "reason": "profile.firstName → \"First Name\""
+    },
+    {
+      "n": 2,
+      "context": "Full Name* Address Email address* Phone* Gender* Male FeMale Hobbies Cricket Movies Hockey Languages Skills Select Skill",
+      "action": "type",
+      "label": "Last Name",
+      "value": "User",
+      "outcome": "typed; field now \"User\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.lastName → \"Last Name\""
+    },
+    {
+      "n": 3,
+      "context": "Full Name* Address Email address* Phone* Gender* Male FeMale Hobbies Cricket Movies Hockey Languages Skills Select Skill",
+      "action": "type",
+      "label": "Email address*",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email address*\""
+    },
+    {
+      "n": 4,
+      "context": "Full Name* Address Email address* Phone* Gender* Male FeMale Hobbies Cricket Movies Hockey Languages Skills Select Skill",
+      "action": "type",
+      "label": "Phone*",
+      "value": "+1 555 0100",
+      "outcome": "typed; field now \"+1 555 0100\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "profile.phone → \"Phone*\""
+    },
+    {
+      "n": 5,
+      "context": "Gender* Male FeMale",
+      "action": "ask_user",
+      "label": "Male",
+      "value": "Required: \"Gender*\". Which option? Male, FeMale",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 6,
+      "context": "Gender* Male FeMale",
+      "action": "click",
+      "label": "Male",
+      "value": "Male",
+      "outcome": "clicked",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "user answer → \"Gender*\""
+    },
+    {
+      "n": 7,
+      "action": "read",
+      "label": "Skills",
+      "outcome": "skipped optional field",
+      "ms": 4,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 8,
+      "action": "read",
+      "label": "Country*",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 9,
+      "action": "read",
+      "label": "Select Country :",
+      "outcome": "skipped optional field",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "optional field, no profile value"
+    },
+    {
+      "n": 10,
+      "context": "year 1916 1917 1918 1919 1920 1921 1922 1923 1924 1925 1926 1927 1928 1929 1930 1931 1932 1933 1934 1935 1936 1937 1938 ",
+      "action": "ask_user",
+      "label": "Year",
+      "value": "Required field \"Year\": which option? 1916, 1917, 1918, 1919, 1920, 1921, 1922, 1923",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 11,
+      "context": "year 1916 1917 1918 1919 1920 1921 1922 1923 1924 1925 1926 1927 1928 1929 1930 1931 1932 1933 1934 1935 1936 1937 1938 ",
+      "action": "select",
+      "label": "Year",
+      "value": "1916",
+      "outcome": "selected \"1916\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "user answer → \"Year\""
+    },
+    {
+      "n": 12,
+      "context": "Month January February March April May June July August September October November December",
+      "action": "ask_user",
+      "label": "Month",
+      "value": "Required field \"Month\": which option? January, February, March, April, May, June, July, August",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 13,
+      "context": "Month January February March April May June July August September October November December",
+      "action": "select",
+      "label": "Month",
+      "value": "January",
+      "outcome": "selected \"January\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "user answer → \"Month\""
+    },
+    {
+      "n": 14,
+      "context": "Day 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31",
+      "action": "ask_user",
+      "label": "Day",
+      "value": "Required field \"Day\": which option? 1, 2, 3, 4, 5, 6, 7, 8",
+      "outcome": "asked user",
+      "ms": 1177,
+      "modelMs": 1170,
+      "reason": "no profile value"
+    },
+    {
+      "n": 15,
+      "context": "Day 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31",
+      "action": "select",
+      "label": "Day",
+      "value": "1",
+      "outcome": "selected \"1\"",
+      "ms": 508,
+      "modelMs": 0,
+      "reason": "user answer → \"Day\""
+    },
+    {
+      "n": 16,
+      "context": "Full Name* Address Email address* Phone* Gender* Male FeMale Hobbies Cricket Movies Hockey Languages Skills Select Skill",
+      "action": "ask_user",
+      "label": "Password",
+      "value": "Required field \"Password\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 1,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 17,
+      "context": "Full Name* Address Email address* Phone* Gender* Male FeMale Hobbies Cricket Movies Hockey Languages Skills Select Skill",
+      "action": "type",
+      "label": "Password",
+      "value": "••••",
+      "outcome": "typed; field now \"TestPass123!\"",
+      "ms": 510,
+      "modelMs": 0,
+      "reason": "user answer → \"Password\""
+    },
+    {
+      "n": 18,
+      "context": "Full Name* Address Email address* Phone* Gender* Male FeMale Hobbies Cricket Movies Hockey Languages Skills Select Skill",
+      "action": "ask_user",
+      "label": "Confirm Password",
+      "value": "Required field \"Confirm Password\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 19,
+      "context": "Full Name* Address Email address* Phone* Gender* Male FeMale Hobbies Cricket Movies Hockey Languages Skills Select Skill",
+      "action": "type",
+      "label": "Confirm Password",
+      "value": "••••",
+      "outcome": "typed; field now \"TestPass123!\"",
+      "ms": 510,
+      "modelMs": 0,
+      "reason": "user answer → \"Confirm Password\""
+    },
+    {
+      "n": 20,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

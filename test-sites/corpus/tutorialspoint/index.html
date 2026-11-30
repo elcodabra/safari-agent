@@ -1,0 +1,118 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selenium Practice - Student Registration Form</title>
+<!-- Static copy of the form skeleton from https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1>Selenium - Automation Practice Form</h1>
+<form name="TextForm" id="practiceForm" method="get" novalidate="novalidate">
+						<h1>Student Registration Form</h1>
+						<div>
+							<label for="name">Name:</label>
+							<div>
+								<input name="name" id="name" type="text" placeholder="First Name">
+							</div>
+						</div>
+						<div>
+							<label for="email">Email:</label>
+							<div>
+								<input id="email" name="email" type="email" placeholder="name@example.com">
+							</div>
+						</div>
+						<div>
+							<label for="gender">Gender:</label>
+							<div>
+								<div>
+									<div>
+										<input name="gender" id="gender" type="radio">
+										<label>Male</label>
+									</div>
+									<div>
+										<input type="radio">
+										<label>Female</label>
+									</div>
+									<div>
+										<input type="radio">
+										<label>Other</label>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div>
+							<label for="mobile">Mobile(10 Digits):</label>
+							<div>
+								<input name="mobile" id="mobile" type="text" placeholder="Enter Mobile Number">
+							</div>
+						</div>
+						<div>
+							<label for="dob">Date of Birth:</label>
+							<div>
+								<input name="dob" id="dob" type="date">
+							</div>
+						</div>
+						<div>
+							<label for="subjects">Subjects:</label>
+							<div>
+								<input id="subjects" name="subjects" type="text" placeholder="Enter Subject">
+							</div>
+						</div>
+						<div>
+							<label for="hobbies">Hobbies:</label>
+							<div>
+								<div>
+									<div>
+										<input id="hobbies" name="dob" type="checkbox">
+										<label>Sports</label>
+									</div>
+									<div>
+										<input type="checkbox">
+										<label>Reading</label>
+									</div>
+									<div>
+										<input type="checkbox">
+										<label>Music</label>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div>
+							<label for="picture">Picture:</label>
+							<div>
+								<div>
+									<input id="picture" name="picture" type="file">
+								</div>
+							</div>
+						</div>						
+						<div>
+							<label for="address">Current Address:</label>
+							<div>
+								<textarea id="picture" name="picture" placeholder="Currend Address"></textarea>
+							</div>
+						</div>
+						<div>
+							<label for="picture">State and City</label>
+							<div>
+								<div>
+									<select name="state" id="state">
+										<option selected="">Choose State</option>
+										<option value="NCR">NCR</option>
+										<option value="Uttar Pradesh">Uttar Pradesh</option>
+										<option value="Haryana">Haryana</option>
+										<option value="Rajasthan">Rajasthan</option>
+									</select>
+								</div>
+								<div>
+									<select id="city" name="city">
+										<option selected="">Choose City</option>
+										<option value="Agra">Agra</option>
+										<option value="Lucknow">Lucknow</option>
+										<option value="Meerut">Meerut</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div>
+							<input type="submit" value="Login">
+						</div>
+					</form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

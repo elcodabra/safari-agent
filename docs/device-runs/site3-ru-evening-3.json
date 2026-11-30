@@ -1,0 +1,13 @@
+{
+  "scenario": "site3-ru-evening",
+  "rep": 3,
+  "ok": false,
+  "status": "failed",
+  "message": "Model error: no reply from the model (timed out twice)",
+  "choice": "",
+  "steps": 0,
+  "totalMs": 20891,
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "plan": null,
+  "log": []
+}

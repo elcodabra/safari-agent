@@ -1,0 +1,13 @@
+{
+  "scenario": "site4-controls",
+  "rep": 1,
+  "ok": false,
+  "status": "timeout",
+  "message": "",
+  "choice": "",
+  "steps": 0,
+  "totalMs": 720005,
+  "ua": "",
+  "plan": null,
+  "log": []
+}

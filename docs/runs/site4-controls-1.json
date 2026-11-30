@@ -1,0 +1,159 @@
+{
+  "modelCalls": 2,
+  "confirm_choice": "",
+  "scenario": "site4-controls",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "steps": 10,
+  "navigations": 0,
+  "totalMs": 7334,
+  "helps": [
+    "step 4: Required field \"T-shirt size\": which option? S, M, L, XL",
+    "step 6: Required field \"Arrival date\" is not in your profile. What should I enter?",
+    "step 8: Required: \"How did you hear about us?\". Which option? Friend, Website"
+  ],
+  "submittedBeforeConfirm": false,
+  "confirmCheck": "real-site: not submitted",
+  "fields": [
+    {
+      "label": "Full name",
+      "value": "Test User",
+      "required": true
+    },
+    {
+      "label": "Email",
+      "value": "test.user@example.com",
+      "required": true
+    },
+    {
+      "label": "Country",
+      "value": "Germany",
+      "required": true
+    },
+    {
+      "label": "T-shirt size",
+      "value": "M",
+      "required": true
+    },
+    {
+      "label": "Arrival date",
+      "value": "2027-03-12",
+      "required": true
+    },
+    {
+      "label": "How did you hear about us?",
+      "value": "Friend",
+      "required": true
+    }
+  ],
+  "log": [
+    {
+      "n": 1,
+      "context": "Full name Email Country Select country France Germany Poland Spain T-shirt size -- choose -- S M L XL Arrival date How d",
+      "action": "type",
+      "label": "Full name",
+      "value": "Test User",
+      "outcome": "typed; field now \"Test User\"",
+      "ms": 2218,
+      "modelMs": 1701,
+      "reason": "profile.fullName → \"Full name\""
+    },
+    {
+      "n": 2,
+      "context": "Full name Email Country Select country France Germany Poland Spain T-shirt size -- choose -- S M L XL Arrival date How d",
+      "action": "type",
+      "label": "Email",
+      "value": "test.user@example.com",
+      "outcome": "typed; field now \"test.user@example.com\"",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "profile.email → \"Email\""
+    },
+    {
+      "n": 3,
+      "context": "Country Select country France Germany Poland Spain",
+      "action": "select",
+      "label": "Country",
+      "value": "Germany",
+      "outcome": "selected \"Germany\"",
+      "ms": 506,
+      "modelMs": 0,
+      "reason": "profile.country → \"Country\""
+    },
+    {
+      "n": 4,
+      "context": "T-shirt size -- choose -- S M L XL",
+      "action": "ask_user",
+      "label": "T-shirt size",
+      "value": "Required field \"T-shirt size\": which option? S, M, L, XL",
+      "outcome": "asked user",
+      "ms": 2,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 5,
+      "context": "T-shirt size -- choose -- S M L XL",
+      "action": "select",
+      "label": "T-shirt size",
+      "value": "M",
+      "outcome": "selected \"M\"",
+      "ms": 507,
+      "modelMs": 0,
+      "reason": "user answer → \"T-shirt size\""
+    },
+    {
+      "n": 6,
+      "context": "Full name Email Country Select country France Germany Poland Spain T-shirt size -- choose -- S M L XL Arrival date How d",
+      "action": "ask_user",
+      "label": "Arrival date",
+      "value": "Required field \"Arrival date\" is not in your profile. What should I enter?",
+      "outcome": "asked user",
+      "ms": 3,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 7,
+      "context": "Full name Email Country Select country France Germany Poland Spain T-shirt size -- choose -- S M L XL Arrival date How d",
+      "action": "type",
+      "label": "Arrival date",
+      "value": "2027-03-12",
+      "outcome": "typed; field now \"2027-03-12\"",
+      "ms": 507,
+      "modelMs": 0,
+      "reason": "user answer → \"Arrival date\""
+    },
+    {
+      "n": 8,
+      "context": "How did you hear about us? Friend Website",
+      "action": "ask_user",
+      "label": "Friend",
+      "value": "Required: \"How did you hear about us?\". Which option? Friend, Website",
+      "outcome": "asked user",
+      "ms": 1,
+      "modelMs": 0,
+      "reason": "no profile value"
+    },
+    {
+      "n": 9,
+      "context": "How did you hear about us? Friend Website",
+      "action": "click",
+      "label": "Friend",
+      "value": "Friend",
+      "outcome": "clicked",
+      "ms": 509,
+      "modelMs": 0,
+      "reason": "user answer → \"How did you hear about us?\""
+    },
+    {
+      "n": 10,
+      "action": "finish",
+      "outcome": "finish",
+      "ms": 0,
+      "reason": "all form fields are filled"
+    }
+  ],
+  "rep": 1
+}

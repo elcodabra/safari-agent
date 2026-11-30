@@ -1,0 +1,188 @@
+{
+  "site": "mdnform",
+  "ok": true,
+  "status": "confirm",
+  "message": "",
+  "fields": [
+    "Name:=Test User",
+    "E-mail:=test.user@example.com",
+    "Message:="
+  ],
+  "steps": 4,
+  "sec": 77,
+  "session": {
+    "answers": [
+      {
+        "action": "type",
+        "context": "Name: E-mail: Message: Send your message",
+        "elementId": "e1",
+        "kind": "textbox",
+        "label": "Name:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "n": 1,
+        "nameAttr": "user_name",
+        "reason": "profile.fullName → \"Name:\"",
+        "sawCandidates": false,
+        "t0": 1796045465434,
+        "url": "https://mdn.github.io/learning-area/html/forms/your-first-HTML-form/first-form-styled.html",
+        "value": "Test User"
+      }
+    ],
+    "confirm": {
+      "changed": false,
+      "choice": "",
+      "fields": [
+        {
+          "label": "Name:",
+          "required": false,
+          "value": "Test User"
+        },
+        {
+          "label": "E-mail:",
+          "required": false,
+          "value": "test.user@example.com"
+        },
+        {
+          "label": "Message:",
+          "required": false,
+          "value": ""
+        }
+      ],
+      "hash": 1623907395,
+      "site": "mdn.github.io/learning-area/html/forms/your-first-HTML-form/first-form-styled.html"
+    },
+    "fillMap": {
+      "E-mail:": "email",
+      "Message:": "none",
+      "Name:": "fullName"
+    },
+    "fingerprint": "1ivq2o7",
+    "formFp": "tko3a2-3",
+    "goal": "Fill this form with my data, message: hello. Show me before sending.",
+    "host": "mdn.github.io",
+    "id": "mx3b3haq-wjq5wa",
+    "message": "",
+    "origin": "https://mdn.github.io/learning-area/html/forms/your-first-HTML-form/first-form-styled.html",
+    "plan": {
+      "engine": "device",
+      "itemKind": "form",
+      "kindKeywords": [
+        "form",
+        "запрос"
+      ],
+      "time": "",
+      "timeCondition": "none",
+      "topicKeywords": [
+        "data",
+        "message",
+        "сообщение",
+        "данные"
+      ]
+    },
+    "recipeLookup": {
+      "found": true,
+      "lib": true,
+      "loaded": true,
+      "ok": true,
+      "sk": "shared:mdn.github.io:tko3a2-3"
+    },
+    "recipeSync": {
+      "off": true,
+      "sharing": false
+    },
+    "recipeUsed": "shared:mdn.github.io:tko3a2-3",
+    "reviewFields": [
+      {
+        "label": "Name:",
+        "required": false,
+        "value": "Test User"
+      },
+      {
+        "label": "E-mail:",
+        "required": false,
+        "value": "test.user@example.com"
+      },
+      {
+        "label": "Message:",
+        "required": false,
+        "value": ""
+      }
+    ],
+    "skipped": [
+      "Message:"
+    ],
+    "startedAt": 1796045463890,
+    "status": "confirm",
+    "steps": [
+      {
+        "action": "type",
+        "context": "Name: E-mail: Message: Send your message",
+        "elementId": "e1",
+        "fillOk": true,
+        "kind": "textbox",
+        "label": "Name:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 525,
+        "n": 1,
+        "nameAttr": "user_name",
+        "noChange": false,
+        "outcome": "typed; field now \"Test User\"",
+        "reason": "profile.fullName → \"Name:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045465434,
+        "url": "https://mdn.github.io/learning-area/html/forms/your-first-HTML-form/first-form-styled.html",
+        "value": "Test User"
+      },
+      {
+        "action": "type",
+        "context": "Name: E-mail: Message: Send your message",
+        "elementId": "e2",
+        "fillOk": true,
+        "kind": "email",
+        "label": "E-mail:",
+        "match": "",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 523,
+        "n": 2,
+        "nameAttr": "user_mail",
+        "noChange": false,
+        "outcome": "typed; field now \"test.user@example.com\"",
+        "reason": "profile.email → \"E-mail:\"",
+        "sawCandidates": false,
+        "strategy": "set",
+        "t0": 1796045465971,
+        "url": "https://mdn.github.io/learning-area/html/forms/your-first-HTML-form/first-form-styled.html",
+        "value": "test.user@example.com"
+      },
+      {
+        "action": "read",
+        "label": "Message:",
+        "mode": "fill",
+        "modelMs": 0,
+        "ms": 6,
+        "n": 3,
+        "outcome": "skipped optional field",
+        "reason": "optional field, no profile value",
+        "t0": 1796045466513,
+        "url": "https://mdn.github.io/learning-area/html/forms/your-first-HTML-form/first-form-styled.html"
+      },
+      {
+        "action": "finish",
+        "ms": 0,
+        "n": 4,
+        "outcome": "finish",
+        "reason": "all form fields are filled",
+        "t0": 1796045466525,
+        "url": "https://mdn.github.io/learning-area/html/forms/your-first-HTML-form/first-form-styled.html"
+      }
+    ],
+    "test": false,
+    "updatedAt": 1796045466538.908
+  }
+}

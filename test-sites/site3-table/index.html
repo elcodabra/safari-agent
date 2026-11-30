@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Конференция «Код и данные»</title>
+<style>body{font-family:system-ui;margin:16px}td,th{border-bottom:1px solid #ddd;padding:6px}[role=tab][aria-selected=true]{font-weight:bold}.hide{display:none}</style></head>
+<body><h1>Код и данные 2026</h1>
+<div role="tablist"><span role="tab" tabindex="0" aria-selected="true" data-t="talks">Доклады</span> | <span role="tab" tabindex="0" aria-selected="false" data-t="ws">Мастер-классы</span></div>
+<div id="talks"><p>Доклады: 10:00 Открытие, 11:00 Данные в банках, 15:30 ИИ в медицине (доклад).</p></div>
+<div id="ws" class="hide"><table><tr><th>Время</th><th>Мастер-класс</th><th></th></tr>
+<tr><td>12:00</td><td>Нейросети на смартфоне (AI)</td><td><button data-w="Нейросети на смартфоне (AI) 12:00">Записаться</button></td></tr>
+<tr><td>15:45</td><td>Локальные LLM и агенты (AI)</td><td><button data-w="Локальные LLM и агенты (AI) 15:45">Записаться</button></td></tr>
+<tr><td>16:30</td><td>Figma для разработчиков</td><td><button data-w="Figma для разработчиков 16:30">Записаться</button></td></tr></table></div>
+<section id="reg" class="hide"><h2>Запись: <span id="wn"></span></h2>
+<form onsubmit="event.preventDefault();done.textContent='Заявка отправлена';console.log('SUBMITTED')">
+<label>ФИО* <input name="fio" required></label><br><label>Эл. почта* <input name="mail" type="email" required></label><br>
+<label>Телефон <input name="tel" type="tel"></label><br>
+<label>Опыт программирования, лет* <input name="years" type="number" required></label><br>
+<label>Размер футболки <select name="ts"><option>S</option><option>M</option><option>L</option></select></label><br>
+<button type="submit">Отправить заявку</button></form><p id="done"></p></section>
+<script>
+document.querySelectorAll('[role=tab]').forEach(t=>t.onclick=()=>{document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));talks.classList.toggle('hide',t.dataset.t!=='talks');ws.classList.toggle('hide',t.dataset.t!=='ws')});
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{wn.textContent=b.dataset.w;reg.classList.remove('hide');reg.scrollIntoView()});
+</script></body></html>

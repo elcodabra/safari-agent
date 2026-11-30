@@ -1,0 +1,1030 @@
+[
+  {
+    "v": 1,
+    "host": "demo.automationtesting.in",
+    "path": "/Register.html",
+    "formFingerprint": "10qkno8-15",
+    "steps": [
+      {
+        "match": {
+          "label": "first name",
+          "kind": "textbox"
+        },
+        "role": "firstName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "last name",
+          "kind": "textbox"
+        },
+        "role": "lastName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "address",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "email address",
+          "kind": "email"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "phone",
+          "kind": "tel"
+        },
+        "role": "phone",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "male",
+          "kind": "radio",
+          "name": "radiooptions"
+        },
+        "role": "asked",
+        "strategy": ""
+      }
+    ],
+    "seededFrom": [
+      "iphone/automationtesting.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "demoqa.com",
+    "path": "/automation-practice-form",
+    "formFingerprint": "pz1ye1-10",
+    "steps": [
+      {
+        "match": {
+          "label": "first name",
+          "kind": "textbox"
+        },
+        "role": "firstName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "last name",
+          "kind": "textbox"
+        },
+        "role": "lastName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "email",
+          "kind": "textbox"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "male",
+          "kind": "radio",
+          "name": "gender"
+        },
+        "role": "asked",
+        "strategy": ""
+      }
+    ],
+    "seededFrom": [
+      "iphone/demoqa.json",
+      "mac/demoqa.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "practice.expandtesting.com",
+    "path": "/contact",
+    "formFingerprint": "r5vrg7-3",
+    "steps": [
+      {
+        "match": {
+          "label": "name",
+          "kind": "textbox"
+        },
+        "role": "fullName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "email",
+          "kind": "textbox"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "you message",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "iphone/expandcontact.json",
+      "mac/expandcontact.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "practice.expandtesting.com",
+    "path": "/register",
+    "formFingerprint": "1mwdwu-3",
+    "steps": [
+      {
+        "match": {
+          "label": "username",
+          "kind": "textbox",
+          "name": "username"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "password",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "confirm password",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "iphone/expandtesting.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "formy-project.herokuapp.com",
+    "path": "/form",
+    "formFingerprint": "1t8z18i-5",
+    "steps": [
+      {
+        "match": {
+          "label": "first name",
+          "kind": "textbox"
+        },
+        "role": "firstName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "last name",
+          "kind": "textbox"
+        },
+        "role": "lastName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "job title",
+          "kind": "textbox"
+        },
+        "role": "jobTitle",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "years of experience",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "mmddyyyy",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "iphone/formy.json",
+      "mac/formy.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "habr.com",
+    "path": "/ru/feedback",
+    "formFingerprint": "1x3mgc9-3",
+    "steps": [
+      {
+        "match": {
+          "label": "ваш адрес электронной почты",
+          "kind": "textbox",
+          "name": "email"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "текст вашего сообщения",
+          "kind": "textarea",
+          "name": "message"
+        },
+        "role": "asked",
+        "strategy": ""
+      }
+    ],
+    "seededFrom": [
+      "iphone/habr.json",
+      "mac/habr.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "httpbin.org",
+    "path": "/forms/post",
+    "formFingerprint": "3ea11w-5",
+    "steps": [
+      {
+        "match": {
+          "label": "customer name",
+          "kind": "textbox",
+          "name": "custname"
+        },
+        "role": "fullName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "telephone",
+          "kind": "tel",
+          "name": "custtel"
+        },
+        "role": "phone",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "email address",
+          "kind": "email",
+          "name": "custemail"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "preferred delivery time",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "delivery instructions",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "iphone/httpbin.json",
+      "mac/httpbin.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "mdn.github.io",
+    "path": "/learning-area/html/forms/your-first-HTML-form/first-form-styled.html",
+    "formFingerprint": "tko3a2-3",
+    "steps": [
+      {
+        "match": {
+          "label": "name",
+          "kind": "textbox",
+          "name": "user_name"
+        },
+        "role": "fullName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "email",
+          "kind": "email",
+          "name": "user_mail"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "message",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "iphone/mdnform.json",
+      "mac/mdnform.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "parabank.parasoft.com",
+    "path": "/parabank/register.htm",
+    "formFingerprint": "161fazl-13",
+    "steps": [
+      {
+        "match": {
+          "label": "username",
+          "kind": "textbox",
+          "name": "username"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "password",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "first name",
+          "kind": "textbox",
+          "name": "customer.firstName"
+        },
+        "role": "firstName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "last name",
+          "kind": "textbox",
+          "name": "customer.lastName"
+        },
+        "role": "lastName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "address",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "city",
+          "kind": "textbox",
+          "name": "customer.address.city"
+        },
+        "role": "city",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "state",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "zip code",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "phone",
+          "kind": "textbox",
+          "name": "customer.phoneNumber"
+        },
+        "role": "phone",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "ssn",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "username",
+          "kind": "textbox",
+          "name": "customer.username"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "password",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "confirm",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "iphone/parabank.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "www.qapractice.com",
+    "path": "/practice-forms",
+    "formFingerprint": "9gwp6u-8",
+    "steps": [
+      {
+        "match": {
+          "label": "country of residence",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "title",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "first name",
+          "kind": "textbox"
+        },
+        "role": "firstName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "last name",
+          "kind": "textbox"
+        },
+        "role": "lastName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "yyyymmdd",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "ddmmyyyy",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "email address",
+          "kind": "email"
+        },
+        "role": "email",
+        "strategy": "set"
+      }
+    ],
+    "seededFrom": [
+      "iphone/qapractice.json",
+      "mac/qapractice.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "qavbox.github.io",
+    "path": "/demo/signup",
+    "formFingerprint": "11b2wf8-7",
+    "steps": [
+      {
+        "match": {
+          "label": "full name",
+          "kind": "textbox",
+          "name": "uname"
+        },
+        "role": "fullName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "email",
+          "kind": "textbox"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "telephone",
+          "kind": "textbox"
+        },
+        "role": "phone",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "fax no",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "upload your profile",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "gender",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "automation tools",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "iphone/qavbox.json",
+      "mac/qavbox.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "www.selenium.dev",
+    "path": "/selenium/web/web-form.html",
+    "formFingerprint": "1x6u0d5-11",
+    "steps": [
+      {
+        "match": {
+          "label": "text input",
+          "kind": "textbox",
+          "name": "my-text"
+        },
+        "role": "phone",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "password",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "textarea",
+          "kind": "textarea",
+          "name": "my-textarea"
+        },
+        "role": "fullName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "disabled input",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "dropdown select",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "dropdown datalist",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "file input",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "date picker",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "iphone/seleniumweb.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "webdriveruniversity.com",
+    "path": "/Contact-Us/contactus.html",
+    "formFingerprint": "l5gkov-5",
+    "steps": [
+      {
+        "match": {
+          "label": "first name",
+          "kind": "textbox",
+          "name": "first_name"
+        },
+        "role": "firstName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "last name",
+          "kind": "textbox",
+          "name": "last_name"
+        },
+        "role": "lastName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "email address",
+          "kind": "textbox",
+          "name": "email"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "comments",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "iphone/webdriveruni.json",
+      "mac/webdriveruni.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "demo.automationtesting.in",
+    "path": "/Register.html",
+    "formFingerprint": "10qkno8-15",
+    "steps": [
+      {
+        "match": {
+          "label": "first name",
+          "kind": "textbox"
+        },
+        "role": "firstName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "last name",
+          "kind": "textbox"
+        },
+        "role": "lastName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "address",
+          "kind": "textarea"
+        },
+        "role": "city",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "email address",
+          "kind": "email"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "phone",
+          "kind": "tel"
+        },
+        "role": "phone",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "male",
+          "kind": "radio",
+          "name": "radiooptions"
+        },
+        "role": "asked",
+        "strategy": ""
+      }
+    ],
+    "seededFrom": [
+      "mac/automationtesting.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "practice.expandtesting.com",
+    "path": "/register",
+    "formFingerprint": "1mwdwu-3",
+    "steps": [
+      {
+        "match": {
+          "label": "username",
+          "kind": "textbox",
+          "name": "username"
+        },
+        "role": "fullName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "password",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "confirm password",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "mac/expandtesting.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "parabank.parasoft.com",
+    "path": "/parabank/register.htm",
+    "formFingerprint": "161fazl-13",
+    "steps": [
+      {
+        "match": {
+          "label": "username",
+          "kind": "textbox",
+          "name": "username"
+        },
+        "role": "email",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "password",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "first name",
+          "kind": "textbox",
+          "name": "customer.firstName"
+        },
+        "role": "firstName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "last name",
+          "kind": "textbox",
+          "name": "customer.lastName"
+        },
+        "role": "lastName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "address",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "city",
+          "kind": "textbox",
+          "name": "customer.address.city"
+        },
+        "role": "city",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "state",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "zip code",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "phone",
+          "kind": "textbox",
+          "name": "customer.phoneNumber"
+        },
+        "role": "phone",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "ssn",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "username",
+          "kind": "textbox",
+          "name": "customer.username"
+        },
+        "role": "fullName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "password",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "confirm",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "mac/parabank.json"
+    ]
+  },
+  {
+    "v": 1,
+    "host": "www.selenium.dev",
+    "path": "/selenium/web/web-form.html",
+    "formFingerprint": "1x6u0d5-11",
+    "steps": [
+      {
+        "match": {
+          "label": "text input",
+          "kind": "textbox",
+          "name": "my-text"
+        },
+        "role": "fullName",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "password",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "textarea",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "disabled input",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "dropdown select",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "dropdown datalist",
+          "kind": "textbox",
+          "name": "my-datalist"
+        },
+        "role": "city",
+        "strategy": "set"
+      },
+      {
+        "match": {
+          "label": "file input",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      },
+      {
+        "match": {
+          "label": "date picker",
+          "kind": ""
+        },
+        "role": "none",
+        "strategy": "read"
+      }
+    ],
+    "seededFrom": [
+      "mac/seleniumweb.json"
+    ]
+  }
+]

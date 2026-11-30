@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automation Exercise - Contact Us</title>
+<!-- Static copy of the form skeleton from https://automationexercise.com/contact_us for the local test corpus. Scripts removed; never submits anywhere. -->
+<style>body{font-family:system-ui;margin:16px}label{display:block;margin-top:8px}input,select,textarea{display:block;margin:4px 0}</style>
+</head><body><h1>CONTACT US</h1>
+<form id="contact-us-form" name="contact-form" method="get">
+				            <input type="hidden" name="csrfmiddlewaretoken" value="N8DXQebzgVbuKQjdTak9mbLKzYfDFbqPiU42iRFBgSQLJNsBbtdmV3KrSQqWdMws">
+							<div>
+				                <input type="text" name="name" data-qa="name" placeholder="Name">
+				            </div>
+				            <div>
+				                <input type="email" data-qa="email" name="email" required="required" placeholder="Email">
+				            </div>
+				            <div>
+				                <input type="text" data-qa="subject" name="subject" placeholder="Subject">
+				            </div>
+				            <div>
+				                <textarea name="message" data-qa="message" id="message" rows="8" placeholder="Your Message Here"></textarea>
+				            </div>
+							<div>
+				                <input type="file" name="upload_file">
+				            </div>
+
+				            <div>
+				                <input type="submit" data-qa="submit-button" name="submit" value="Submit">
+				            </div>
+				        </form>
+<p id="ok"></p>
+<script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();console.log('SUBMITTED')})</script>
+</body></html>

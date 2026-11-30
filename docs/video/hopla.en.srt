@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:05,000
+So much of life is small web chores on the phone:
+
+2
+00:00:05,000 --> 00:00:10,000
+sign up, book, write to support. Often in a language you don't speak.
+
+3
+00:00:10,000 --> 00:00:15,000
+Hopla is a personal agent for these tasks.
+
+4
+00:00:15,000 --> 00:00:20,000
+You just say what you need.
+
+5
+00:00:20,000 --> 00:00:30,000
+"Order a pizza for me. Show me before sending."
+
+6
+00:00:30,000 --> 00:00:38,000
+Apple's on-device model reads the page and does it step by step:
+
+7
+00:00:38,000 --> 00:00:47,000
+filling in my details from my profile.
+
+8
+00:00:47,000 --> 00:00:55,000
+Nothing has left my iPhone.
+
+9
+00:00:55,000 --> 00:01:02,000
+It never sends on its own. I review every value,
+
+10
+00:01:02,000 --> 00:01:10,000
+and only a long press submits.
+
+11
+00:01:10,000 --> 00:01:20,000
+Not every phone has Apple Intelligence. So Hopla is hybrid.
+
+12
+00:01:20,000 --> 00:01:28,000
+Now each step runs on Gemini through Firebase AI Logic.
+
+13
+00:01:28,000 --> 00:01:36,000
+Same session API, same structured outputs, and here, a Russian page.
+
+14
+00:01:36,000 --> 00:01:45,000
+In Automatic mode, this is the fallback when the device model is missing or fails.
+
+15
+00:01:45,000 --> 00:02:00,000
+One switch in code: Apple's model on device, Gemini in the cloud, protected by App Check.
+
+16
+00:02:00,000 --> 00:02:08,000
+Solved forms become anonymous recipes: field roles, never values.
+
+17
+00:02:08,000 --> 00:02:15,000
+A Cloud Function checks them for personal data, so the next person needs zero model calls.
+
+18
+00:02:15,000 --> 00:02:30,000
+Hopla also knows your day. Ask about your calendar, and it answers on device.
+
+19
+00:02:30,000 --> 00:02:40,000
+The same extension works in Safari on the Mac.
+
+20
+00:02:40,000 --> 00:02:50,000
+Hopla. Private first, cloud when needed, and you always press Submit.

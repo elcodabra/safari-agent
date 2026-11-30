@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hackathon signup</title>
+<style>body{font-family:system-ui;margin:16px}label,.lab{display:block;margin-top:10px}
+.lb{border:1px solid #ccc;margin:0;padding:0;list-style:none;max-height:160px;overflow:auto}.lb li,.opt{padding:6px;cursor:pointer}
+#tt{border:1px solid #888;padding:6px;margin-top:4px;cursor:pointer}#ttl{border:1px solid #ccc}</style></head>
+<body><h1>Hackathon 2027: sign up</h1>
+<form id="f" onsubmit="event.preventDefault();ok.textContent='Thanks!';console.log('SUBMITTED')">
+ <label>Full name <input id="n" required></label>
+ <label>Email <input id="e" type="email" required></label>
+ <!-- Strict async combobox: suggestions appear 300 ms after typing; text that was not picked is cleared on blur. -->
+ <label>City <input id="city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cl" autocomplete="off" required></label>
+ <input type="hidden" name="cityId" id="cityId">
+ <ul id="cl" class="lb" role="listbox" hidden></ul>
+ <!-- Custom div dropdown: not a <select>. -->
+ <span class="lab" id="ttlab">Ticket type</span>
+ <div id="tt" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ttlab" aria-required="true">Choose a ticket</div>
+ <div id="ttl" role="listbox" hidden>
+  <div class="opt" role="option">Regular</div><div class="opt" role="option">Student</div><div class="opt" role="option">Speaker</div></div>
+ <input type="hidden" name="ticket" id="ticket">
+ <button type="submit">Register</button></form><p id="ok"></p>
+<script>
+const CITIES=['Barcelona','Belgrade','Berlin','Bern','Bremen','Paris','Prague','Porto','Vienna','Warsaw'];
+let t, picked='';
+city.addEventListener('input',()=>{picked='';cityId.value='';clearTimeout(t);cl.hidden=true;const q=city.value.toLowerCase();
+ if(!q)return;t=setTimeout(()=>{cl.innerHTML='';CITIES.filter(c=>c.toLowerCase().startsWith(q)).forEach((c,i)=>{const li=document.createElement('li');
+  li.setAttribute('role','option');li.textContent=c;li.onmousedown=e=>e.preventDefault();li.onclick=()=>{city.value=c;picked=c;cityId.value='c'+CITIES.indexOf(c);cl.hidden=true;city.setAttribute('aria-expanded','false')};cl.appendChild(li)});
+  cl.hidden=!cl.children.length;city.setAttribute('aria-expanded',String(!cl.hidden))},300)});
+city.addEventListener('blur',()=>setTimeout(()=>{if(city.value!==picked){city.value='';cityId.value=''}cl.hidden=true},200));
+tt.onclick=()=>{ttl.hidden=!ttl.hidden;tt.setAttribute('aria-expanded',String(!ttl.hidden))};
+ttl.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{tt.textContent=o.textContent;ticket.value=o.textContent.toLowerCase();ttl.hidden=true;tt.setAttribute('aria-expanded','false')});
+</script></body></html>
