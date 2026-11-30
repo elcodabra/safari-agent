@@ -58,11 +58,11 @@ def shot(name, title, sub):
 
 iph = lambda n: os.path.join(ROOT, 'docs', 'real-runs', 'iphone', n)
 scenes = [  # (start, end, image)
-    (0, 10, card('Small web chores, every day', ['Sign up. Book. Write to support.', 'Tiny fields, cookie walls,', 'often a language you don\'t speak.'], kicker='The problem')),
-    (10, 20, gallery('g0.jpg')),
+    (0, 10, gallery('g0.jpg')),
+    (10, 20, card('Small web chores, every day', ['Sign up. Book. Write to support.', 'Tiny fields, cookie walls,', 'often a language you don\'t speak.'], kicker='The problem')),
     (20, 30, gallery('g1.jpg')),
-    (30, 55, gallery('g2.jpg')),
-    (55, 70, phone(iph('httpbin.png'), crop=(0, 1500, 1320, 2868), title='Review before sending', lines=['Every value on one card.', 'Nothing is sent yet.', 'Only a long press submits.'])),
+    (30, 55, gallery('../video/flight-phone.jpg')),
+    (55, 70, gallery('g3.jpg')),
     (70, 80, gallery('g6.jpg')),
     (80, 105, card('Hybrid by design', ['Apple Intelligence on the phone when it can.', 'Gemini via Firebase AI Logic when it can\'t:', 'no Apple Intelligence, a failed step, a new language.'], kicker='Firebase AI Logic', chips=[('On device', (40, 150, 90)), ('Gemini', (50, 110, 230)), ('App Check', (90, 80, 120))])),
     (105, 120, card('One switch in code', [], kicker='Extension/Hybrid.swift', mono=[
