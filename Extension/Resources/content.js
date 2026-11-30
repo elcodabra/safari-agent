@@ -819,8 +819,10 @@
           const to = g.match(new RegExp(`(?:^|\\s)(?:to|во?|a|hasta)\\s+${word}`, 'u'))?.[1];
           const hasRouteField = snap.elements.some(e => /\b(from|to|origin|destination)\b|откуда|куда/i.test(e.label));
           if (from && to && !hasRouteField && !task.steps.some(s => s.reason === 'open folded search form')) {
-            const bar = [...document.querySelectorAll('button,[role=button],a,[tabindex]')].filter(b => S.isVisible(b) && !b.closest('#__safari_agent_panel'))
-              .find(b => { const t = (b.innerText || b.getAttribute('aria-label') || '').toLowerCase(); return t.length < 160 && t.includes(from.toLowerCase()) && t.includes(to.toLowerCase()); });
+            const vis = [...document.querySelectorAll('button,[role=button],a,[tabindex],input')].filter(b => S.isVisible(b) && !b.closest('#__safari_agent_panel'));
+            const txt = b => `${b.innerText || ''} ${b.getAttribute('aria-label') || ''} ${b.placeholder || ''}`.toLowerCase();
+            const bar = vis.find(b => { const t = txt(b); return t.length < 160 && t.includes(from.toLowerCase()) && t.includes(to.toLowerCase()); }) ||
+              vis.find(b => /^\s*(to|where to\??|destination|куда|destino|a d[oó]nde)\s*$/i.test(txt(b).trim()));
             if (bar) {
               bar.click();
               await send({ type: 'addStep', step: { n: task.steps.length + 1, t0: Date.now(), action: 'click', label: S.clean(bar.innerText || '', 40), reason: 'open folded search form', outcome: 'opened the route summary to show the search form', ms: 0, url: location.href, mode: 'browse' } });
