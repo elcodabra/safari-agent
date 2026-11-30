@@ -832,13 +832,39 @@
           // Route field visible but empty (aviasales mobile: "To" empty, origin geo-filled): type the goal's
           // city in code and pick the matching suggestion, before the model wanders off to promo tiles.
           if (from && to && hasRouteField && !task.steps.some(s => s.reason === 'route to from your goal')) {
-            const toEl = [...document.querySelectorAll('input')].find(i => S.isVisible(i) && !i.value &&
+            let toEl = [...document.querySelectorAll('input')].find(i => S.isVisible(i) && !i.value &&
               /^\s*(to|where to\??|destination|куда|destino)\s*$/i.test(`${S.labelOf(i) || i.placeholder || i.getAttribute('aria-label') || ''}`));
             if (toEl) {
-              toEl.focus(); setNativeValue(toEl, to); fire(toEl, 'input'); fire(toEl, 'change');
-              await sleep(1200);
-              const opt = [...document.querySelectorAll('[role=option],li')].find(o => S.isVisible(o) && (o.innerText || '').toLowerCase().includes(to.toLowerCase()));
-              if (opt) { opt.click(); await sleep(500); }
+              // Autocomplete widgets ignore a value set at once: type it key by key like a keyboard would.
+              // On mobile, tapping "To" opens a full-screen search ("City, country, or airport"): type there.
+              const before = new Set([...document.querySelectorAll('input')].filter(i => S.isVisible(i)));
+              toEl.click(); toEl.focus(); await sleep(700);
+              const overlay = [...document.querySelectorAll('input')].find(i => S.isVisible(i) && !before.has(i) && !i.value &&
+                /city|airport|country|город|аэропорт|ciudad|aeropuerto/i.test(`${i.placeholder || ''} ${i.getAttribute('aria-label') || ''} ${S.labelOf(i) || ''}`));
+              const tgt = overlay || (document.activeElement?.tagName === 'INPUT' && document.activeElement !== toEl && S.isVisible(document.activeElement) ? document.activeElement : toEl);
+              toEl = tgt; tgt.focus(); setNativeValue(tgt, ''); fire(tgt, 'input');
+              let typed = '';
+              for (const ch of to) {
+                typed += ch;
+                toEl.dispatchEvent(new KeyboardEvent('keydown', { key: ch, bubbles: true }));
+                toEl.dispatchEvent(new InputEvent('beforeinput', { data: ch, inputType: 'insertText', bubbles: true, cancelable: true }));
+                setNativeValue(toEl, typed);
+                toEl.dispatchEvent(new InputEvent('input', { data: ch, inputType: 'insertText', bubbles: true }));
+                toEl.dispatchEvent(new KeyboardEvent('keyup', { key: ch, bubbles: true }));
+                await sleep(60);
+              }
+              let opt = null;
+              for (let i = 0; i < 10 && !opt; i++) {
+                await sleep(300);
+                opt = [...document.querySelectorAll('[role=option],[role=listbox] li,li[data-test-id],ul li')]
+                  .find(o => S.isVisible(o) && !o.closest('#__safari_agent_panel') && (o.innerText || '').toLowerCase().includes(to.toLowerCase()));
+              }
+              if (opt) {
+                for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup']) opt.dispatchEvent(new MouseEvent(t, { bubbles: true }));
+                opt.click(); await sleep(600);
+              } else {
+                toEl.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await sleep(600);
+              }
               await send({ type: 'addStep', step: { n: task.steps.length + 1, t0: Date.now(), action: 'type', label: S.labelOf(toEl) || 'To', value: to, reason: 'route to from your goal',
                 outcome: opt ? `typed ${to}, picked "${S.clean(opt.innerText, 30)}"` : `typed ${to}, no suggestion`, ms: 0, url: location.href, mode: 'fill' } });
               snap = S.take(task.plan);
