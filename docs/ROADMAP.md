@@ -124,3 +124,10 @@ Goal: let the user connect their own tools (Notion, Todoist, a company HR portal
 * **Limits:** at most 5 servers, 30 s per call, and responses are truncated to the model context. A server that fails 3 times is paused with a banner.
 * **Implementation sketch:** a small MCP client in Swift (JSON-RPC over HTTP + SSE), with `tools/list` mapped to FoundationModels `Tool` wrappers created at runtime (argument schema → `DynamicGenerationSchema`). The on-device context is small, so only the enabled tools of at most 2 servers go into a session, picked by keyword match on the question.
 * **Open questions:** App Store review of user-supplied endpoints, whether to offer a curated directory, and whether the cloud model may see MCP results.
+
+## 8. Flow recipes (planned, after the hackathon)
+Today a recipe stores only field roles (which profile key goes into which field). Navigation (press search, pick a ticket, close a calendar) is decided anew every run, by generic rules or the model, which is why real sites like aviasales are flaky.
+- Record the successful step sequence per host and page skeleton: "route field <- goal.from", "date button <- goal.date", "press Search", "card with lowest price". Values are stored as roles (goal.from, goal.date, profile.email), never as data.
+- Human steps count: when the agent hands over ("Your turn") and the person does a step, the extension records that click/fill and adds it to the recipe after Continue.
+- Replay: the next run follows the recipe with no model calls, verifies each step (page changed, field reads back), and falls back to the agent loop on the first mismatch.
+- Sharing: same PII gate and quorum as field recipes.

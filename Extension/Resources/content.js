@@ -359,6 +359,73 @@
     return input.value ? `picked ${ty}-${String(tm + 1).padStart(2, '0')}-${String(day).padStart(2, '0')} in the calendar; field now "${S.clean(input.value, 40)}"` : null;
   }
 
+  // ---------- dates from the goal ("on 15 December", "December 15", "15.12.2026", "15 декабря") ----------
+  const GOAL_MONTHS = ['jan|янв|ene', 'feb|фев', 'mar|мар', 'apr|апр|abr', 'may|мая|май', 'jun|июн', 'jul|июл', 'aug|авг|ago', 'sep|сен', 'oct|окт', 'nov|ноя', 'dec|дек|dic'];
+  const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function goalDate(goal) {
+    const g = String(goal || '').toLowerCase(), now = new Date();
+    let d, m, y;
+    let r = g.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/); if (r) [y, m, d] = [+r[1], +r[2] - 1, +r[3]];
+    if (!r && (r = g.match(/\b(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\b/))) [d, m, y] = [+r[1], +r[2] - 1, r[3] ? +(r[3].length === 2 ? '20' + r[3] : r[3]) : null];
+    if (d == null) {
+      const mi = GOAL_MONTHS.findIndex(p => new RegExp(`(?:^|[^\\p{L}])(${p})\\p{L}*`, 'u').test(g));
+      if (mi >= 0) {
+        const name = g.match(new RegExp(`(?:^|[^\\p{L}])((?:${GOAL_MONTHS[mi]})\\p{L}*)`, 'u'))[1];
+        const around = g.match(new RegExp(`(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?${name}|${name}\\s+(\\d{1,2})(?!\\d)`, 'u'));
+        if (around) { d = +(around[1] || around[2]); m = mi; const yy = g.match(/\b(20\d{2})\b/); y = yy ? +yy[1] : null; }
+      }
+    }
+    if (d == null || m == null || m < 0 || m > 11 || d < 1 || d > 31) return null;
+    if (y == null) { y = now.getFullYear(); if (new Date(y, m, d) < new Date(now.getFullYear(), now.getMonth(), now.getDate())) y++; }
+    return { d, m, y };
+  }
+  /** Open a date button/field and click the day in its calendar. Matches day cells by aria-label
+   *  ("Tuesday, December 15th, 2026"), data attributes (date-15.12.2026, 2026-12-15) or month header + day text. */
+  async function pickGoalDate(trigger, dt) {
+    const ord = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+    const dd = String(dt.d).padStart(2, '0'), mm = String(dt.m + 1).padStart(2, '0');
+    const keys = [`${EN_MONTHS[dt.m]} ${ord(dt.d)}, ${dt.y}`, `${EN_MONTHS[dt.m]} ${dt.d}, ${dt.y}`, `${dd}.${mm}.${dt.y}`, `${dt.y}-${mm}-${dd}`, `${dt.d} ${EN_MONTHS[dt.m]} ${dt.y}`];
+    const find = () => [...document.querySelectorAll('button[aria-label],[role=gridcell][aria-label],[role=button][aria-label],td[aria-label],[data-date],[data-day],div[data-test-id]')].filter(x => {
+      if (x.closest('#__safari_agent_panel') || !S.isVisible(x)) return false;
+      const a = `${x.getAttribute('aria-label') || ''} ${x.getAttribute('data-test-id') || ''} ${x.getAttribute('data-date') || ''} ${x.getAttribute('data-day') || ''}`;
+      return keys.some(k => a.includes(k)) && !x.disabled && x.getAttribute('aria-disabled') !== 'true';
+    }).sort((a, b) => (b.tagName === 'BUTTON') - (a.tagName === 'BUTTON'))[0];
+    press(trigger); await sleep(500);
+    for (let i = 0; i < 14 && !find(); i++) {
+      const nx = [...document.querySelectorAll('button,[role=button]')].find(b => S.isVisible(b) && !b.closest('#__safari_agent_panel') && /next month|next|следующ|siguiente/i.test(`${b.getAttribute('aria-label') || ''} ${b.title || ''}`));
+      if (!nx) break; press(nx); await sleep(250);
+    }
+    const cell = find();
+    if (!cell) { pickGoalDate.why = 'no day cell'; return null; }
+    const btn = cell.tagName === 'BUTTON' ? cell : (cell.closest('button') || cell.querySelector('button') || cell);
+    // Real pointer sequence with coordinates (React date pickers ignore bare click() in Safari).
+    const r = btn.getBoundingClientRect(), o = { bubbles: true, cancelable: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2, pointerType: 'mouse', isPrimary: true, button: 0 };
+    for (const t of ['pointerover', 'pointerenter', 'mouseover', 'pointerdown', 'mousedown', 'pointerup', 'mouseup'])
+      btn.dispatchEvent(t.startsWith('pointer') ? new PointerEvent(t, o) : new MouseEvent(t, o));
+    btn.click(); await sleep(400);
+    // Safari: some React pickers ignore synthetic mouse events from the extension; keyboard activation works there.
+    if (![trigger, ...document.querySelectorAll('button,input')].some(b => b.isConnected && new RegExp(`${EN_MONTHS[dt.m].slice(0, 3)}\\w*\\s+${dt.d}\\b|\\b${dt.d}\\s+${EN_MONTHS[dt.m].slice(0, 3)}`, 'i').test(`${b.innerText || ''} ${b.value || ''}`) && !/\d{4}/.test(b.getAttribute('aria-label') || ''))) {
+      btn.focus();
+      for (const key of ['Enter', ' ']) {
+        btn.dispatchEvent(new KeyboardEvent('keydown', { key, code: key === ' ' ? 'Space' : 'Enter', bubbles: true, cancelable: true }));
+        btn.dispatchEvent(new KeyboardEvent('keyup', { key, code: key === ' ' ? 'Space' : 'Enter', bubbles: true, cancelable: true }));
+        await sleep(250);
+      }
+    }
+    // Verify (before and after Escape): some visible button/field now shows the day and month. React re-renders
+    // the trigger, so search all buttons/inputs, not only the old node.
+    const mon = EN_MONTHS[dt.m].slice(0, 3);
+    const re = new RegExp(`(${mon}\\w*\\s+${dt.d}\\b|\\b${dt.d}\\s+${mon}|\\b${dd}[./]${mm}\\b)`, 'i');
+    const shownNow = () => [trigger, ...document.querySelectorAll('button,input')].some(b => b.isConnected && !b.closest('#__safari_agent_panel') &&
+      re.test(`${b.innerText || ''} ${b.value || ''}`) && !b.getAttribute('aria-label')?.includes(String(dt.y)));
+    const ok = shownNow();
+    // One-way search: close a still-open return calendar with Escape so the search button is reachable.
+    document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await sleep(200);
+    if (!ok && !shownNow()) { pickGoalDate.why = `clicked "${cell.getAttribute('aria-label') || cell.textContent}" but no field shows it (trigger now "${S.clean(trigger.innerText || trigger.value || '', 30)}")`; return null; }
+    return `${dt.d} ${EN_MONTHS[dt.m]} ${dt.y}`;
+  }
+
   // ---------- universal fill ladder ----------
   // One function decides HOW a value gets into a field and checks the result by reading it back:
   //  1. set the value directly (native setter + input/change), read back;
@@ -741,6 +808,23 @@
             }
           }
         }
+        // Date from the goal into a date button/field of the search form (custom calendars: aviasales "Departure").
+        {
+          const dt = goalDate(task.goal);
+          if (dt && !task.steps.some(s => s.reason === 'date from your goal') &&
+              !snap.elements.some(e => /EMPTY/.test(e.state) && /\b(from|to|origin|destination)\b|откуда|куда/i.test(e.label))) {
+            const trig = [...document.querySelectorAll('button,input,[role=button],[role=combobox]')].find(b => S.isVisible(b) && !b.closest('#__safari_agent_panel') &&
+              /^\s*(departure|depart|date|when|check.?in|outbound|туда|дата|ida|fecha)\b/i.test(`${S.labelOf(b)} ${b.placeholder || ''} ${b.getAttribute('aria-label') || ''}`.trim()) &&
+              !(b.tagName === 'INPUT' && b.value));
+            if (trig) {
+              const got = await pickGoalDate(trig, dt);
+              await send({ type: 'addStep', step: { n: task.steps.length + 1, t0: Date.now(), action: 'select', label: S.labelOf(trig) || 'Date', value: got || '', reason: 'date from your goal',
+                outcome: got ? `picked ${got} in the calendar` : `failed: ${pickGoalDate.why || 'could not pick the day'}`, ms: 0, url: location.href, mode: 'fill' } });
+              if (!got) { await handoff(`I could not pick ${dt.d} ${EN_MONTHS[dt.m]} in this calendar. Please choose the date yourself, then tap Continue.`); return; }
+              await sleep(300); snap = S.take(task.plan);
+            }
+          }
+        }
         if (snap.fieldText && !snap.elements.some(e => /EMPTY/.test(e.state) && !skippedNow.has(e.label)) && lastStep?.mode === 'fill') {
           // A filled search form (route, dates: no personal data) is not the end: press its search button and go on.
           const fEl = S.resolve(snap.elements.find(e => /FILLED/.test(e.state))?.id);
@@ -978,7 +1062,10 @@
               const price = t => { const m = String(t).match(/[$€£]\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s?(?:€|eur|usd|₽|руб)/i); return m ? parseFloat((m[1] || m[2]).replace(/,/g, '')) : NaN; };
               const byLabel = {};
               for (const e of snap.elements) if (/^(button|link)$/.test(e.kind) && !/SUBMITS-FORM/.test(e.state)) (byLabel[e.label] ||= []).push(e);
-              const group = Object.values(byLabel).filter(g => g.length >= 2).map(g => g.map(e => ({ e, p: price(S.contextOf(S.resolve(e.id))) })).filter(x => !isNaN(x.p))).find(g => g.length >= 2);
+              const group = Object.values(byLabel).filter(g => g.length >= 2).map(g => g.map(e => ({ e, p: price(S.contextOf(S.resolve(e.id))) })).filter(x => !isNaN(x.p))).find(g => g.length >= 2) ||
+                // Result cards with different labels ("Volotea €49 5:05 pm", "Air Europa €83"): clickable items whose own text has a price.
+                (() => { const g = snap.elements.filter(e => /^(button|link|clickable)$/.test(e.kind) && !/SUBMITS-FORM/.test(e.state) && !/filter|sort|baggage|layover|select all/i.test(e.label))
+                  .map(e => ({ e, p: price(e.label) })).filter(x => !isNaN(x.p) && x.p > 0); return g.length >= 3 ? g : null; })();
               if (!group || task.steps.some(s => s.reason?.startsWith('cheapest option') && s.url === location.href)) return null;
               const best = group.sort((a, b) => a.p - b.p)[0];
               return { action: 'click', elementId: best.e.id, value: '', reason: `cheapest option (${best.p}) of ${group.length}`, modelMs: 0 };
