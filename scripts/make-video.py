@@ -47,6 +47,15 @@ def phone(path, crop=None, title=None, lines=()):
     b = card(title or '', lines) if title else bg(); px = W - sc.width - 200 if title else (W - sc.width) // 2
     b.paste(sc, (px, 110), m); return b
 
+def shot(name, title, sub):
+    """Real screen capture (docs/video/) under a short caption."""
+    b = bg(); d = ImageDraw.Draw(b)
+    d.text((80, 40), title, font=font(52), fill='white'); d.text((80, 108), sub, font=font(32), fill=(200, 195, 215))
+    im = Image.open(os.path.join(ROOT, 'docs', 'video', name)).convert('RGB')
+    h = 1080 - 180 - 150; im = im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
+    m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, *im.size), 28, fill=255)
+    b.paste(im, ((W - im.width) // 2, 180), m); return b
+
 iph = lambda n: os.path.join(ROOT, 'docs', 'real-runs', 'iphone', n)
 scenes = [  # (start, end, image)
     (0, 10, card('Small web chores, every day', ['Sign up. Book. Write to support.', 'Tiny fields, cookie walls,', 'often a language you don\'t speak.'], kicker='The problem')),
@@ -71,7 +80,7 @@ scenes = [  # (start, end, image)
         '{ "custname": "fullName", "custtel": "phone",',
         '  "custemail": "email", "uid": "<firebase-auth uid>" }'])),
     (135, 150, gallery('g4.jpg')),
-    (150, 160, card('Also on the Mac', ['The same Safari extension and panel', 'in Safari on macOS.', 'Tested on 14 live sites, iPhone and Mac.'], kicker='Safari on macOS')),
+    (150, 160, shot('aviasales-mac.jpg', 'Live: aviasales.com in Safari on the Mac', 'Route and date from the goal: Madrid to Barcelona, Tue Dec 15. It never buys.')),
     (160, 172, card('Hopla', ['Private first. Cloud when needed.', 'You always press Submit.', '', 'github.com/elcodabra/safari-agent'], kicker='#BuildHybridAI 2026')),
 ]
 DUR = scenes[-1][1]

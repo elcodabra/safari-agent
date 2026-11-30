@@ -72,7 +72,7 @@ Hopla also knows your day. Ask about your calendar, and it answers on device.
 
 19
 00:02:30,000 --> 00:02:40,000
-The same extension works in Safari on the Mac.
+On the Mac, a real flight search: route and date come from the goal. Buying stays yours.
 
 20
 00:02:40,000 --> 00:02:50,000

@@ -100,8 +100,9 @@
           <button class="g rd" data-a="min" aria-label="Collapse">–</button></div>
         <div class="body"><div class="goal"></div><div class="extra"></div><ol class="log"></ol></div></div>`;
     panel.shadowRoot.addEventListener('click', onPanelClick);
-    // Hold to submit (finger only). Mouse, keyboard, VoiceOver (WebKit sends it as mouse events) and programmatic
-    // clicks keep the plain click path in onPanelClick, so assistive tech and the harness are not blocked.
+    // Hold to submit: finger (touch) and mouse/pen. A short click does nothing. Keyboard, VoiceOver and
+    // programmatic clicks arrive as click events without a pointerdown on the button (detail 0 or no
+    // preceding press) and keep the plain click path in onPanelClick, so assistive tech and the harness work.
     const HOLD_MS = matchMedia('(prefers-reduced-motion: reduce)').matches ? 600 : 900;
     let holdTimer = null;
     const holdBtn = () => panel.shadowRoot.querySelector('.hold');
@@ -112,7 +113,8 @@
       const h = panel.shadowRoot.querySelector('.holdhint'); if (h && hint) h.textContent = hint;
     };
     panel.shadowRoot.addEventListener('pointerdown', e => {
-      const b = e.target?.closest?.('.hold'); if (!b || e.pointerType !== 'touch' || b.classList.contains('sent')) return;
+      const b = e.target?.closest?.('.hold'); if (!b || b.classList.contains('sent')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       lastTouchOnHold = Date.now();
       b.style.setProperty('--hold', HOLD_MS + 'ms');
       b.classList.add('on');

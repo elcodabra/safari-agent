@@ -218,6 +218,9 @@ async function run(name, { keepRecipes = false, confirmLocal = false, seed = nul
       b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
     const cdp = await page.createCDPSession();
     const touch = async (ms, midShot) => {
+      if (process.env.HOLD_TEST === 'mouse') { // desktop: press and hold the left mouse button
+        await page.mouse.move(box.x, box.y); await page.mouse.down(); await new Promise(r => setTimeout(r, ms)); await page.mouse.up(); return;
+      }
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x, y: box.y }] });
       if (midShot && process.env.SHOTS) { await new Promise(r => setTimeout(r, 450)); await page.screenshot({ path: path.join(process.env.SHOTS, `${name}-hold-mid.png`) }); ms -= 450; }
       await new Promise(r => setTimeout(r, ms));
